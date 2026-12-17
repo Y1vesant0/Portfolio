@@ -1,0 +1,1 @@
+{"name":"sangjun-portfolio","private":true,"scripts":{"build":"node build.mjs","test":"node build.mjs && node test.cjs"}}

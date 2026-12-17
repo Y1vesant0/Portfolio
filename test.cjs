@@ -1,0 +1,256 @@
+const fs=require('fs'),vm=require('vm'),assert=require('assert')
+const script=fs.readFileSync('dist/index.html','utf8').split('<script>')[1].split('</script>')[0]
+const el={classList:{remove(){}},children:Array.from({length:8},(_,i)=>({offsetLeft:i*370+15,offsetWidth:360,setAttribute(){}})),clientWidth:390,scrollTo(o){this.x=o.left}}
+const main={},nav={children:el.children}
+const ctx={requestAnimationFrame:fn=>fn(),document:{querySelectorAll:()=>[],querySelector:s=>s==='nav'?nav:s==='main'?main:el},window:{scrollTo(){}},location:{hash:''},matchMedia:()=>({matches:true})}
+vm.runInNewContext(script,ctx)
+for(const [i,id] of ['ai','metaverse','pace-lab','archive','about'].entries()){
+ ctx.location.hash='#'+id;ctx.route();assert(!main.hidden&&main.innerHTML.includes('<article>'))
+ ctx.location.hash='#home';ctx.route();assert(!el.hidden&&el.x===(i+1)*370)
+}
+console.log('5 routes and returns OK')
+
+ctx.location.hash='#pace-lab';ctx.route();assert(main.innerHTML.includes('href="https://y1vesant0.github.io/Pacelab/"'));assert(!el.innerHTML.includes('https://y1vesant0.github.io/Pacelab/'));assert(el.innerHTML.includes('#pace-lab'));assert(el.innerHTML.includes('Personal Project'));assert(main.innerHTML.includes('DESIGN DECISIONS'));assert(!main.innerHTML.includes('<iframe'));ctx.location.hash='#home';ctx.route();console.log('Personal Project opens internal Pace Lab introduction with service links')
+assert.equal(el.innerHTML.match(/<tspan/g).length,3);console.log('3 inline faces OK')
+Object.assign(el,{scrollLeft:0,classList:{add(){},remove(){}},setPointerCapture(){},scrollTo(o){this.scrollLeft=o.left}})
+function gesture(dx,ms=350,type='pointerup'){
+ const event={pointerId:1,isPrimary:true,button:0,clientX:200,clientY:100,timeStamp:0}
+ el.onpointerdown(event)
+ event.clientX-=dx;event.timeStamp=ms
+ el.onpointermove(event);event.type=type;el[type==='pointerup'?'onpointerup':'onpointercancel'](event)
+ let blocked=false
+ el.onclick({detail:1,preventDefault(){blocked=true}})
+ return [el.scrollLeft,blocked]
+}
+for(const width of [320,360,390,430,768,1280]){
+ el.clientWidth=width
+ for(const [i,c] of el.children.entries()){c.offsetWidth=width-30;c.offsetLeft=i*(width-20)+15}
+ ctx.go(0,true)
+ const step=width-20
+ assert.deepEqual(gesture(-140),[0,true])
+ assert.deepEqual(gesture(120),[step,true])
+ assert.deepEqual(gesture(2),[step,false])
+ assert.deepEqual(gesture(20),[step,true])
+ assert.deepEqual(gesture(28,40),[2*step,true])
+ assert.deepEqual(gesture(180,100,'pointercancel'),[2*step,true])
+ assert.deepEqual(gesture(-120),[step,true])
+ ctx.go(5,true);assert.deepEqual(gesture(120),[5*step,true])
+ console.log(width,'swipe checks passed')
+}
+
+let cb
+ctx.performance={now:()=>0}
+ctx.requestAnimationFrame=fn=>{cb=fn;return 1}
+ctx.cancelAnimationFrame=()=>{cb=null}
+vm.runInNewContext('reduced.matches=false',ctx)
+ctx.go(0,true)
+ctx.go(1)
+cb(100);assert(el.scrollLeft>0&&el.scrollLeft<1260)
+cb(550);assert.equal(el.scrollLeft,1260)
+ctx.go(4);cb(50);ctx.go(2);cb(550);assert.equal(el.scrollLeft,2520)
+console.log('easing and rapid redirects OK')
+vm.runInNewContext('reduced.matches=true',ctx);main.querySelector=undefined
+ctx.location.hash='#ai';ctx.route()
+assert.equal((main.innerHTML.match(/data-index=/g)||[]).length,8)
+assert.equal((main.innerHTML.match(/data-cue=/g)||[]).length,0)
+assert(main.innerHTML.includes('VIRTUAL TRY-ON'))
+
+let all=main.innerHTML
+for(let i=0;i<8;i++)all+=vm.runInNewContext('display12('+i+')',ctx)
+const embedded=fs.readFileSync('portfolio-v18.html','utf8')
+const files=JSON.parse(embedded.match(/const visuals=(.*)/)[1])
+const visualPaths=JSON.parse(fs.readFileSync('dist/index.html','utf8').match(/const visuals=(.*)/)[1])
+for(const i of Object.keys(files)){
+ const file=visualPaths[i]
+ assert((all+vm.runInNewContext('aboutCase()',ctx)+vm.runInNewContext('paceCase()',ctx)+vm.runInNewContext('metaverseCase()',ctx)+vm.runInNewContext('archiveCase()',ctx)).includes(file),file)
+ assert.deepEqual(Buffer.from(files[i].split(',')[1],'base64'),fs.readFileSync('dist/'+file))
+}
+console.log('All visible sources match embedded bytes')
+assert(!/time12|E-OT|brandGallery|BRAND VISUALS/.test(embedded))
+
+assert(!/cue12|fix12|data-cue|cue16|테이크백이 길어요/.test(embedded));assert.equal((ctx.feedback12().match(/<img/g)||[]).length,1);assert(!ctx.feedback12().includes('<button'));
+const order=['APP OVERVIEW','02　/　ANALYSIS','SMART COACHING','VIRTUAL TRY-ON','CAPTURE','YOLO · IMPACT','<footer>'].map(x=>main.innerHTML.indexOf(x))
+assert(order.every((v,i)=>v>=0&&(!i||v>order[i-1])))
+assert(main.innerHTML.includes('kinnex-11.png')&&main.innerHTML.includes('kinnex-12.png')&&!main.innerHTML.includes('data-color'))
+console.log(order)
+assert(main.innerHTML.includes('인하우스 코드'))
+assert(main.innerHTML.includes('POC'))
+assert(main.innerHTML.includes('KSPO'))
+assert(main.innerHTML.includes('ASPN'))
+assert(main.innerHTML.indexOf('PRODUCT STRATEGY')<main.innerHTML.indexOf('APP OVERVIEW'))
+assert(main.innerHTML.indexOf('REVIEW & NEXT STEPS')>main.innerHTML.indexOf('YOLO · IMPACT'))
+console.log('PM context, collaboration and external review present')
+
+assert(main.innerHTML.includes('COCO'))
+assert(main.innerHTML.includes('파인튜닝'))
+assert(main.innerHTML.includes('수강생'))
+console.log('Pose fine-tuning narrative and impact concept present')
+
+assert.equal((main.innerHTML.match(/class="pt-slide"/g)||[]).length,8)
+assert(main.innerHTML.indexOf('PRODUCT PRESENTATION')>main.innerHTML.indexOf('REVIEW & NEXT STEPS'))
+const modalImage={},modalPrev={},modalNext={},modalClose={},modalStage={}
+const modalButtons=Array.from({length:8},()=>({focus(){this.focused=true}}))
+const modalSlides=modalButtons.map((button,i)=>({offsetLeft:i*390,querySelector:s=>s==='button'?button:{src:'slide-'+i,alt:'Slide '+i}}))
+const modalTrack={children:modalSlides,scrollLeft:0,clientWidth:390,scrollTo(o){this.scrollLeft=o.left}}
+const modalDialog={showModal(){this.open=true},close(){this.open=false;this.onclose()}}
+const modalNodes={'.pt-track':modalTrack,'.pt-modal':modalDialog,'.pt-modal-image':modalImage,'.pt-modal-prev':modalPrev,'.pt-modal-next':modalNext,'.pt-close':modalClose,'.pt-modal-stage':modalStage}
+main.querySelector=s=>s==='[data-product-deck]'?{querySelector:k=>modalNodes[k]}:undefined
+ctx.setupProductDeck()
+modalButtons[2].onclick();assert(modalDialog.open);assert.equal(modalImage.src,'slide-2')
+modalNext.onclick();assert.equal(modalImage.src,'slide-3')
+modalPrev.onclick();assert.equal(modalImage.src,'slide-2')
+modalDialog.onkeydown({key:'End',preventDefault(){},stopPropagation(){}});assert(modalNext.disabled);assert.equal(modalImage.src,'slide-7')
+modalNext.onclick();assert.equal(modalImage.src,'slide-7')
+modalDialog.onkeydown({key:'Home',preventDefault(){},stopPropagation(){}});assert(modalPrev.disabled)
+modalStage.onpointerdown({isPrimary:true,button:0,pointerId:1,clientX:200,clientY:100})
+modalStage.onpointerup({pointerId:1,clientX:80,clientY:103});assert.equal(modalImage.src,'slide-1')
+modalClose.onclick();assert(!modalDialog.open);assert(modalButtons[2].focused)
+assert(!main.innerHTML.includes('pt-controls'));assert(!main.innerHTML.includes('pt-hint'));assert(!main.innerHTML.includes('넘겨 확인하세요'))
+console.log('PT modal: image selection, navigation, boundaries, keyboard, swipe, close and focus return OK')
+
+assert(!Object.hasOwn(files,'14'))
+assert(!fs.existsSync('dist/assets/kinnex-14.png'))
+assert(!main.innerHTML.includes('kinnex-14.png'))
+console.log('Removed image is absent from page, embedded HTML and output assets')
+
+assert(!vm.runInNewContext('planningCase()',ctx).includes('case-evidence'))
+assert(!main.innerHTML.includes('제품 추천과 수익 모델 기획 자료 보기'))
+console.log('PT material appears only in the bottom slide deck')
+
+for(const i of [3,4,5,6,7])assert(vm.runInNewContext('display12('+i+')',ctx).includes('analysis-crop'))
+for(const i of [0,1,2])assert(!vm.runInNewContext('display12('+i+')',ctx).includes('analysis-crop'))
+console.log('Five analysis screens start at their tabs; overview screens stay intact')
+assert(!main.innerHTML.includes('id="scrub"'))
+assert(main.innerHTML.includes('kinnex-27.png')&&main.innerHTML.includes('kinnex-29.jpg'))
+assert(main.innerHTML.includes('YOLO Segmentation')&&main.innerHTML.includes('객체 검출'))
+assert(!main.innerHTML.includes('타점 후보 확인'))
+assert(!Object.hasOwn(files,'28'))
+assert(!fs.existsSync('dist/assets/kinnex-28.png'))
+console.log('Updated coaching screen and segmentation examples; candidate image removed')
+
+let autoplayTick,clearedTimer
+ctx.window.setInterval=(fn,ms)=>{assert.equal(ms,5000);autoplayTick=fn;return 77}
+ctx.window.clearInterval=id=>{clearedTimer=id}
+ctx.window.innerHeight=844
+const autoPause={setAttribute(k,v){this[k]=v}}
+modalNodes['.pt-autoplay']=autoPause
+modalTrack.getBoundingClientRect=()=>({top:100,bottom:400})
+const autoDeck={querySelector:k=>modalNodes[k],contains:()=>false}
+main.querySelector=s=>s==='[data-product-deck]'?autoDeck:undefined
+vm.runInNewContext('reduced.matches=false',ctx)
+ctx.setupProductDeck()
+modalTrack.scrollLeft=0;autoplayTick();assert.equal(modalTrack.scrollLeft,390)
+modalTrack.scrollLeft=2730;autoplayTick();assert.equal(modalTrack.scrollLeft,0)
+autoPause.onclick();autoplayTick();assert.equal(modalTrack.scrollLeft,0)
+autoPause.onclick();modalDialog.open=true;autoplayTick();assert.equal(modalTrack.scrollLeft,0)
+modalDialog.open=false;vm.runInNewContext('reduced.matches=true',ctx);autoplayTick();assert.equal(modalTrack.scrollLeft,0)
+vm.runInNewContext('cleanupProductDeck()',ctx);assert.equal(clearedTimer,77)
+console.log('PT autoplay: 5-second advance, loop, pause, modal stop, reduced motion and cleanup OK')
+
+const aboutHtml=vm.runInNewContext('aboutCase()',ctx)
+for(const name of ['신사유람단','벌스워크','애드니즈컴퍼니','케이패밀리 코퍼레이션','주식회사 가자트립','SHARYSHA','바다숲그룹','래피드corp.','RMP스포츠 / 바자VAZA'])assert(aboutHtml.includes(name))
+assert.equal((aboutHtml.match(/<details /g)||[]).length,4)
+for(const label of ['첨부 자료','구직 조건','인재 배지','적극 구직','다음 팀에서 기대하는 것'])assert(!aboutHtml.includes(label))
+assert(aboutHtml.includes('2015년 중퇴')&&aboutHtml.includes('보유 스킬'))
+console.log('About: 9 career entries, 4 disclosures, concise skills and requested exclusions OK')
+
+
+assert(aboutHtml.includes('kinnex-30.png'))
+assert(!aboutHtml.includes('프로필 사진을 추가할 공간'))
+console.log('About profile photo included')
+
+assert(vm.runInNewContext('paceCase()',ctx).includes('kinnex-31.png'))
+console.log('Pace Lab uses supplied logo')
+
+const designedPace=vm.runInNewContext('paceCase()',ctx)
+for(const i of [31,32,33,34,35])assert(designedPace.includes('kinnex-'+i+'.png'))
+assert(designedPace.includes('BRAND EXPERIENCE')&&designedPace.includes('instagram.com/pacelabofficial/'))
+console.log('Pace Lab editorial: supplied logo, UI capture and all 3 running visuals included')
+
+const metaHtml=vm.runInNewContext('metaverseCase()',ctx)
+for(const label of ['NMIXX Adventure World','K-POP Rhythm Game','고양이 천국','업업업','15%','20%','99만','3만'])assert(metaHtml.includes(label))
+assert(metaHtml.includes('Unity')&&metaHtml.includes('Roblox Studio')&&metaHtml.includes('Lua'))
+console.log('Metaverse case: role, implementation, 4 projects and UI library outcomes present')
+
+for(const label of ['PLATFORM UX STRATEGY','ZEPETO · NMIXX','ROBLOX · YOUTUBE','123,000회','35,212회','포토카드','CAT HOLIC'])assert(vm.runInNewContext('metaverseCase()',ctx).includes(label))
+console.log('Metaverse source-based narrative: NMIXX design process, Roblox contribution and dated outcomes')
+
+const visualMeta=vm.runInNewContext('metaverseCase()',ctx)
+assert(!visualMeta.includes('05 / UI SYSTEM')&&!visualMeta.includes('벌스워크 게임 소개'))
+for(const i of [36,40])assert(visualMeta.includes('kinnex-'+i+'.png'))
+console.log('Metaverse: section 05 and company link removed; 2 original PDF visuals integrated')
+
+const graphicMeta=vm.runInNewContext('metaverseCase()',ctx)
+assert(graphicMeta.includes('kinnex-41.jpg')&&graphicMeta.includes('kinnex-42.jpg'))
+for(const i of [43,44,45])assert(graphicMeta.includes('kinnex-'+i+'.png'))
+assert(graphicMeta.includes('PLATFORM VISUAL')&&graphicMeta.includes('IN-GAME UI'))
+console.log('Metaverse graphics: supplied platform art and 3 original game interactions integrated')
+
+const robloxVisuals=vm.runInNewContext('metaverseCase()',ctx)
+for(const [i,ext] of [[48,'jpg'],[47,'png'],[59,'png']])assert(robloxVisuals.includes('kinnex-'+i+'.'+ext))
+assert(robloxVisuals.includes('LIVE PLAY / 업업업')&&robloxVisuals.includes('플랫폼 브랜드 비주얼'))
+console.log('Roblox visuals: actual live capture, project logo and event image included')
+
+const rollingMeta=vm.runInNewContext('metaverseCase()',ctx)
+assert(rollingMeta.indexOf('data-more-games')>rollingMeta.indexOf('04 / OTHER PROJECTS'))
+assert(rollingMeta.indexOf('data-more-games')<rollingMeta.indexOf('<footer>'))
+assert.equal((vm.runInNewContext('moreGames()',ctx).match(/class="more-game-card"/g)||[]).length,14)
+assert(rollingMeta.includes('aria-hidden="true" inert'))
+console.log('More Games: bottom placement, 7 confirmed thumbnails, seamless loop and accessible clone')
+
+assert(vm.runInNewContext('poster(0)',ctx).includes('UX/UI designer'))
+assert(vm.runInNewContext('poster(0)',ctx).includes('is a PM and'))
+assert(vm.runInNewContext('metaverseMetricSources()',ctx).includes('인게임 마케팅 퍼포먼스 그래프'))
+assert(vm.runInNewContext('aboutCase()',ctx).includes('Google Analytics(GA)'))
+console.log('PM/UX identity and separate game vs app/web measurement sources verified')
+
+// Shared detail motion includes visual and resume blocks, avoids nested motion,
+// respects reduced motion, and remains usable without IntersectionObserver.
+{
+ const detailSource=script.slice(script.indexOf('function showDetail(){'),script.indexOf('let current=0,lastWheel=0'));
+ for(const className of ['kx','pace-page','meta-page','about-page','']){
+  const heading={tagName:'H2',contains:()=>false};
+  const article={tagName:'ARTICLE',contains:el=>el===heading};
+  const figure={tagName:'FIGURE',contains:()=>false};
+  const details={tagName:'DETAILS',contains:()=>false};
+  const dl={tagName:'DL',contains:()=>false};
+  const section={tagName:'SECTION',children:[article,figure],contains:()=>false};
+  const blocks=className==='kx'?[section]:[article,heading,figure,details,dl];
+  const observed=[],unobserved=[],animated=[];
+  let callback,selected='';
+  const motion={reduced:{matches:false},m:{className,hidden:false,querySelector:()=>null,querySelectorAll:s=>{selected=s;return blocks}},window:{IntersectionObserver:true},reveal:el=>{if(el)animated.push(el)},IntersectionObserver:function(cb){callback=cb;this.observe=el=>observed.push(el);this.unobserve=el=>unobserved.push(el)}};
+  vm.runInNewContext(detailSource+';showDetail()',motion);
+  assert.equal(observed.length,className==='kx'?1:4);
+  if(className!=='kx')for(const type of ['figure','details','dl'])assert(selected.includes(type));
+  callback(observed.map(target=>({target,isIntersecting:false})));assert.equal(animated.length,0);
+  callback(observed.map(target=>({target,isIntersecting:true})));assert.equal(unobserved.length,observed.length);
+  assert(!animated.includes(heading));assert(animated.includes(figure));
+  animated.length=0;motion.reduced.matches=true;vm.runInNewContext('showDetail()',motion);assert.equal(animated.length,0);
+  motion.reduced.matches=false;motion.window.IntersectionObserver=false;vm.runInNewContext('showDetail()',motion);assert.equal(animated.length,observed.length);
+ }
+ console.log('All detail pages: image/resume motion coverage, nesting, reduced motion and observer fallback OK');
+}
+
+{
+ const archiveSource=script.slice(script.indexOf('const archiveWorks='),script.indexOf('function aboutCase(){'));
+ const filters=['All','Brand','Product'].map(value=>({dataset:{vaFilter:value},setAttribute(name,value){this[name]=value}}));
+ const archiveItems=vm.runInNewContext(archiveSource+';archiveWorks', {visuals:visualPaths});
+ const cards=Array.from(archiveItems,work=>({dataset:{vaCategory:work.category}}));
+ const openers=cards.map((_,i)=>({dataset:{vaIndex:String(i)},focus(){this.focused=true}}));
+ const fields={img:{},h2:{},small:{},p:{},'.va-close':{}};
+ const total={};let opened=0,closed=0;
+ const modal={querySelector:key=>fields[key],showModal(){opened++},close(){closed++;this.onclose?.()},getBoundingClientRect:()=>({left:10,right:100,top:10,bottom:100})};
+ const scope={visuals:visualPaths,reveal(){},m:{querySelector:key=>key==='.va-modal'?modal:total,querySelectorAll:key=>key==='.va-item'?cards:key==='[data-va-filter]'?filters:openers}};
+ vm.runInNewContext(archiveSource+';setupArchive()',scope);
+ const markup=vm.runInNewContext('archiveCase()',scope);
+ assert.equal((markup.match(/class="va-item"/g)||[]).length,12);
+ assert(markup.includes('aria-haspopup="dialog"')&&markup.includes('aria-labelledby="va-modal-title"'));
+ filters[1].onclick();assert.equal(cards.filter(card=>!card.hidden).length,9);assert.equal(total.textContent,'9 works');assert.equal(filters[1]['aria-pressed'],'true');
+ filters[2].onclick();assert.equal(cards.filter(card=>!card.hidden).length,3);assert(cards.every(card=>card.hidden===(card.dataset.vaCategory!=='Product')));
+ filters[0].onclick();assert(cards.every(card=>!card.hidden));assert.equal(total.textContent,'12 works');
+ for(const opener of openers){opener.onclick();assert(fields.img.src&&fields.img.alt&&fields.h2.textContent&&fields.small.textContent&&fields.p.textContent)}
+ assert.equal(opened,12);fields['.va-close'].onclick();assert.equal(closed,1);assert(openers.at(-1).focused);
+ modal.onclick({target:modal,clientX:50,clientY:50});assert.equal(closed,1);
+ modal.onclick({target:modal,clientX:0,clientY:0});assert.equal(closed,2);
+ console.log('Visual Archive: 12 supplied artworks, filters, modal content, close and focus restoration OK');
+}
