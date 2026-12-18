@@ -48,7 +48,7 @@ p,small{font-weight:400}
 .card>a:first-child{display:block;cursor:grab;-webkit-user-drag:none}
 .open-app{display:flex;justify-content:space-between;align-items:center;background:#1358ff;color:white;padding:18px 22px;font-size:17px}
 @media(max-height:500px){.card .study{top:100%}}
-#gallery{touch-action:pan-y pinch-zoom;user-select:none;-webkit-user-select:none;cursor:grab}
+#gallery{touch-action:pan-x pinch-zoom;user-select:none;-webkit-user-select:none;cursor:grab}
 #gallery.dragging{scroll-snap-type:none}
 #gallery.dragging,#gallery.dragging .card{cursor:grabbing}
 .card{scroll-snap-stop:normal}
@@ -887,6 +887,8 @@ g.ondragstart=e=>e.preventDefault()
 g.onpointerdown=e=>{
  if(!e.isPrimary||e.button!==0||drag)return
  blockClick=false
+ // Leave touch and its momentum to the browser's scroll snapping.
+ if(e.pointerType==='touch'){stopSlide();return}
  if(frame){g.classList.add("dragging");stopSlide()}
  drag={id:e.pointerId,x:e.clientX,y:e.clientY,t:e.timeStamp,left:g.scrollLeft,index:nearest(),active:false}
 }
@@ -914,8 +916,7 @@ function finish(e){
  g.classList.remove('dragging')
 }
 g.onpointerup=g.onpointercancel=finish
-// Touch starts with implicit capture on the SVG child. Its loss bubbles
-// when the gallery takes capture, while the finger is still moving.
+// Ignore capture changes that bubble from descendants.
 g.onlostpointercapture=e=>{if(e.target===g)finish(e)}
 g.onclick=e=>{
  if(blockClick&&e.detail!==0){e.preventDefault();blockClick=false;return}

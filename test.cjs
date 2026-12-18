@@ -14,11 +14,11 @@ ctx.location.hash='#pace-lab';ctx.route();assert(main.innerHTML.includes('href="
 assert.equal(el.innerHTML.match(/<tspan/g).length,3);console.log('3 inline faces OK')
 Object.assign(el,{scrollLeft:0,classList:{add(){},remove(){}},setPointerCapture(){},scrollTo(o){this.scrollLeft=o.left}})
 function gesture(dx,ms=350,type='pointerup'){
- const event={pointerId:1,isPrimary:true,button:0,clientX:200,clientY:100,timeStamp:0}
+ const event={pointerId:1,pointerType:'mouse',isPrimary:true,button:0,clientX:200,clientY:100,timeStamp:0}
  el.onpointerdown(event)
  event.clientX-=dx;event.timeStamp=ms
  el.onpointermove(event)
- // A child losing implicit touch capture must not end the gallery drag.
+ // A capture event from a child must not end the gallery drag.
  el.onlostpointercapture({...event,type:'lostpointercapture',target:el.children[0]})
  event.type=type;el[type==='pointerup'?'onpointerup':'onpointercancel'](event)
  let blocked=false
@@ -40,6 +40,18 @@ for(const width of [320,360,390,430,768,1280]){
  ctx.go(5,true);assert.deepEqual(gesture(120),[5*step,true])
  console.log(width,'swipe checks passed')
 }
+
+// Touch movement belongs to the native scroll container, not the mouse handler.
+ctx.go(0,true)
+const touch={pointerType:'touch',pointerId:2,isPrimary:true,button:0,clientX:250,clientY:100}
+el.onpointerdown(touch)
+el.onpointermove({...touch,clientX:80})
+el.onpointercancel({...touch,type:'pointercancel'})
+assert.equal(el.scrollLeft,0)
+el.scrollLeft=el.children[1].offsetLeft-el.children[0].offsetLeft
+el.onscroll()
+assert.equal(vm.runInNewContext('current',ctx),1)
+console.log('Native touch scroll and index synchronization OK')
 
 let cb
 ctx.performance={now:()=>0}
