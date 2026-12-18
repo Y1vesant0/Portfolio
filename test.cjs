@@ -69,7 +69,7 @@ console.log('All visible sources match embedded bytes')
 assert(!/time12|E-OT|brandGallery|BRAND VISUALS/.test(embedded))
 
 assert(!/cue12|fix12|data-cue|cue16|테이크백이 길어요/.test(embedded));assert.equal((ctx.feedback12().match(/<img/g)||[]).length,1);assert(!ctx.feedback12().includes('<button'));
-const order=['APP OVERVIEW','02　/　ANALYSIS','SMART COACHING','VIRTUAL TRY-ON','CAPTURE','YOLO · IMPACT','<footer>'].map(x=>main.innerHTML.indexOf(x))
+const order=['APP OVERVIEW','CAPTURE','02　/　ANALYSIS','SMART COACHING','VIRTUAL TRY-ON','YOLO · IMPACT','<footer>'].map(x=>main.innerHTML.indexOf(x))
 assert(order.every((v,i)=>v>=0&&(!i||v>order[i-1])))
 assert(main.innerHTML.includes('kinnex-11.png')&&main.innerHTML.includes('kinnex-12.png')&&!main.innerHTML.includes('data-color'))
 console.log(order)
@@ -293,4 +293,20 @@ console.log('PM/UX identity and separate game vs app/web measurement sources ver
  assert(!sports.includes('운동 데이터를 개인화 제품 추천에 활용하는 사업 모델을 검토했습니다.'));
  for(const file of ['analysis-poc.mp4','analysis-poc.jpg'])assert.deepEqual(fs.readFileSync('assets/videos/'+file),fs.readFileSync('dist/assets/videos/'+file));
  console.log('Analysis PoC: source-backed 474-frame log, video, sample table, evidence scope and fitting paragraph removal OK');
+}
+
+{
+ const poc=vm.runInNewContext('analysisPocCase()',ctx);
+ const checks=poc.split('<div class="poc-checks">')[1].split('</div>')[0];
+ assert.equal((checks.match(/<details /g)||[]).length,3);assert(!checks.includes(' open'));
+ const fitting=vm.runInNewContext('fittingCase()',ctx);
+ assert.equal((fitting.match(/<figure class="fitting-example">/g)||[]).length,4);
+ assert.equal((fitting.match(/<details class="tech-disclosure/g)||[]).length,3);
+ assert(!fitting.includes('<details class="tech-disclosure" open'));
+ const sports=vm.runInNewContext('sportsCase()',ctx);
+ assert.equal((sports.match(/BEHIND THE ANALYSIS/g)||[]).length,1);
+ assert(sports.indexOf('APP OVERVIEW')<sports.indexOf('BEHIND THE ANALYSIS')&&sports.indexOf('BEHIND THE ANALYSIS')<sports.indexOf('02　/　ANALYSIS'));
+ const rolling=vm.runInNewContext('moreGames()',ctx);
+ assert(!rolling.includes('<h3>'));assert.equal((rolling.match(/class="more-game-card"/g)||[]).length,14);
+ console.log('Refined layouts: closed PoC/GAN disclosures, four fitting examples, capture after app preview, thumbnail-only marquee OK');
 }
