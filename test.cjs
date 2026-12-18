@@ -284,3 +284,13 @@ console.log('PM/UX identity and separate game vs app/web measurement sources ver
  assert(fitting.includes(visualPaths[67])&&fitting.includes(visualPaths[68]));
  console.log('Fitting: body mapping, product data, Aleph editing, reviewed GAN retraining and two reference diagrams OK');
 }
+
+{
+ const poc=vm.runInNewContext('analysisPocCase()',ctx);
+ for(const text of ['474','60 fps','7.9초','4건','YOLOv8n-pose','pose·impacts','px/frame'])assert(poc.includes(text));
+ assert.equal((poc.match(/<tr>/g)||[]).length,4);
+ const sports=vm.runInNewContext('sportsCase()',ctx);assert(sports.indexOf('02　/　ANALYSIS')<sports.indexOf('analysis-poc'));assert(sports.indexOf('analysis-poc')<sports.indexOf('SMART COACHING'));
+ assert(!sports.includes('운동 데이터를 개인화 제품 추천에 활용하는 사업 모델을 검토했습니다.'));
+ for(const file of ['analysis-poc.mp4','analysis-poc.jpg'])assert.deepEqual(fs.readFileSync('assets/videos/'+file),fs.readFileSync('dist/assets/videos/'+file));
+ console.log('Analysis PoC: source-backed 474-frame log, video, sample table, evidence scope and fitting paragraph removal OK');
+}
