@@ -707,6 +707,32 @@ html:has(.va-modal[open]){overflow:hidden}
 .kx .demo-note{font-size:12px;color:#999;margin:20px 0 0}
 @media(max-width:740px){.kx .case-demo{padding:56px 20px}.demo-heading{display:block}.kx .demo-heading p{margin-top:20px}.demo-player-wrap{padding:10px;border-radius:10px}.kx .demo-tabs button{padding:12px 16px}.kx .demo-caption{gap:12px}.demo-stage.is-portrait{max-width:300px}}
 
+
+/* Pose references and fitting pipeline share a horizontal technical narrative. */
+.kx .pose-steps{grid-template-columns:repeat(3,minmax(190px,1fr));overflow-x:auto;gap:20px;padding-bottom:12px}
+.kx .pose-steps li{align-content:start}
+.kx .case-docs.pose-references{grid-template-columns:minmax(280px,1fr) minmax(380px,1.4fr);align-items:start;overflow-x:auto;padding-bottom:16px}
+.kx .pose-references figure{min-width:0;margin:0}.kx .pose-references img{width:100%;max-width:none;max-height:420px;object-fit:contain;background:#fff;border-radius:8px}
+.kx .fitting-case>.pair{align-items:start}
+.kx .fitting-pipeline{margin-top:48px;padding-top:36px;border-top:1px solid #ffffff26}
+.kx .fitting-pipeline>h3{font-size:24px;line-height:1.4;margin:12px 0 24px}
+.kx .fitting-flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;list-style:none;padding:0;margin:0}
+.kx .fitting-flow li{border-top:1px solid #ffffff30;padding-top:18px;min-width:0}
+.kx .fitting-flow small{color:var(--lime);font-size:12px;letter-spacing:.08em}.kx .fitting-flow h4{font-size:17px;line-height:1.5;margin:12px 0}
+.kx .fitting-flow p{font-size:15px;line-height:1.8;margin:0}
+.kx .fitting-learning{margin-top:40px;padding:28px;background:#ffffff07;border:1px solid #ffffff20;border-radius:12px}
+.kx .fitting-learning h3{font-size:22px;line-height:1.5;margin:12px 0}.kx .fitting-learning p{font-size:16px;max-width:850px}
+.fitting-cycle{display:flex;flex-wrap:wrap;align-items:center;gap:12px;font-size:14px;margin:24px 0 0}.fitting-cycle span{padding:10px 14px;border:1px solid #ffffff30;border-radius:6px}.fitting-cycle i{font-style:normal;color:var(--lime)}
+.kx .fitting-reference-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:32px}
+.kx .fitting-reference-grid figure{padding:0;background:none;margin:0;min-width:0}
+.kx .fitting-reference-grid img{display:block;width:100%;height:auto;aspect-ratio:2/1;object-fit:contain;background:#fff;border-radius:8px}
+.kx .fitting-reference-grid figcaption{display:block;font-size:13px;line-height:1.8;margin-top:14px;color:#bcc3b8}
+.kx .fitting-reference-grid a{text-decoration:underline;text-underline-offset:4px}
+.kx .fitting-status{font-size:13px;max-width:850px;color:#aeb8a6;line-height:1.85;margin-top:24px}
+@media(max-width:900px){.kx .fitting-flow{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:740px){.kx .fitting-learning{padding:20px}.kx .fitting-reference-grid{grid-template-columns:1fr}.kx .case-docs.pose-references{grid-template-columns:280px 380px}.kx .pose-steps{grid-template-columns:repeat(3,210px)}.kx .fitting-flow{gap:24px 18px}}
+@media(max-width:420px){.kx .fitting-flow{grid-template-columns:1fr}}
+
 </style>
 <nav aria-label="포스터 선택"></nav><div id="gallery" aria-label="포트폴리오"></div><main hidden></main>
 <script>
@@ -860,7 +886,7 @@ if(document.fonts){
  document.fonts.addEventListener('loadingdone',fitPosters)
 }
 const visuals=/*VISUALS*/{}
-const shotList=["SmartCoach_Home","download","마이페이지","홈화면","mainvis",null,"analysis_impact_tab2","analysis_posture_tab1","analysis_posture_tab3","analysis_strategy_tab2","analysis_strategy_tab3","VTON_select_cloth","VTON_fin","키넥스활용목업1",null,"20251020","20251025","20251026","codex-clipboard-cb5feaca-5365-4c5f-a65d-736a30c75080","codex-clipboard-5cd6c2b1-e2ae-432e-b110-1b9cf7fc05bb","codex-clipboard-4f7e47b7-5ed7-44d5-b5fd-b4386f41f5e1","codex-clipboard-a6255ecb-e431-4341-bb34-5bc2db0ff60b","20251018","20251021","20251022","20251023","20251024","seg raket",null,"codex-clipboard-b823fdeb-04b9-4a20-9718-897ad84ba4d9","profile-cutout","pacelab-logo","ChatGPT 이미지 2026년 12월 16일 오후 01_46_36","달려라, 나의 페이스","도시 속 러닝_ 진지한 운동 순간","진취적인 도전, 빠르게 달리기","nmixx-stage",null,null,null,"nmixx-game-ui","zepeto-platform-hero","zepeto-platform-group","nmixx-key-interaction","nmixx-npc-dialogue","nmixx-game-selfie",null,"upupup-logo","roblox-platform-device",null,"dff238c3-ab82-49b1-8f49-93fb9874f761","0a6576d0-3723-4b8a-a28a-f3445a2ada2f","a","b","c","d","e","f","g","codex-clipboard-1e61e2f4-4652-4623-92ed-b93829ed3fcc","codex-clipboard-930b114a-d8a4-4fa9-ba6d-2438fa733661","post","Group 1597882484","cardstyle","옷 포스터","aitennis","ttsn"]
+const shotList=["SmartCoach_Home","download","마이페이지","홈화면","mainvis",null,"analysis_impact_tab2","analysis_posture_tab1","analysis_posture_tab3","analysis_strategy_tab2","analysis_strategy_tab3","VTON_select_cloth","VTON_fin","키넥스활용목업1",null,"20251020","20251025","20251026","codex-clipboard-cb5feaca-5365-4c5f-a65d-736a30c75080","codex-clipboard-5cd6c2b1-e2ae-432e-b110-1b9cf7fc05bb","codex-clipboard-4f7e47b7-5ed7-44d5-b5fd-b4386f41f5e1","codex-clipboard-a6255ecb-e431-4341-bb34-5bc2db0ff60b","20251018","20251021","20251022","20251023","20251024","seg raket",null,"codex-clipboard-b823fdeb-04b9-4a20-9718-897ad84ba4d9","profile-cutout","pacelab-logo","ChatGPT 이미지 2026년 12월 16일 오후 01_46_36","달려라, 나의 페이스","도시 속 러닝_ 진지한 운동 순간","진취적인 도전, 빠르게 달리기","nmixx-stage",null,null,null,"nmixx-game-ui","zepeto-platform-hero","zepeto-platform-group","nmixx-key-interaction","nmixx-npc-dialogue","nmixx-game-selfie",null,"upupup-logo","roblox-platform-device",null,"dff238c3-ab82-49b1-8f49-93fb9874f761","0a6576d0-3723-4b8a-a28a-f3445a2ada2f","a","b","c","d","e","f","g","codex-clipboard-1e61e2f4-4652-4623-92ed-b93829ed3fcc","codex-clipboard-930b114a-d8a4-4fa9-ba6d-2438fa733661","post","Group 1597882484","cardstyle","옷 포스터","aitennis","ttsn","codex-clipboard-b79644ad-3dd6-4a57-a34b-01e4dec3274d","codex-clipboard-b90143e3-9012-413c-a993-d8b7ee02a8c7"]
 const photo=(i,alt)=>visuals[i]?'<img loading="lazy" decoding="async" alt="'+alt+'" src="'+visuals[i]+'">':''
 const chart12=`<svg viewBox="0 0 300 103" aria-label="성장 추세 예시" role="img"><path fill="#cfff0010" d="M10 25L80 48 150 62 220 52 289 32V92H10Z"/><path class="line12" pathLength="1" d="M10 25L80 48 150 62 220 52 289 32" fill="none" stroke="#cfff00" stroke-width="2"/>${[76,58,46,55,72].map((v,i)=>'<circle cx="'+(10+69.8*i)+'" cy="'+[25,48,62,52,32][i]+'" r="4" fill="#111" stroke="#cdff00"/><text x="'+(10+69.8*i)+'" y="'+[15,38,52,42,22][i]+'" text-anchor="middle" fill="white" font-size="12">'+v+'</text>').join('')}</svg>`
 const court12=`<svg viewBox="0 0 320 170" aria-label="베이스라인 중심의 체류 분포 예시" role="img"><defs><radialGradient id="hot12"><stop stop-color="#dcff00"/><stop offset=".5" stop-color="#6fb914"/><stop offset="1" stop-color="#009e86" stop-opacity="0"/></radialGradient></defs><rect x="3" y="7" width="314" height="155" fill="#283123"/><ellipse cx="54" cy="92" rx="65" ry="74" fill="url(#hot12)"/><path d="M10 14H310V156H10ZM10 32H310M10 138H310M160 6V164M78 32V138M242 32V138M78 85H242" stroke="#fff" fill="none"/></svg>`
@@ -1010,6 +1036,9 @@ function setupProductDeck(){
 
 }
 
+
+function fittingCase(){return `<section class="fitting-case" aria-label="VIRTUAL TRY-ON"><div class="pair"><article><small>04　/　SMART STYLE & FITTING</small><h2>운동 데이터 기반 추천과<br>가상 피팅 경험의 연결.</h2><p>운동 데이터를 개인화 제품 추천에 활용하는 사업 모델을 검토했습니다. 실력과 분석 결과에 기반한 AI 라켓 추천, 스타일 선호를 반영한 가상 피팅을 기획해 운동과 제품 탐색의 접점을 설계했습니다.</p><p class="case-decision">추가 촬영 없이 분석 영상의 3~5초 주요 장면에서 의상을 비교하도록 POC를 정의했습니다. Runway AI Aleph 2.0을 활용해 특정 부위의 의상과 아이템을 교체하고, 원래 동작과 주변 장면을 유지하는 영상 편집 흐름을 구성했습니다. 실시간 교체 경험은 응답 속도와 프레임 간 일관성을 검증할 목표로 설정했습니다.</p></article><div class="fitting18"><article>${photo(11,'노란 티셔츠와 반바지, 양말, 운동화 선택 화면')}<small>01　의상 선택</small></article><article>${photo(12,'테니스 서브 영상에서 노란 티셔츠 착용 결과 확인')}<small>02　피팅 결과</small></article></div></div><div class="fitting-pipeline"><small>VTON / INPUT TO COMPOSITING</small><h3>자세 데이터와 제품 정보를<br>하나의 합성 입력으로 연결했습니다.</h3><ol class="fitting-flow"><li><small>01 / BODY MAPPING</small><h4>YOLO 스켈레톤 기반 매핑</h4><p>어깨·팔꿈치·골반 등 관절 좌표를 기반으로 인물의 자세와 신체 부위별 위치·비율을 정리하고, 의상을 배치할 체형 매핑 기준으로 활용했습니다.</p></li><li><small>02 / PRODUCT DATA</small><h4>백엔드 제품 정보 구조화</h4><p>백엔드 관리 페이지의 제품 썸네일과 기초 정보를 데이터화하고, 사용자가 선택한 상품과 합성에 필요한 제품 이미지를 연결했습니다.</p></li><li><small>03 / VIRTUAL TRY-ON</small><h4>의상·아이템 선택 합성</h4><p>체형 매핑, 제품 정보, 제품 썸네일을 합성 입력으로 구성했습니다. 선택 부위의 의상·아이템을 교체하면서 원본 인물과 동작을 유지하는 경험을 설계했습니다.</p></li><li><small>04 / QUALITY FEEDBACK</small><h4>결과 축적과 품질 평가</h4><p>합성 결과를 제품·자세 조건과 함께 축적하고, 의상 디테일과 신체 정렬, 움직임 중 형태 일관성을 검토하는 개선 흐름을 정의했습니다.</p></li></ol></div><div class="fitting-learning"><small>GAN / ITERATIVE LEARNING</small><h3>합성 결과를 다음 학습의 근거로.</h3><p>GAN은 합성 이미지를 만드는 생성자와 실제·생성 이미지를 구분하는 판별자가 경쟁적으로 학습하는 구조입니다. 이를 활용한 품질 개선 방향으로, 체형 매핑과 제품 데이터를 바탕으로 만든 결과를 검수하고 학습 데이터를 선별해 반복 재학습하는 사이클을 설계했습니다.</p><div class="fitting-cycle" aria-label="합성 결과의 반복 학습 사이클"><span>합성 결과 축적</span><i aria-hidden="true">→</i><span>검수·데이터 선별</span><i aria-hidden="true">→</i><span>재학습</span><i aria-hidden="true">→</i><span>품질 평가·개선</span><i aria-hidden="true">↺</i></div><p class="fitting-status">Aleph 기반 영상 편집과 GAN 기반 학습 연구는 구분했습니다. 생성 횟수 자체가 품질 향상을 보장하지 않으므로, 재학습 전후 결과를 평가해 개선 여부를 확인하는 구조입니다.</p></div><div class="fitting-reference-grid"><figure>${photo(67,'인물·의류 입력과 TryonNet, GarmentNet, IP-Adapter를 연결한 VTON 구조 참고 도식')}<figcaption><strong>VTON 구조 참고</strong><br>인물의 자세 표현과 의류 이미지의 특징을 결합하는 확산 모델 기반 접근. Aleph 내부 구조를 나타내는 도식과는 구분했습니다.<br><a href="https://idm-vton.github.io/" target="_blank" rel="noopener">IDM-VTON 연구 참고 ↗</a></figcaption></figure><figure>${photo(68,'생성자와 판별자의 경쟁적 학습을 설명하는 GAN 개념 참고 도식')}<figcaption><strong>GAN 학습 개념 참고</strong><br>생성자와 판별자의 반복 학습 원리를 설명하는 개념 도식. 프로젝트의 실제 모델 구성도와는 구분했습니다.<br><a href="https://www.tensorflow.org/tutorials/generative/dcgan" target="_blank" rel="noopener">GAN 학습 원리 참고 ↗</a></figcaption></figure></div><p class="fitting-status"><a href="https://help.runwayml.com/hc/en-us/articles/52150503729171-Aleph-2-0-Prompting-Guide" target="_blank" rel="noopener">Aleph 2.0의 의상·액세서리 교체 기능 참고 ↗</a></p></section>`}
+
 function sportsCase(){
  const original=baseCase()
  return original.slice(0,original.indexOf('<section>'))+
@@ -1018,7 +1047,7 @@ function sportsCase(){
 
  '<div class="paper">'+switch12([3,4,5,6,7],'분석 목적에 따른<br>정보 구조와 탐색 설계.','02　/　ANALYSIS','일반 영상의 자세 분석, 고속 영상의 임팩트 정밀분석, 경기 영상의 전략 분석으로 입력 조건과 탐색 목적을 구분했습니다. 경기 전략은 랠리 길이와 포지셔닝 등 핵심 지표 중심의 POC로 범위를 조정했습니다.')+'</div>'+
  feedback12()+
- '<section class="pair" aria-label="VIRTUAL TRY-ON"><article><small>04　/　SMART STYLE & FITTING</small><h2>운동 데이터 기반 추천과<br>가상 피팅 경험의 연결.</h2><p>운동 데이터를 개인화 제품 추천에 활용하는 사업 모델을 검토했습니다. 실력과 분석 결과에 기반한 AI 라켓 추천, 스타일 선호를 반영한 가상 피팅을 기획해 운동과 제품 탐색의 접점을 설계했습니다.</p><p class="case-decision">추가 촬영에 따른 이용 부담을 줄이기 위해 분석 영상에서 3~5초의 주요 장면을 활용하는 POC를 정의했습니다. 모델 후보·입력 조건·예상 비용을 검토하고, 의상 선택부터 피팅 결과 확인까지의 UX를 설계했습니다. 실제 합성 품질과 홈 연동은 별도 검증 범위로 구분했습니다.</p></article><div class="fitting18"><article>'+photo(11,'노란 티셔츠와 반바지, 양말, 운동화 선택 화면')+'<small>01　의상 선택</small></article><article>'+photo(12,'테니스 서브 영상에서 노란 티셔츠 착용 결과 확인')+'<small>02　피팅 결과</small></article></div></section>'+
+ fittingCase()+
  original.slice(original.indexOf('<div class="paper">'),original.indexOf('<div class="paper"><section><article><small>03'))+
  outcomeCase()+productDeck()+original.slice(original.indexOf('<footer>'))
 }

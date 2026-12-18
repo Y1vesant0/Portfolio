@@ -276,3 +276,11 @@ console.log('PM/UX identity and separate game vs app/web measurement sources ver
  for(const file of ['app.mp4','b2b.mp4','app.jpg','b2b.jpg'])assert.deepEqual(fs.readFileSync('assets/videos/'+file),fs.readFileSync('dist/assets/videos/'+file));
  console.log('KINNEX demos: hero placement, app/B2B switching, pause, no autoplay, deferred loading and deployed media OK');
 }
+
+{
+ const fitting=vm.runInNewContext('fittingCase()',ctx);
+ for(const text of ['Aleph 2.0','YOLO 스켈레톤','백엔드','제품 썸네일','GAN','검수·데이터 선별','재학습','확산 모델'])assert(fitting.includes(text));
+ assert.equal((fitting.match(/<li>/g)||[]).length,4);
+ assert(fitting.includes(visualPaths[67])&&fitting.includes(visualPaths[68]));
+ console.log('Fitting: body mapping, product data, Aleph editing, reviewed GAN retraining and two reference diagrams OK');
+}
