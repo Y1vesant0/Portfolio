@@ -23,3 +23,8 @@ function render(images){return html.replace('/*VISUALS*/{}',()=>JSON.stringify(i
 fs.writeFileSync('dist/index.html',render(paths))
 fs.writeFileSync('portfolio-v18.html',render(embedded))
 console.log('Assets included:',names.filter(Boolean).length)
+
+// Keep recordings external in both outputs; do not inflate the image-embedded HTML.
+fs.mkdirSync('dist/assets/videos',{recursive:true})
+for(const file of ['app.mp4','b2b.mp4','app.jpg','b2b.jpg'])fs.copyFileSync('assets/videos/'+file,'dist/assets/videos/'+file)
+console.log('Product demo videos included: 2')

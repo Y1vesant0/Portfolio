@@ -254,3 +254,25 @@ console.log('PM/UX identity and separate game vs app/web measurement sources ver
  modal.onclick({target:modal,clientX:0,clientY:0});assert.equal(closed,2);
  console.log('Visual Archive: 12 supplied artworks, filters, modal content, close and focus restoration OK');
 }
+
+{
+ const demoSource=script.slice(script.indexOf('const demoClips='),script.indexOf('function planningCase(){'));
+ const buttons=[0,1].map((i)=>({dataset:{demoIndex:String(i)},pressed:String(i===0),getAttribute(){return this.pressed},setAttribute(name,value){this.pressed=value}}));
+ let pauses=0,loads=0,portrait=false;
+ const player={pause(){pauses++},load(){loads++},setAttribute(){}};
+ const caption={};const summary={};const duration={};
+ const stage={classList:{toggle(name,value){portrait=value}}};
+ const parts={'#kinnex-demo-player':player,'.demo-stage':stage,'.demo-caption h3':caption,'.demo-caption p':summary,'.demo-duration':duration};
+ const scope={m:{querySelector:selector=>parts[selector],querySelectorAll:()=>buttons}};
+ vm.runInNewContext(demoSource+';setupDemo()',scope);
+ const markup=vm.runInNewContext('demoCase()',scope);
+ assert(markup.includes('controls playsinline preload="none"'));
+ assert(!markup.includes('autoplay'));
+ buttons[0].onclick();assert.equal(pauses,0);
+ buttons[1].onclick();assert.equal(pauses,1);assert.equal(loads,1);assert(portrait);assert.equal(player.src,'assets/videos/b2b.mp4');assert.equal(buttons[1].pressed,'true');assert.equal(duration.textContent,'3:59');assert(caption.textContent.includes('B2B'));
+ buttons[0].onclick();assert.equal(pauses,2);assert(!portrait);assert.equal(player.src,'assets/videos/app.mp4');assert.equal(duration.textContent,'3:15');
+ const sports=vm.runInNewContext('sportsCase()',ctx);
+ assert(sports.indexOf('case-hero')<sports.indexOf('case-demo')&&sports.indexOf('case-demo')<sports.indexOf('case-context'));
+ for(const file of ['app.mp4','b2b.mp4','app.jpg','b2b.jpg'])assert.deepEqual(fs.readFileSync('assets/videos/'+file),fs.readFileSync('dist/assets/videos/'+file));
+ console.log('KINNEX demos: hero placement, app/B2B switching, pause, no autoplay, deferred loading and deployed media OK');
+}
