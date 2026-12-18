@@ -17,7 +17,10 @@ function gesture(dx,ms=350,type='pointerup'){
  const event={pointerId:1,isPrimary:true,button:0,clientX:200,clientY:100,timeStamp:0}
  el.onpointerdown(event)
  event.clientX-=dx;event.timeStamp=ms
- el.onpointermove(event);event.type=type;el[type==='pointerup'?'onpointerup':'onpointercancel'](event)
+ el.onpointermove(event)
+ // A child losing implicit touch capture must not end the gallery drag.
+ el.onlostpointercapture({...event,type:'lostpointercapture',target:el.children[0]})
+ event.type=type;el[type==='pointerup'?'onpointerup':'onpointercancel'](event)
  let blocked=false
  el.onclick({detail:1,preventDefault(){blocked=true}})
  return [el.scrollLeft,blocked]

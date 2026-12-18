@@ -913,9 +913,13 @@ function finish(e){
  go(d.index+(advance?Math.sign(dx):0))
  g.classList.remove('dragging')
 }
-g.onpointerup=g.onpointercancel=g.onlostpointercapture=finish
+g.onpointerup=g.onpointercancel=finish
+// Touch starts with implicit capture on the SVG child. Its loss bubbles
+// when the gallery takes capture, while the finger is still moving.
+g.onlostpointercapture=e=>{if(e.target===g)finish(e)}
 g.onclick=e=>{
- if(blockClick&&e.detail!==0){e.preventDefault();blockClick=false}
+ if(blockClick&&e.detail!==0){e.preventDefault();blockClick=false;return}
+ if(!e.ctrlKey&&!e.metaKey&&!e.shiftKey&&!e.altKey)sourceCard=e.target?.closest('.card')
 }
 g.onwheel=e=>{
  if(e.ctrlKey||drag)return
@@ -1297,7 +1301,33 @@ const content=url?'<a target="_blank" rel="noopener" href="'+url+'">'+poster(i)+
 m.innerHTML='<header><a href="#home">← Index</a><b class="face'+i+'">'+(url?'Pace Lab':p.title)+'</b>'+launch+'</header>'+content+'<section><h1>'+p.caption+'</h1>'+p.items.map(([title,role,desc,url])=>'<article><h2>'+title+'</h2><small>'+role+'</small><p>'+desc+'</p>'+(url?'<a target="_blank" rel="noopener" href="'+url+'">'+(i===5?'GitHub':'Pace Lab')+' ↗</a>':'')+'</article>').join('')+'</section><footer><a href="#home">← Index</a><a href="#'+ids[next]+'">'+names[next]+' →</a></footer>'
  showDetail()
 }
-onhashchange=route
+let sourceCard,iris
+onhashchange=async()=>{
+ iris?.remove()
+ iris=null
+ const card=sourceCard
+ sourceCard=null
+ const circle=card?.querySelector('circle')
+ if(!circle||g.hidden||card.hash!==location.hash||reduced.matches||!circle.animate)return route()
+ const {left,top,width,height}=circle.getBoundingClientRect()
+ if(!width)return route()
+ stopSlide()
+ const x=left+width/2,y=top+height/2
+ const radius=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y))
+ const layer=iris=document.createElement('div')
+ layer.className='iris'
+ layer.setAttribute('aria-hidden','true')
+ Object.assign(layer.style,{position:'fixed',inset:'0',zIndex:9999,background:circle.getAttribute('fill')})
+ document.body.append(layer)
+ const clip=r=>'circle('+r+'px at '+x+'px '+y+'px)'
+ await layer.animate([{clipPath:clip(width/2)},{clipPath:clip(radius+2)}],
+  {duration:340,easing:'cubic-bezier(.45,0,.2,1)',fill:'forwards'}).finished.catch(()=>{})
+ if(iris!==layer)return
+ route()
+ await layer.animate([{opacity:1},{opacity:0}],{duration:200}).finished.catch(()=>{})
+ layer.remove()
+ if(iris===layer)iris=null
+}
 route()
 </script></html>
 
