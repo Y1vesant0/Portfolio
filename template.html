@@ -101,10 +101,6 @@ main a{transition:opacity .2s}
 .kx .cloth{transition:fill .35s}
 @media(max-width:740px){.kx .pair{grid-template-columns:1fr;gap:32px}.kx p{font-size:16px}.kx figure{border-radius:12px}}
 .kx{--lime:#cdff00;background:#050605;overflow:clip}
-.kx .hero12{min-height:75svh;display:grid;grid-template-columns:1.3fr 1fr;align-items:center;gap:4%;padding-block:60px;background:radial-gradient(ellipse at 80% 55%,#34400988,transparent 54%)}
-.kx .word{font:400 clamp(40px,6vw,76px)/1 Jost,sans-serif;letter-spacing:.19em;margin-bottom:50px}
-.kx .hero12 h1{font-size:clamp(38px,4vw,62px)}
-.kx .hero12 em{font-style:normal;color:var(--lime)}
 .kx .device{background:#060705;border-radius:36px;border:5px solid #2c2d2c;box-shadow:0 0 0 1px #717471,0 30px 60px #0004;width:min(335px,93%);margin:auto;overflow:hidden;color:white;position:relative}
 .kx .screen12{padding:24px 15px;min-height:505px;background:radial-gradient(ellipse at top,#242a0c,transparent 40%)}
 .kx .panel12{background:#131413;border:1px solid #32342e;border-radius:16px;padding:16px;margin-top:14px}
@@ -135,7 +131,7 @@ main a{transition:opacity .2s}
 .kx .demo12{font-size:12px;color:#878d83;letter-spacing:0;margin-top:14px}
 @keyframes draw12{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
 @keyframes show12{from{opacity:.3;transform:translateY(9px)}}
-@media(max-width:740px){.kx .hero12{grid-template-columns:1fr;gap:30px}.kx .word{margin-bottom:28px}.kx .shot{max-height:65svh}.kx .wide12 img{border-radius:0}.kx .video12{padding:15px}}
+@media(max-width:740px){.kx .shot{max-height:65svh}.kx .wide12 img{border-radius:0}.kx .video12{padding:15px}}
 
 .kx>img{max-width:1560px;margin:auto}
 .kx .shot{scrollbar-color:#829733 #0d0d0d}
@@ -204,11 +200,12 @@ header a,footer a,.card .study{min-height:44px;display:inline-flex;align-items:c
 /* Product decisions and supporting material */
 .kx .case-context>article{max-width:760px}
 .kx .case-role{border-top:1px solid #ffffff29;margin-top:32px;padding-top:24px}
-.kx .case-role p{font-size:15px;max-width:none;margin:10px 0 36px}
-.kx .case-process{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;padding:0;margin:28px 0 0}
+.kx .case-role p{margin:10px 0 32px}
+.kx .case-process{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 5%;padding:0;margin:0;counter-reset:responsibility}
 .kx .case-process li{border-top:1px solid #ffffff29;padding-top:20px;min-width:0}
-.kx .case-process b{font-size:17px;font-weight:600;line-height:1.5}
-.kx .case-process p{font-size:15px;margin:12px 0 0}
+.kx .case-process h3{display:flex;align-items:baseline;gap:12px;font-size:clamp(18px,1.7vw,21px);margin:0;line-height:1.5}
+.kx .case-process h3::before{counter-increment:responsibility;content:counter(responsibility,decimal-leading-zero);color:var(--lime);font:500 14px Jost,sans-serif;letter-spacing:.04em}
+.kx .case-process p{margin:10px 0 0}
 .kx .case-evidence{margin-top:28px;border-top:1px solid #ffffff29}
 .kx .case-evidence summary{cursor:pointer;min-height:44px;padding:16px 0;font-size:14px;line-height:1.6;color:inherit;overflow-wrap:anywhere}
 .kx .case-evidence summary:focus-visible{outline:2px solid #3264ff;outline-offset:4px}
@@ -218,29 +215,87 @@ header a,footer a,.card .study{min-height:44px;display:inline-flex;align-items:c
 .kx .case-note{font-size:14px;margin-top:32px;max-width:760px}
 .kx .paper .case-evidence{border-color:#0002}
 .kx .case-report{max-width:595px;margin-inline:auto}
-@media(max-width:740px){.kx .case-process{grid-template-columns:1fr;gap:20px}.kx .case-process p{font-size:15px}.kx .case-outcome>.pair{gap:20px}}
+@media(max-width:740px){.kx .case-process{grid-template-columns:1fr;gap:24px}.kx .case-outcome>.pair{gap:20px}}
 
-.kx .case-scope{margin-top:36px;max-width:760px}.kx .case-scope>p{font-size:16px}.kx .case-decision{font-size:16px;color:#e1e5dd;max-width:570px}.kx .paper .case-decision{color:#343b32}.kx .chip12 + p{border-top:1px solid #80808040;padding-top:16px}
+.kx .case-decision{font-size:16px;color:#e1e5dd;max-width:570px}.kx .paper .case-decision{color:#343b32}.kx .chip12 + p{border-top:1px solid #80808040;padding-top:16px}
 
-/* Main visual: live text on the image's left negative space */
-.kx .case-hero{position:relative;isolation:isolate;max-width:1560px;width:100%;aspect-ratio:1846/1077;display:flex;align-items:center;padding:0;overflow:hidden;background:#050605}
-.kx .hero-media{position:absolute;inset:0;z-index:-1}
-.kx .hero-media img{display:block;width:100%;height:100%;object-fit:cover}
-.kx .hero-copy{width:40%;margin-left:5%;padding:40px 0}
-.kx .hero-copy small{font-size:clamp(10px,.85vw,13px);letter-spacing:.1em}
-.kx .hero-copy h1{font-size:clamp(30px,3.3vw,52px);line-height:1.2;letter-spacing:-.04em;margin:24px 0;text-wrap:balance}
-.kx .hero-copy p{font-size:clamp(15px,1.2vw,19px);line-height:1.7;color:#c6cbc3;margin:0}
-.kx .hero-role{display:flex;flex-direction:column;gap:8px;margin-top:32px;font-size:11px;line-height:1.4;letter-spacing:.1em;color:#d0d4ca}
-@media(max-width:1000px){
- .kx .case-hero{aspect-ratio:auto;display:flex;flex-direction:column;align-items:stretch}
- .kx .hero-copy{width:auto;margin:0;padding:48px max(20px,env(safe-area-inset-left)) 28px}
- .kx .hero-copy small{font-size:11px}
- .kx .hero-copy h1{font-size:clamp(32px,6vw,48px);margin:20px 0}
- .kx .hero-copy p{font-size:17px}
- .kx .hero-role{flex-direction:row;flex-wrap:wrap;gap:8px 20px;margin-top:24px;font-size:10px}
- .kx .hero-media{position:relative;inset:auto;z-index:auto;aspect-ratio:1/1;max-height:680px}
- .kx .hero-media img{object-position:right center}
- .kx .hero-copy{order:-1}
+/* KINNEX opening. Reserve space for the index bar, then scale the whole composition. */
+.kx .case-opening{
+ --bar:clamp(76px,10svh,100px);
+ --available:calc(100svh - var(--bar));
+ --stage-width:min(1560px,max(940px,calc(var(--available) / .61)));
+ background:linear-gradient(transparent 84%,#050605),
+  radial-gradient(ellipse 53% 64% at 84% 39%,#aac81938,transparent 94%),
+  radial-gradient(ellipse 30% 55% at 54% 60%,#22261a,transparent 99%),#080a08;
+}
+.kx .case-opening header,.kx .case-hero{max-width:var(--stage-width);width:100%;padding:0}
+.kx .case-hero{container-type:inline-size}
+.kx .case-opening header{height:var(--bar);padding-inline:min(5.2vw,calc(var(--stage-width) * .052))}
+.kx .hero-stage{
+ position:relative;isolation:isolate;height:clamp(61cqw,var(--available),75cqw);
+ --phone-width:22.4cqw;--gap:68.3%;--drop:2.89%;
+}
+.kx .hero-copy{position:absolute;left:5.2%;top:50%;transform:translateY(-50%);width:max-content}
+.kx .hero-mark{color:var(--lime);width:18cqw;height:auto}
+.kx .hero-copy h1{
+ margin:3.5cqw 0 0;color:#fafbf6;
+ font:630 4.18cqw/1.21 "Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+ letter-spacing:-.058em;white-space:nowrap;
+}
+.kx .hero-role{margin-top:5.3cqw;font:500 clamp(12px,1.49cqw,20px)/1.65 Jost,var(--ui-font);letter-spacing:.025em;color:#bdc2ba}
+.kx .hero-fan{position:absolute;left:65.8%;top:calc(50% - 1.1cqw);transform:rotate(5deg)}
+/* Shared 393 × 852 screen and a 15-unit rim. Slots only move and rotate. */
+.kx .hero-phone[data-slot]{
+ --x:0px;--y:0px;--angle:0deg;
+ position:absolute;left:0;top:0;z-index:3;
+ width:var(--phone-width);height:auto;min-height:0;aspect-ratio:423/882;
+ padding:0;border:0;border-radius:15.9% / 7.55%;background:transparent;
+ touch-action:manipulation;user-select:none;
+ transform:translate(calc(-50% + var(--x)),calc(-50% + var(--y))) rotate(var(--angle));
+ transition:transform .72s cubic-bezier(.2,.8,.18,1),z-index .46s linear;
+}
+.kx .hero-phone[data-slot=left]{--x:calc(-1 * var(--gap));--y:var(--drop);--angle:-11deg;z-index:2}
+.kx .hero-phone[data-slot=right]{--x:var(--gap);--y:var(--drop);--angle:11deg;z-index:1}
+.kx .hero-body{
+ position:absolute;inset:0;border-radius:inherit;isolation:isolate;
+ background:
+  linear-gradient(164deg,#0000 2%,#fff7 4%,#0000 6%,#0000 26%,#fff2 27%,#0000 33%),
+  linear-gradient(90deg,#262723,#81827d .45%,#f7f7ef 1.1%,#777972 1.6%,#161716 2.2%,#63645d 5%,#d5d7cc 10%,#787974 14%,#282926 21%,#aaaba5 46%,#53544f 67%,#f0f0ec 86%,#838581 91%,#20211e 96%,#727370 98%,#e7e7e2 99%,#494943 99.55%,#111);
+ box-shadow:0 0 0 .105cqw #181a16,inset 0 .14cqw .12cqw #ffffffad,inset 0 -.1cqw .15cqw #151711,
+  0 .18cqw .1cqw #343534,0 .32cqw .08cqw #181a17,0 1.5cqw 2.8cqw -.6cqw #0009,0 3.4cqw 6cqw -1.4cqw #0009;
+}
+.kx .hero-body::before{
+ content:"";position:absolute;inset:.72% 1.5%;border-radius:14.95% / 7.1%;background:#030403;
+ box-shadow:0 -.07cqw .04cqw #151613,inset 0 0 0 .08cqw #101110,inset 0 .11cqw .28cqw #393939;
+}
+.kx .hero-body::after,.kx .hero-keys{
+ content:"";position:absolute;top:29%;right:-.68%;width:1%;height:11.2%;z-index:-1;
+ border-radius:1cqw;background:linear-gradient(#353733,#b7b9b3 4%,#5c5c59 10%,#2b2d29 90%,#7b7d77 97%,#151613);
+}
+.kx .hero-keys{top:25%;left:-.72%;height:8.1%;box-shadow:0 calc(var(--phone-width)*.212) #464843}
+.kx .hero-glass{
+ position:absolute;inset:calc(var(--phone-width) * 15 / 423);overflow:hidden;
+ border-radius:13.5% / 6.18%;background:#040504;box-shadow:0 0 0 .075cqw #181917;
+}
+.kx .hero-glass img{width:100%;height:100%;object-fit:cover;object-position:center top;pointer-events:none}
+.kx .hero-glass::before{
+ content:"";position:absolute;left:35%;width:30%;height:4.1%;top:1%;border-radius:999px;
+ box-shadow:0 0 .25cqw #262626;background:radial-gradient(circle at 86% 50%,#162846,#000716 4%,#0d0f13 5%,#000 6%);
+}
+.kx .hero-glass::after{
+ content:"";position:absolute;inset:0;background:linear-gradient(119deg,#ffffff0d,transparent 22%,transparent 70%,#c8c8c80c);
+}
+@media(hover:hover) and (pointer:fine){
+ .kx .hero-phone:hover .hero-glass::after{background:linear-gradient(119deg,#ffffff22,transparent 38%)}
+}
+@media(max-width:640px){
+ .kx .case-opening{background:linear-gradient(transparent 80%,#050605),radial-gradient(ellipse 105% 83% at 85% 78%,#343d10,transparent 90%),#080a08}
+ .kx .hero-stage{height:111cqw;--phone-width:32.4cqw;--gap:69.44%;--drop:2.66%}
+ .kx .hero-fan{left:49.5%;top:65.5cqw}
+ .kx .hero-copy{left:7%;top:8cqw;transform:none}
+ .kx .hero-mark{width:34cqw}
+ .kx .hero-copy h1{font-size:6.1cqw;line-height:1.2;margin-top:3.2cqw}
+ .kx .hero-copy h1 br,.kx .hero-role{display:none}
 }
 
 
@@ -281,16 +336,15 @@ header a,footer a,.card .study{min-height:44px;display:inline-flex;align-items:c
 .kx h3{font-size:clamp(24px,2.3vw,30px);line-height:1.4;letter-spacing:-.02em;margin:20px 0 16px;word-break:keep-all;overflow-wrap:anywhere}
 .kx small{font-size:13px;line-height:1.65;letter-spacing:.06em}
 .kx .case-role p{font-size:17px;line-height:1.85;max-width:44em}
-.kx .case-scope>p,.kx .case-decision{font-size:18px;line-height:1.85}
+.kx .case-decision{font-size:18px;line-height:1.85}
 .kx .case-process p,.kx .chip12 + p,.kx .impact-concept p{font-size:16px;line-height:1.85}
-.kx .case-process b,.kx .pose-steps b{line-height:1.6}
+.kx .pose-steps b{line-height:1.6}
 .kx .pose-steps span{font-size:16px;line-height:1.8;color:#c9d0c3}
 .kx .case-note{font-size:15px;line-height:1.85;max-width:44em}
 .kx .case-evidence summary{font-size:15px;line-height:1.7;min-height:48px;padding-block:16px}
 .kx .case-outcome>.pair{gap:40px}
-.kx .hero-copy p{color:#d0d5cc;line-height:1.8}
 @media(max-width:740px){
- .kx p,.kx .case-scope>p,.kx .case-decision{font-size:17px;line-height:1.85}
+ .kx p,.kx .case-decision{font-size:17px;line-height:1.85}
  .kx h2{font-size:clamp(28px,7.4vw,36px);line-height:1.32;margin:16px 0 24px}
  .kx h3{font-size:24px;line-height:1.4}
  .kx .case-role p{font-size:16px}
@@ -791,6 +845,23 @@ html:has(.va-modal[open]){overflow:hidden}
 .kx .impact-images figcaption{display:block;margin-top:12px;font-size:12px;line-height:1.7}
 @media(max-width:740px){.kx .pose-references img{height:260px}.kx .fitting-flow{grid-template-columns:1fr}.kx .fitting-example>img,.kx .fitting-compare{height:280px}.kx .fitting-compare img{height:254px}.kx .impact-images img{height:200px}}
 
+.kx .swing-signals{
+ display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px 24px;
+ margin-top:56px;padding-top:40px;border-top:1px solid #ffffff26;
+}
+.kx .swing-signals h3{margin:14px 0}
+.kx .swing-signals p{margin:0;font-size:16px;line-height:1.75}
+.kx .swing-signals figure{padding:0;background:none;border-radius:0;min-width:0}
+.kx .swing-signals img{aspect-ratio:2;object-fit:contain;background:white;border-radius:10px}
+.kx .swing-signals figcaption{display:block;margin-top:16px;font-size:15px;line-height:1.7;word-break:keep-all;text-wrap:pretty}
+.kx .swing-signals strong{display:block;font-size:17px;font-weight:600;color:#fafbf6;margin-bottom:4px}
+@media(max-width:960px){.kx .swing-signals{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){
+ .kx .swing-signals{grid-template-columns:1fr;gap:32px;margin-top:40px;padding-top:32px}
+ .kx .swing-signals figure{width:100%;max-width:390px;justify-self:center}
+ .kx .swing-signals figcaption{margin-top:12px}
+}
+
 
 /* More Games: thumbnail-only marquee. */
 .meta-page .more-game-card{border:0;border-radius:8px;background:none}
@@ -800,7 +871,7 @@ html:has(.va-modal[open]){overflow:hidden}
 <script>
 const projects=/*DATA*/
 projects.push({title:'About',caption:'이상준 · PM & UX/UI Designer',items:[
-['신사유람단','2025.05 — 현재 · Product Design & PM','스포츠 분석과 패션 추천 서비스에서 제품 기획과 UX/UI 디자인을 맡고 있습니다.'],
+['신사유람단','2025.05 — 현재 · Product Design & PM','스포츠 분석과 패션 추천 서비스의 제품 기획과 UX/UI 디자인을 맡고 있습니다. 키넥스에서는 실사용자와 필요한 기능을 논의하며 제품·시장 적합성(PMF)을 검토합니다. 직접 만든 POC를 개발팀에 전달하고 개발 작업 요청과 일정 조율, 지원사업 관리까지 담당합니다.'],
 ['벌스워크','2021.10 — 2024.08 · UX/UI Designer','제페토와 로블록스에서 게임 인터페이스를 설계하고 구현했습니다.'],
 ['애드니즈컴퍼니','2021.02 — 2021.10 · Mobile UX/UI & PM','카셰어링 앱의 UX 기획과 개발 일정 관리, 출시 후 온보딩을 맡았습니다.'],
 ['웹과 그래픽 디자인','2015 — 2021 · Web & Graphic Design','여행, 스포츠, 커피 브랜드의 웹사이트와 패키지를 제작했습니다.','https://github.com/y1vesant0']]})
@@ -953,7 +1024,7 @@ if(document.fonts){
  document.fonts.addEventListener('loadingdone',fitPosters)
 }
 const visuals=/*VISUALS*/{}
-const shotList=["SmartCoach_Home","download","마이페이지","홈화면","mainvis",null,"analysis_impact_tab2","analysis_posture_tab1","analysis_posture_tab3","analysis_strategy_tab2","analysis_strategy_tab3","VTON_select_cloth","VTON_fin","키넥스활용목업1",null,"20251020","20251025","20251026","codex-clipboard-cb5feaca-5365-4c5f-a65d-736a30c75080","codex-clipboard-5cd6c2b1-e2ae-432e-b110-1b9cf7fc05bb","codex-clipboard-4f7e47b7-5ed7-44d5-b5fd-b4386f41f5e1","codex-clipboard-a6255ecb-e431-4341-bb34-5bc2db0ff60b","20251018","20251021","20251022","20251023","20251024","seg raket",null,"codex-clipboard-b823fdeb-04b9-4a20-9718-897ad84ba4d9","profile-cutout","pacelab-logo","ChatGPT 이미지 2026년 12월 16일 오후 01_46_36","달려라, 나의 페이스","도시 속 러닝_ 진지한 운동 순간","진취적인 도전, 빠르게 달리기","nmixx-stage",null,null,null,"nmixx-game-ui","zepeto-platform-hero","zepeto-platform-group","nmixx-key-interaction","nmixx-npc-dialogue","nmixx-game-selfie",null,"upupup-logo","roblox-platform-device",null,"dff238c3-ab82-49b1-8f49-93fb9874f761","0a6576d0-3723-4b8a-a28a-f3445a2ada2f","a","b","c","d","e","f","g","codex-clipboard-1e61e2f4-4652-4623-92ed-b93829ed3fcc","codex-clipboard-930b114a-d8a4-4fa9-ba6d-2438fa733661","post","Group 1597882484","cardstyle","옷 포스터","aitennis","ttsn","codex-clipboard-b79644ad-3dd6-4a57-a34b-01e4dec3274d","codex-clipboard-b90143e3-9012-413c-a993-d8b7ee02a8c7"]
+const shotList=["SmartCoach_Home","download","마이페이지","홈화면","mainvis",null,"analysis_impact_tab2","analysis_posture_tab1","analysis_posture_tab3","analysis_strategy_tab2","analysis_strategy_tab3","VTON_select_cloth","VTON_fin","키넥스활용목업1",null,"20251020","20251025","20251026","codex-clipboard-cb5feaca-5365-4c5f-a65d-736a30c75080","codex-clipboard-5cd6c2b1-e2ae-432e-b110-1b9cf7fc05bb","codex-clipboard-4f7e47b7-5ed7-44d5-b5fd-b4386f41f5e1","codex-clipboard-a6255ecb-e431-4341-bb34-5bc2db0ff60b","20251018","20251021","20251022","20251023","20251024","seg raket",null,"codex-clipboard-b823fdeb-04b9-4a20-9718-897ad84ba4d9","profile-cutout","pacelab-logo","ChatGPT 이미지 2026년 12월 16일 오후 01_46_36","달려라, 나의 페이스","도시 속 러닝_ 진지한 운동 순간","진취적인 도전, 빠르게 달리기","nmixx-stage",null,null,null,"nmixx-game-ui","zepeto-platform-hero","zepeto-platform-group","nmixx-key-interaction","nmixx-npc-dialogue","nmixx-game-selfie",null,"upupup-logo","roblox-platform-device",null,"dff238c3-ab82-49b1-8f49-93fb9874f761","0a6576d0-3723-4b8a-a28a-f3445a2ada2f","a","b","c","d","e","f","g","codex-clipboard-1e61e2f4-4652-4623-92ed-b93829ed3fcc","codex-clipboard-930b114a-d8a4-4fa9-ba6d-2438fa733661","post","Group 1597882484","cardstyle","옷 포스터","aitennis","ttsn","codex-clipboard-b79644ad-3dd6-4a57-a34b-01e4dec3274d","codex-clipboard-b90143e3-9012-413c-a993-d8b7ee02a8c7","Group 1597881162","Group 1597882487","Group 1597882486","Group 1597882485","Group 1597881163"]
 const photo=(i,alt)=>visuals[i]?'<img loading="lazy" decoding="async" alt="'+alt+'" src="'+visuals[i]+'">':''
 const chart12=`<svg viewBox="0 0 300 103" aria-label="성장 추세 예시" role="img"><path fill="#cfff0010" d="M10 25L80 48 150 62 220 52 289 32V92H10Z"/><path class="line12" pathLength="1" d="M10 25L80 48 150 62 220 52 289 32" fill="none" stroke="#cfff00" stroke-width="2"/>${[76,58,46,55,72].map((v,i)=>'<circle cx="'+(10+69.8*i)+'" cy="'+[25,48,62,52,32][i]+'" r="4" fill="#111" stroke="#cdff00"/><text x="'+(10+69.8*i)+'" y="'+[15,38,52,42,22][i]+'" text-anchor="middle" fill="white" font-size="12">'+v+'</text>').join('')}</svg>`
 const court12=`<svg viewBox="0 0 320 170" aria-label="베이스라인 중심의 체류 분포 예시" role="img"><defs><radialGradient id="hot12"><stop stop-color="#dcff00"/><stop offset=".5" stop-color="#6fb914"/><stop offset="1" stop-color="#009e86" stop-opacity="0"/></radialGradient></defs><rect x="3" y="7" width="314" height="155" fill="#283123"/><ellipse cx="54" cy="92" rx="65" ry="74" fill="url(#hot12)"/><path d="M10 14H310V156H10ZM10 32H310M10 138H310M160 6V164M78 32V138M242 32V138M78 85H242" stroke="#fff" fill="none"/></svg>`
@@ -1021,7 +1092,29 @@ function setupDemo(){
  });
 }
 
-function planningCase(){return `<section class="case-context"><article><small>PRODUCT STRATEGY　/　PM & UX DESIGN</small><h2>훈련 접근성을 높이는<br>모바일 AI 코칭 서비스.</h2><p>별도의 트레이닝 일정과 전문 장비가 필요한 이용 부담에 주목했습니다. 일상적인 플레이 영상을 분석하고 다음 훈련에 활용할 수 있도록, 스마트폰 기반의 개인화 코칭 경험을 기획했습니다. 영상 한 건의 결과 확인에 그치던 구조를 사용자별 트레이닝 로그와 이전 분석 비교, 구간별 코칭으로 확장하는 방향을 설정했습니다.</p></article><div class="case-role"><small>MY CONTRIBUTION</small><p>PM과 UX/UI 디자이너를 겸하며 기능 기획, 인하우스 코드 테스트, 개발팀과의 POC 범위 협의, 정보 구조 및 화면 설계를 수행했습니다.</p></div><div class="case-scope"><small>SCOPE　/　기술 검토와 구현 범위 정의</small><h3>기술 검토를 기반으로<br>POC 범위와 설계 방향을 정의했습니다.</h3><p>각 기능의 인하우스 코드 테스트 결과를 바탕으로 개발팀과 구현 가능성을 검토했습니다. 합의한 POC 범위를 사용자 흐름과 화면 설계의 기준으로 삼았습니다. 기존 모델의 재활용 범위와 추가 학습 필요성을 검토하고, 핵심 기능 구현과 시각적 완성도 개선의 일정을 분리했습니다.</p></div><ol class="case-process"><li><b>01　기능 검토</b><p>기획한 기능의 동작을 인하우스 코드 테스트로 확인했습니다.</p></li><li><b>02　POC 범위 협의</b><p>개발팀과 테스트 결과를 검토하고 구현 가능한 기능 범위를 정리했습니다.</p></li><li><b>03　UX/UI 설계</b><p>확정한 범위를 바탕으로 촬영·분석·코칭·추천의 정보 구조와 화면을 설계했습니다.</p></li></ol></section>`}
+function planningCase(){
+ return `<section class="case-context">
+  <article>
+   <small>PRODUCT STRATEGY　/　PM & UX DESIGN</small>
+   <h2>스윙 분석에서<br>다음 훈련까지.</h2>
+   <p>별도 장비 없이 스마트폰으로 찍은 영상만으로 스윙을 점검할 수 있도록 키넥스를 기획했습니다. 한 번의 분석이 다음 훈련으로 이어지도록 개인별 훈련 기록, 이전 분석과의 비교, 구간별 코칭을 설계했습니다.</p>
+  </article>
+  <div class="case-role">
+   <small>MY CONTRIBUTION</small>
+   <p>PM으로서 사용자 요구를 파악하고 개발 일정과 지원사업을 관리했습니다. UX/UI 디자이너로서 촬영부터 분석, 코칭, 제품 추천까지 이어지는 앱의 정보 구조와 화면을 설계했습니다.</p>
+  </div>
+  <ol class="case-process" aria-label="제품 기획과 프로젝트 관리 업무">
+   <li><h3>PMF 기획과 실사용자 미팅</h3>
+    <p>제품·시장 적합성(PMF)을 검토하기 위해 실사용자와 만나 훈련 중 겪는 불편과 필요한 기능을 논의했습니다. 이 의견을 바탕으로 먼저 검증할 기능을 정했습니다.</p></li>
+   <li><h3>POC 제작과 개발팀 전달</h3>
+    <p>인하우스 코드로 핵심 기능을 테스트한 뒤 POC를 직접 제작해 개발팀에 전달했습니다. 기존 모델을 활용할 부분과 추가 학습이 필요한 부분을 함께 검토했습니다.</p></li>
+   <li><h3>개발 작업 요청과 일정 관리</h3>
+    <p>개발팀과 구현 범위를 정하고 기능별로 작업을 요청했습니다. 핵심 기능 구현과 화면 개선은 일정을 나눠 관리하고, 진행 상황에 맞춰 우선순위를 조율했습니다.</p></li>
+   <li><h3>지원사업 관리</h3>
+    <p>KSPO 스포츠테크 지원사업의 주요 일정과 진행 상황을 관리했습니다. 사업 일정에 맞춰 필요한 작업을 확인하고 제품 개발 계획에 반영했습니다.</p></li>
+  </ol>
+ </section>`
+}
 function outcomeCase(){return `<div class="paper"><section class="case-outcome"><article><small>07　/　REVIEW & NEXT STEPS</small><h2>외부 평가를 통한 방향 점검과<br>후속 검증 과제 도출.</h2><p>KSPO 스포츠테크 지원사업 선정 이후 ASPN 데모데이에서 제품 및 사업 방향에 대한 외부 평가를 받았습니다. 스마트폰 기반 접근성과 분석 데이터를 실제 훈련 행동으로 연결하는 코칭 방향이 긍정적으로 평가됐습니다.</p></article><div class="pair"><article><h3>외부 평가에서 확인한 강점</h3><p>모바일 기반의 접근성, 라켓 스포츠와 아카데미 중심의 시장 설정, 분석 결과를 후속 훈련으로 연결하는 코칭 경험이 강점으로 언급됐습니다.</p></article><article><h3>추가 검증 및 사업 구체화 과제</h3><p>실제 훈련 환경에서의 분석 신뢰성과 사용자 가치를 검증하고, 우선 고객과 초기 수익 모델을 구체화할 필요가 있습니다. 기존 동작 분석 서비스 대비 차별성 역시 후속 검증 과제로 정리했습니다.</p></article></div><p class="case-note">외부 평가와 제품 성과를 구분했습니다. 분석 정확도·재사용률·매출 등 정량 성과는 실사용 검증을 통해 확인할 과제입니다.</p><details class="case-evidence"><summary>ASPN 데모데이 심사 후기 원문 보기</summary><div class="case-docs case-report">${photo(18,'2026 ASPN SPORT TECH 심사 후기: 모바일 접근성과 코칭 방향에 대한 긍정 평가, 실사용 검증과 사업 모델 명확화에 대한 제언')}</div></details></section></div>`}
 
 
@@ -1109,11 +1202,71 @@ function analysisPocCase(){return `<section class="analysis-poc" aria-labelledby
 
 function fittingCase(){return `<section class="fitting-case" aria-label="VIRTUAL TRY-ON"><div class="pair"><article><small>04　/　SMART STYLE & FITTING</small><h2>운동 데이터 기반 추천과<br>가상 피팅 경험의 연결.</h2><p class="case-decision">추가 촬영 없이 분석 영상의 3~5초 주요 장면에서 의상을 비교하도록 POC를 정의했습니다. Runway AI Aleph 2.0을 활용해 특정 부위의 의상과 아이템을 교체하고, 원래 동작과 주변 장면을 유지하는 영상 편집 흐름을 구성했습니다. 실시간 교체 경험은 응답 속도와 프레임 간 일관성을 검증할 목표로 설정했습니다.</p></article><div class="fitting18"><article>${photo(11,'노란 티셔츠와 반바지, 양말, 운동화 선택 화면')}<small>01　의상 선택</small></article><article>${photo(12,'테니스 서브 영상에서 노란 티셔츠 착용 결과 확인')}<small>02　피팅 결과</small></article></div></div><div class="fitting-pipeline"><small>VTON / INPUT TO COMPOSITING</small><h3>자세 데이터와 제품 정보를<br>하나의 합성 입력으로 연결했습니다.</h3><ol class="fitting-flow"><li><small>01 / BODY MAPPING</small><h4>YOLO 스켈레톤 기반 매핑</h4><figure class="fitting-example">${photo(21,'관절 좌표와 스켈레톤을 추출한 체형 매핑 입력 예시')}<figcaption>관절 좌표 추출 예시</figcaption></figure><p>관절 좌표로 신체 부위의 위치·비율을 파악해 의상 정렬 기준을 만듭니다.</p></li><li><small>02 / PRODUCT DATA</small><h4>백엔드 제품 정보 구조화</h4><figure class="fitting-example">${photo(11,'상품 썸네일과 선택 의상 입력 예시')}<figcaption>제품 썸네일 입력 예시</figcaption></figure><p>제품 썸네일과 기초 정보를 구조화해 선택 상품의 합성 입력으로 연결합니다.</p></li><li><small>03 / VIRTUAL TRY-ON</small><h4>의상·아이템 선택 합성</h4><figure class="fitting-example">${photo(12,'선택한 의상의 가상 피팅 합성 결과 예시')}<figcaption>선택 의상 합성 결과</figcaption></figure><p>체형·제품 데이터를 결합해 동작을 유지하며 의상과 아이템을 교체합니다.</p></li><li><small>04 / QUALITY FEEDBACK</small><h4>결과 축적과 품질 평가</h4><figure class="fitting-example"><div class="fitting-compare">${photo(11,'의상 선택 입력')}${photo(12,'피팅 결과 비교')}</div><figcaption>입력·결과 비교 예시</figcaption></figure><p>결과의 정렬·의상 디테일·프레임 일관성을 검수해 개선 데이터를 축적합니다.</p></li></ol></div><details class="tech-disclosure fitting-learning"><summary>GAN · 반복 학습 흐름 보기</summary><div class="tech-disclosure-body"><p>GAN은 합성 이미지를 만드는 생성자와 실제·생성 이미지를 구분하는 판별자가 경쟁적으로 학습하는 구조입니다. 이를 활용한 품질 개선 방향으로, 체형 매핑과 제품 데이터를 바탕으로 만든 결과를 검수하고 학습 데이터를 선별해 반복 재학습하는 사이클을 설계했습니다.</p><div class="fitting-cycle" aria-label="합성 결과의 반복 학습 사이클"><span>합성 결과 축적</span><i aria-hidden="true">→</i><span>검수·데이터 선별</span><i aria-hidden="true">→</i><span>재학습</span><i aria-hidden="true">→</i><span>품질 평가·개선</span><i aria-hidden="true">↺</i></div><p class="fitting-status">Aleph 기반 영상 편집과 GAN 기반 학습 연구는 구분했습니다. 생성 횟수 자체가 품질 향상을 보장하지 않으므로, 재학습 전후 결과를 평가해 개선 여부를 확인하는 구조입니다.</p></div></details><div class="fitting-reference-grid"><details class="tech-disclosure"><summary>VTON 구조 참고 보기</summary><figure>${photo(67,'인물·의류 입력과 TryonNet, GarmentNet, IP-Adapter를 연결한 VTON 구조 참고 도식')}<figcaption><strong>VTON 구조 참고</strong><br>인물의 자세 표현과 의류 이미지의 특징을 결합하는 확산 모델 기반 접근. Aleph 내부 구조를 나타내는 도식과는 구분했습니다.<br><a href="https://idm-vton.github.io/" target="_blank" rel="noopener">IDM-VTON 연구 참고 ↗</a></figcaption></figure></details><details class="tech-disclosure"><summary>GAN 구조 참고 보기</summary><figure>${photo(68,'생성자와 판별자의 경쟁적 학습을 설명하는 GAN 개념 참고 도식')}<figcaption><strong>GAN 학습 개념 참고</strong><br>생성자와 판별자의 반복 학습 원리를 설명하는 개념 도식. 프로젝트의 실제 모델 구성도와는 구분했습니다.<br><a href="https://www.tensorflow.org/tutorials/generative/dcgan" target="_blank" rel="noopener">GAN 학습 원리 참고 ↗</a></figcaption></figure></details></div><p class="fitting-status"><a href="https://help.runwayml.com/hc/en-us/articles/52150503729171-Aleph-2-0-Prompting-Guide" target="_blank" rel="noopener">Aleph 2.0의 의상·액세서리 교체 기능 참고 ↗</a></p></section>`}
 
+function sportsHero(){
+ const phone=(slot,id,label)=>`
+  <button type="button" class="hero-phone" data-slot="${slot}" data-screen="${label}"
+    aria-pressed="${slot==='center'}" aria-label="${label} 화면">
+   <span class="hero-body"><span class="hero-keys"></span><span class="hero-glass">
+    <img src="${visuals[id]}" alt="" draggable="false" decoding="async" fetchpriority="${slot==='center'?'high':'auto'}">
+   </span></span>
+  </button>`
+ return `<section class="case-hero" aria-labelledby="case-hero-title">
+  <div class="hero-stage">
+   <article class="hero-copy">
+    <svg class="hero-mark" viewBox="0 0 430 51" fill="currentColor" role="img" aria-label="KINNEX">
+     <path d="M0 0H7V23L51 0H63L14 25.3L64 51H50L7 28V51H0Z M85 0H92V51H85Z"/>
+     <path d="M117 0H124L171 42V0H178V51H171L124 9V51H117Z M203 0H210L257 42V0H264V51H257L210 9V51H203Z"/>
+     <path d="M289 0H344V5.7H296V22.5H341V28.1H296V45.3H344V51H289Z M364 0H374L396.5 21.2L419 0H429L401.4 25.3L430 51H419.6L396.5 29.6L373.4 51H363L391.5 25.3Z"/>
+    </svg>
+    <h1 id="case-hero-title">내 스윙을 읽는<br> AI 테니스 코치.</h1>
+    <div class="hero-role" lang="en">Product Management<br>UX/UI Design</div>
+   </article>
+   <div class="hero-fan" role="group" aria-label="키넥스 앱 화면 선택">
+    ${phone('left',3,'홈')}${phone('center',0,'스마트 코칭')}${phone('right',7,'자세 분석')}
+   </div>
+  </div>
+ </section>`
+}
+function setupHero(){
+ const fan=m.querySelector?.('.hero-fan')
+ if(!fan)return
+ const phones=Array.from(fan.children)
+ let center=phones.find(p=>p.dataset.slot==='center')
+ function label(p){
+  p.setAttribute('aria-pressed',String(p===center))
+  p.setAttribute('aria-label',p.dataset.screen+(p===center?' 화면, 양옆 다시 펼치기':' 화면 가운데로'))
+ }
+ function spread(replay){
+  if(reduced.matches)return
+  for(const p of phones){
+   if(p===center)continue
+   const dir=p.dataset.slot==='left'?1:-1
+   const folded={transform:'translateX('+(dir*57)+'%) rotate('+(dir*8.5)+'deg)'}
+   const open={transform:'none'}
+   p.firstElementChild.animate?.(replay?[open,{...folded,offset:.32},open]:[folded,open],
+    {duration:replay?950:820,easing:replay?'cubic-bezier(.32,.05,.25,1)':'cubic-bezier(.22,1,.36,1)'})
+  }
+ }
+ for(const phone of phones){
+  label(phone)
+  phone.onclick=()=>{
+   for(const p of phones)p.firstElementChild.getAnimations?.().forEach(a=>a.cancel())
+   if(phone===center){spread(true);return}
+   const previous=center
+   previous.dataset.slot=phone.dataset.slot
+   phone.dataset.slot='center'
+   center=phone
+   label(previous)
+   label(phone)
+  }
+ }
+ spread(false)
+}
+
 function sportsCase(){
  const original=baseCase()
  const behind=original.slice(original.indexOf('<div class="paper">'),original.indexOf('<section class="pose-case">'))
- return original.slice(0,original.indexOf('<section>'))+
- `<section class="case-hero" aria-labelledby="case-hero-title"><div class="hero-media"><img src="${visuals[4]}" alt="KINNEX의 홈과 AI 스마트 코칭 화면을 보여주는 스마트폰 목업" width="1846" height="1077" fetchpriority="high" decoding="async"></div><article class="hero-copy"><small>KINNEX　/　AI SPORTS COACHING</small><h1 id="case-hero-title">움직임의 분석을<br>개인화 코칭으로.</h1><p>스마트폰 기반 동작 분석부터<br>훈련과 제품 추천까지 연결한<br>AI 스포츠 서비스.</p><div class="hero-role"><span>PRODUCT MANAGEMENT</span><span>UX/UI DESIGN</span></div></article></section>`+demoCase()+planningCase()+
+ return '<div class="case-opening">'+original.slice(0,original.indexOf('<section>'))+sportsHero()+'</div>'+demoCase()+planningCase()+
  switch12([0,1,2],'분석 기록과 추천 훈련을<br>연결하는 홈 경험.','01　/　APP OVERVIEW','사용자별 로그에 점수·최근 변화·분석 횟수·성장 추이를 모으고, 홈·스마트 코칭·내 기록의 역할을 구분했습니다. 추천 훈련은 관리자가 등록한 콘텐츠를 분석 결과에 연결하는 방식으로 우선 범위를 정했습니다.')+
 
  behind+
@@ -1158,6 +1311,22 @@ function setup12(){
  }
 }
 
+function swingSignals(){
+ const signals=[
+  [69,'손목의 높이 변화','시간에 따른 오른쪽 손목의 Y좌표 그래프','손목이 내려갔다가 다시 올라가는 구간을 찾아 스윙 궤적을 확인합니다.'],
+  [70,'임팩트 전 손목 속도','오른쪽 손목의 픽셀 기준 이동 속도 그래프','속도가 급격히 변한 구간을 영상과 대조해 실제 손목 움직임인지 좌표가 튄 것인지 확인합니다.'],
+  [71,'스탠스 폭','시간에 따른 양발 사이의 픽셀 거리 그래프','스윙을 준비할 때와 공을 칠 때 양발 간격이 얼마나 달라지는지 비교합니다.'],
+  [72,'어깨와 골반의 기울기','어깨선과 골반선의 각도를 겹쳐 표시한 그래프','어깨와 골반의 기울기가 각각 언제 바뀌는지 두 선을 겹쳐 확인합니다.'],
+  [73,'몸통의 기울기','어깨와 골반의 각도에 몸통 기울기를 초록색으로 더한 그래프','어깨와 골반이 움직일 때 몸통이 어느 쪽으로 얼마나 기우는지 함께 살펴봅니다.']
+ ]
+ return `<div class="swing-signals" role="group" aria-labelledby="signals-title">
+  <article><small>SWING ANALYSIS</small><h3 id="signals-title">임팩트 전후의<br>손목과 자세 변화.</h3>
+   <p>공과 라켓이 가까워지는 순간을 기준으로 손목의 움직임과 타격 자세를 함께 살펴봅니다.</p>
+  </article>
+  ${signals.map(([id,title,alt,comment])=>`<figure>${photo(id,alt)}<figcaption><strong>${title}</strong>${comment}</figcaption></figure>`).join('')}
+ </div>`
+}
+
 function baseCase(){
 return `<header><a href="#home">← Index</a>AI Products</header>
 <section><small>KINNEX　/　AI SPORTS COACHING</small>
@@ -1166,7 +1335,8 @@ return `<header><a href="#home">← Index</a>AI Products</header>
 <div class="thread meta">Product Manager · UX/UI Design<br>기능 분석 · 데이터 수집 설계 · VTON 연동</div></section>
 <div class="paper"><section class="pair"><article><small>05　/　BEHIND THE ANALYSIS · CAPTURE</small><h2>스마트폰 기반 촬영으로<br>서비스 진입 부담을 줄였습니다.</h2><p>전용 센서나 전문 촬영 장비 없이 스마트폰으로 시작할 수 있도록 이용 조건을 정의했습니다. 분석에 필요한 촬영 구도와 반복 촬영 기준을 가이드에 반영해, 접근성과 데이터 수집 요건을 함께 고려했습니다.</p></article>
 <div class="capture-mockup">${photo(13,'스마트폰 하나로 테니스 스윙 영상과 분석 피드백을 확인하는 KINNEX 목업')}</div></section></div>
-<section class="pose-case"><div class="pair"><article><small>06　/　POSE ESTIMATION & FINE-TUNING</small><h2>COCO 기반 자세 추정을<br>실제 수강생 데이터로 조정했습니다.</h2><p>COCO 데이터셋으로 자세 추정의 기초를 구성한 뒤, 실제 수강생 영상에서 추출한 데이터를 활용해 파인튜닝했습니다. 관절 포인트와 촬영 각도별 동작을 분류해 테니스 자세 분석에 필요한 기준을 정리했습니다.</p><div class="pose-dropdowns"><details><summary><span>01</span>기초 모델 구성</summary><p>COCO 데이터셋 기반의 관절 포인트 추정</p></details><details><summary><span>02</span>실제 데이터 추출</summary><p>수강생 영상의 관절 좌표·동작 데이터 정리</p></details><details><summary><span>03</span>파인튜닝</summary><p>추출한 데이터를 활용한 모델 조정</p></details></div></article><figure class="pose-visual">${photo(21,'실제 수강생의 테니스 서브 영상에 관절 포인트와 동작 궤적을 표시한 분석 예시')}<figcaption>수강생 영상의 관절 포인트·동작 궤적 추출 예시</figcaption></figure></div><details class="case-evidence"><summary>관절 포인트·자세 추정 구조 참고 자료 보기</summary><div class="case-docs pose-references"><figure>${photo(19,'신체 관절 포인트의 위치와 명칭을 보여주는 참고 이미지')}<figcaption>관절 포인트 정의 참고</figcaption></figure><figure>${photo(20,'영상 입력부터 관절 포인트 추정까지의 YOLO 기반 자세 추정 구조 참고 이미지')}<figcaption>자세 추정 구조 참고 자료 · 실제 적용 모델의 세부 구성과는 구분</figcaption></figure></div></details><div class="pair impact-concept"><article><small>YOLO · IMPACT　/　SEGMENTATION</small><h3>라켓의 위치에서<br>실제 영역의 구분으로.</h3><p>YOLO Segmentation은 객체별 마스크를 통해 윤곽을 따라 영역을 구분하는 방식입니다. 라켓의 위치를 찾는 검출 박스에서 나아가, 라켓 영역을 세밀하게 분리하는 접근을 검토했습니다.</p><p>라켓 주변 배경과 실제 라켓 영역을 구분해, 공과 라켓의 위치 관계를 분석하는 기준으로 활용하고자 했습니다.</p></article><div class="impact-images"><figure>${photo(29,'선수와 테니스 라켓의 위치를 사각형 검출 박스로 표시한 객체 검출 예시')}<figcaption>01　객체 검출 · 바운딩 박스</figcaption></figure><figure>${photo(27,'라켓의 윤곽을 따라 영역을 표시한 세그멘테이션 설명 이미지')}<figcaption>02　라켓 영역 분리 · 윤곽 표시 예시</figcaption></figure></div></div></section>
+<section class="pose-case"><div class="pair"><article><small>06　/　POSE ESTIMATION & FINE-TUNING</small><h2>COCO 기반 자세 추정을<br>실제 수강생 데이터로 조정했습니다.</h2><p>COCO 데이터셋으로 자세 추정의 기초를 구성한 뒤, 실제 수강생 영상에서 추출한 데이터를 활용해 파인튜닝했습니다. 관절 포인트와 촬영 각도별 동작을 분류해 테니스 자세 분석에 필요한 기준을 정리했습니다.</p><div class="pose-dropdowns"><details><summary><span>01</span>기초 모델 구성</summary><p>COCO 데이터셋 기반의 관절 포인트 추정</p></details><details><summary><span>02</span>실제 데이터 추출</summary><p>수강생 영상의 관절 좌표·동작 데이터 정리</p></details><details><summary><span>03</span>파인튜닝</summary><p>추출한 데이터를 활용한 모델 조정</p></details></div></article><figure class="pose-visual">${photo(21,'실제 수강생의 테니스 서브 영상에 관절 포인트와 동작 궤적을 표시한 분석 예시')}<figcaption>수강생 영상의 관절 포인트·동작 궤적 추출 예시</figcaption></figure></div><details class="case-evidence"><summary>관절 포인트·자세 추정 구조 참고 자료 보기</summary><div class="case-docs pose-references"><figure>${photo(19,'신체 관절 포인트의 위치와 명칭을 보여주는 참고 이미지')}<figcaption>관절 포인트 정의 참고</figcaption></figure><figure>${photo(20,'영상 입력부터 관절 포인트 추정까지의 YOLO 기반 자세 추정 구조 참고 이미지')}<figcaption>자세 추정 구조 참고 자료 · 실제 적용 모델의 세부 구성과는 구분</figcaption></figure></div></details><div class="pair impact-concept"><article><small>YOLO · IMPACT　/　SEGMENTATION</small><h3>라켓의 위치에서<br>실제 영역의 구분으로.</h3><p>YOLO Segmentation으로 라켓 윤곽을 배경과 분리하고, 공이 라켓에 가장 가까워지는 프레임을 임팩트 후보로 삼는 방식을 검토했습니다.</p><p>라켓 끝이 보이지 않으면 윤곽에서 손목과 가장 먼 지점을 대신 사용합니다. 이 지점의 이동 거리와 손목을 중심으로 한 각도 변화를 함께 살펴 헤드 속도를 추정하는 구상입니다.</p></article><div class="impact-images"><figure>${photo(29,'선수와 테니스 라켓의 위치를 사각형 검출 박스로 표시한 객체 검출 예시')}<figcaption>01　객체 검출 · 바운딩 박스</figcaption></figure><figure>${photo(27,'라켓의 윤곽을 따라 영역을 표시한 세그멘테이션 설명 이미지')}<figcaption>02　라켓 영역 분리 · 윤곽 표시 예시</figcaption></figure></div></div>
+${swingSignals()}</section>
 <div class="paper"><section><article><small>03　/　COACHING UX</small><h2>분석이 끝난 장면에서<br>다음 레슨을 시작합니다.</h2><p>선수는 영상 위에 관절선과 타점을 겹쳐 보고, 코치는 해당 장면을 기준으로 교정할 동작을 짚습니다. 다음 훈련을 촬영하면 지난 피드백과 새 영상을 회원별 기록에서 다시 확인할 수 있도록 설계했습니다.</p></article></section></div>
 <section class="pair"><article><small>04　/　VIRTUAL TRY-ON</small><h2>한 번의 스윙으로<br>여러 벌을 입어보다.</h2><p>분석을 위해 촬영한 영상을 가상 피팅에도 쓸 수 있도록 VTON 기능을 연결했습니다. 사용자는 같은 스윙 클립을 유지한 채 의상을 바꿔 선택하고, 변환된 영상에서 움직일 때의 착장을 확인합니다.</p><p>다른 옷을 비교할 때마다 다시 촬영하는 수고를 덜기 위해, 영상 선택과 의상 선택을 분리했습니다.</p></article>
 <div class="fitting18"><article>${photo(11,"노란 티셔츠와 반바지, 양말, 운동화 선택 화면")}<small>01　의상 선택</small></article><article>${photo(12,"테니스 서브 영상에서 노란 티셔츠 착용 결과 확인")}<small>02　피팅 결과</small></article></div></section>
@@ -1262,7 +1432,11 @@ function setupArchive(){
 
 function aboutCase(){
  const careers=[
- {company:'신사유람단',date:'2025.05 - 현재',role:'PM · UX/UI Design',summary:'스포츠테크 AI 제품 기획과 UX/UI 설계',body:[['제품 기획 및 프로젝트 관리','AI 스포츠 분석·코칭 플랫폼의 사업 및 제품 기획, 프로젝트 관리를 수행했습니다. 진단·교정·반복 훈련·변화 추적으로 이어지는 코칭 구조를 설계했습니다.'],['기술 검토와 경험 설계','Roboflow 기반 데이터 라벨링·모델 학습·배포 프로세스를 운영하고, 현장 실증 계획과 성과지표·데이터 수집 구조를 정리했습니다. 서비스 정보 구조와 주요 화면의 UX/UI 설계를 함께 수행했습니다.'],['사업화 및 서비스 개선','2025 KSPO 스포츠테크 프로젝트 수행기관 선정과 ASPN Sports Tech Accelerator 3기 부트캠프 선발 과정에서 제품 전략·정부지원사업·IR·대외 협력 업무를 수행했습니다. 패션 커머스 서비스의 사용성 분석과 UX/UI 개편 시안도 제작했습니다.']]},
+ {company:'신사유람단',date:'2025.05 - 현재',role:'PM · UX/UI Design',summary:'AI 스포츠 코칭 서비스 기획과 개발 일정 관리, UX/UI 설계',body:[
+  ['PMF 기획과 기능 정의','실사용자와 훈련 과정에서 필요한 기능을 논의하고 제품·시장 적합성(PMF)을 검토했습니다. 진단·교정·반복 훈련·변화 추적으로 이어지는 코칭 구조를 설계했습니다.'],
+  ['POC 제작과 개발 일정 관리','핵심 기능을 검증할 POC를 직접 제작해 개발팀에 전달했습니다. 구현 범위와 우선순위를 정하고 기능별 작업 요청부터 진행 상황 점검, 일정 조율까지 맡았습니다.'],
+  ['기술 검토와 경험 설계','Roboflow 기반 데이터 라벨링·모델 학습·배포 프로세스를 운영하고, 현장 실증 계획과 성과지표·데이터 수집 구조를 정리했습니다. 서비스 정보 구조와 주요 화면의 UX/UI 설계를 함께 수행했습니다.'],
+  ['지원사업 관리와 사업화','2025 KSPO 스포츠테크 프로젝트 수행기관 선정과 ASPN Sports Tech Accelerator 3기 부트캠프 선발 과정에서 제품 전략 수립, 정부지원사업 관리, IR과 대외 협력을 담당했습니다. 패션 커머스 서비스의 사용성 분석과 UX/UI 개편 시안도 제작했습니다.']]},
  {company:'벌스워크',date:'2021.10 - 2024.08',role:'UX/UI Designer',summary:'제페토·로블록스 UX/UI 기획, 구현 및 데이터 기반 개선',body:[['UX/UI 기획과 구현','Unity와 Roblox Studio에서 게임 인터페이스를 기획·제작하고 직접 적용했습니다. UI 라이브러리, Lua 애니메이션과 URP 기반 2D 셰이더를 제작했습니다.'],['사용자 행동 분석','인게임 마케팅 퍼포먼스 그래프에서 국가·기기별 이용 패턴과 방문·체류 지표를 분석해 인터페이스 개선 및 운영·업데이트 방향을 제안했습니다.'],['주요 프로젝트 성과','고양이 천국 누적 99만 회 플레이, NMIXX Adventure World 재방문율 15% 상승, K-POP 리듬게임 체류 시간 20% 증가. 반복 UI의 라이브러리화로 프로젝트별 개발 기간을 1~2일 단축했습니다.']]},
  {company:'애드니즈컴퍼니',date:'2021.02 - 2021.10',role:'UX/UI Design · 프로젝트 관리',summary:'카셰어링 애플리케이션 UX 기획과 출시 후 운영 지원',body:[['모바일 UX 기획','렌트·카셰어링 애플리케이션의 시장 분석과 사용자 경험을 기획했습니다.'],['개발 협업과 출시 관리','개발 일정과 프로젝트 진행을 조율하고, 출시 이후 서비스 안정화와 앱 온보딩을 관리했습니다.'],['커머스 디자인','카페24 기반 쇼핑몰 운영·유지보수와 제품 상세페이지·패키지 디자인, 라이브 커머스 콘텐츠 기획·촬영을 수행했습니다.']]}
  ]
@@ -1274,7 +1448,7 @@ function aboutCase(){
  ['래피드corp.','2018.07 - 2018.09','여행 상품 상세페이지 및 마케팅 콘텐츠 제작'],
  ['RMP스포츠 / 바자VAZA','2015.08 - 2016.10','스포츠 쇼핑몰 웹디자인 및 온·오프라인 마케팅 콘텐츠']
  ]
- return '<header><a href="#home">← Index</a><span>About</span></header><section class="about-intro"><small>PM · UX/UI DESIGNER</small><div class="about-portrait">'+photo(30,'이상준 프로필 사진')+'</div><div class="about-display-name" aria-hidden="true">Sangjun<br>Lee.</div><h1>이상준</h1><p class="about-lead">제품의 방향을 정의하고,<br>사용자의 경험으로 구체화합니다.</p><p>웹·모바일·게임·커머스에서 사용자 경험을 설계해 왔습니다. 현재는 스포츠테크 영역에서 PM과 UX/UI 디자이너를 겸하며, 움직임 데이터를 이해 가능한 분석과 다음 행동으로 연결하는 제품을 기획하고 있습니다.</p></section><section class="about-career" aria-labelledby="career-title"><h2 id="career-title"><span class="about-section-no">01 / EXPERIENCE</span>경력</h2><div class="career-list">'+careers.map((c,i)=>'<details class="career-entry"'+(i===0?' open':'')+'><summary><span class="career-title"><strong>'+c.company+'</strong><span>'+c.role+'</span></span><time>'+c.date+'</time><span class="career-toggle" aria-hidden="true"></span></summary><div class="career-body"><p class="career-overview">'+c.summary+'</p>'+c.body.map(([title,desc])=>'<article><h3>'+title+'</h3><p>'+desc+'</p></article>').join('')+'</div></details>').join('')+'<details class="career-entry career-previous"><summary><span class="career-title"><strong>이전 경력</strong><span>웹·브랜드·커머스 디자인</span></span><time>2015.08 - 2021.01</time><span class="career-toggle" aria-hidden="true"></span></summary><div class="career-body">'+previous.map(([company,date,desc])=>'<article class="career-brief"><div><h3>'+company+'</h3><time>'+date+'</time></div><p>'+desc+'</p></article>').join('')+'</div></details></div></section><section class="about-skills" aria-labelledby="skills-title"><h2 id="skills-title"><span class="about-section-no">02 / CAPABILITIES</span>보유 스킬</h2><dl><div><dt>제품 기획·협업</dt><dd>기능 정의, 프로젝트 일정 및 POC 범위 협의. Notion과 GitHub를 활용한 문서화와 협업.</dd></div><div><dt>UX/UI·시각 디자인</dt><dd>Figma 기반 정보 구조·화면·프로토타입 설계. Photoshop·Illustrator를 활용한 웹·브랜드·패키지 디자인.</dd></div><div><dt>인터페이스 구현</dt><dd>HTML/CSS·JavaScript 기반 웹 작업, Unity·Roblox Studio 내 UI 적용과 Lua 애니메이션 제작.</dd></div><div><dt>AI·데이터 활용</dt><dd>Python·PyTorch 기반 기능 검토와 Roboflow 데이터 작업. 앱·웹 성과는 Google Analytics(GA), 게임 지표는 인게임 마케팅 퍼포먼스 그래프로 분석.</dd></div></dl></section><section class="about-background"><h2><span class="about-section-no">03 / BACKGROUND</span>학력·외국어</h2><div><article><h3>서울호서전문학교</h3><p>시각디자인부 · 2015년 중퇴</p></article><article><h3>영어</h3><p>일상 회화 가능</p></article></div></section><footer><a href="#home">← Index</a><a href="#ai">AI Products →</a></footer>'
+ return '<header><a href="#home">← Index</a><span>About</span></header><section class="about-intro"><small>PM · UX/UI DESIGNER</small><div class="about-portrait">'+photo(30,'이상준 프로필 사진')+'</div><div class="about-display-name" aria-hidden="true">Sangjun<br>Lee.</div><h1>이상준</h1><p class="about-lead">제품의 방향을 정의하고,<br>사용자의 경험으로 구체화합니다.</p><p>웹·모바일·게임·커머스에서 사용자 경험을 설계해 왔습니다. 현재는 스포츠테크 영역에서 PM과 UX/UI 디자이너를 겸하며, 움직임 데이터를 이해 가능한 분석과 다음 행동으로 연결하는 제품을 기획하고 있습니다.</p></section><section class="about-career" aria-labelledby="career-title"><h2 id="career-title"><span class="about-section-no">01 / EXPERIENCE</span>경력</h2><div class="career-list">'+careers.map((c,i)=>'<details class="career-entry"'+(i===0?' open':'')+'><summary><span class="career-title"><strong>'+c.company+'</strong><span>'+c.role+'</span></span><time>'+c.date+'</time><span class="career-toggle" aria-hidden="true"></span></summary><div class="career-body"><p class="career-overview">'+c.summary+'</p>'+c.body.map(([title,desc])=>'<article><h3>'+title+'</h3><p>'+desc+'</p></article>').join('')+'</div></details>').join('')+'<details class="career-entry career-previous"><summary><span class="career-title"><strong>이전 경력</strong><span>웹·브랜드·커머스 디자인</span></span><time>2015.08 - 2021.01</time><span class="career-toggle" aria-hidden="true"></span></summary><div class="career-body">'+previous.map(([company,date,desc])=>'<article class="career-brief"><div><h3>'+company+'</h3><time>'+date+'</time></div><p>'+desc+'</p></article>').join('')+'</div></details></div></section><section class="about-skills" aria-labelledby="skills-title"><h2 id="skills-title"><span class="about-section-no">02 / CAPABILITIES</span>보유 스킬</h2><dl><div><dt>제품 기획·협업</dt><dd>PMF 기획, 실사용자 미팅, POC 제작, 개발 작업 요청과 일정 관리, 지원사업 관리. Notion과 GitHub를 활용한 문서화와 협업.</dd></div><div><dt>UX/UI·시각 디자인</dt><dd>Figma 기반 정보 구조·화면·프로토타입 설계. Photoshop·Illustrator를 활용한 웹·브랜드·패키지 디자인.</dd></div><div><dt>인터페이스 구현</dt><dd>HTML/CSS·JavaScript 기반 웹 작업, Unity·Roblox Studio 내 UI 적용과 Lua 애니메이션 제작.</dd></div><div><dt>AI·데이터 활용</dt><dd>Python·PyTorch 기반 기능 검토와 Roboflow 데이터 작업. 앱·웹 성과는 Google Analytics(GA), 게임 지표는 인게임 마케팅 퍼포먼스 그래프로 분석.</dd></div></dl></section><section class="about-background"><h2><span class="about-section-no">03 / BACKGROUND</span>학력·외국어</h2><div><article><h3>서울호서전문학교</h3><p>시각디자인부 · 2015년 중퇴</p></article><article><h3>영어</h3><p>일상 회화 가능</p></article></div></section><footer><a href="#home">← Index</a><a href="#ai">AI Products →</a></footer>'
 }
 
 function route(){
@@ -1293,7 +1467,7 @@ document.title=(i>0?names[i]+' — ':'')+'Sangjun Lee — PM · UX/UI Designer'
 if(i<1){go(current,true);reveal(g.children[current],0,18);reveal(n,70,-6);return}
 current=i
 m.className=i===1?'kx':i===5?'about-page':i===3?'pace-page':i===2?'meta-page':i===4?'va-page':''
-if(i===1){m.innerHTML=sportsCase();setup12();setupProductDeck();setupDemo();showDetail();return}
+if(i===1){m.innerHTML=sportsCase();setupHero();setup12();setupProductDeck();setupDemo();showDetail();return}
 if(i===4){m.innerHTML=archiveCase();setupArchive();showDetail();return}
 if(i===5){m.innerHTML=aboutCase();showDetail();return}
 if(i===3){m.innerHTML=paceCase();showDetail();return}

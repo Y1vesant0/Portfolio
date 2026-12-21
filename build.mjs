@@ -21,7 +21,7 @@ for(const f of fs.readdirSync('assets')){
 if(names.filter(Boolean).length!==Object.keys(paths).length)throw Error('Missing: '+names.filter((n,i)=>n&&!paths[i]))
 function render(images){return html.replace('/*VISUALS*/{}',()=>JSON.stringify(images))}
 fs.writeFileSync('dist/index.html',render(paths))
-fs.writeFileSync('portfolio-v18.html',render(embedded))
+fs.writeFileSync('portfolio-v19.html',render(embedded))
 console.log('Assets included:',names.filter(Boolean).length)
 
 // Keep recordings external in both outputs; do not inflate the image-embedded HTML.

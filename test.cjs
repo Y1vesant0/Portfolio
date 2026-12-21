@@ -72,7 +72,7 @@ assert(main.innerHTML.includes('VIRTUAL TRY-ON'))
 
 let all=main.innerHTML
 for(let i=0;i<8;i++)all+=vm.runInNewContext('display12('+i+')',ctx)
-const embedded=fs.readFileSync('portfolio-v18.html','utf8')
+const embedded=fs.readFileSync('portfolio-v19.html','utf8')
 const files=JSON.parse(embedded.match(/const visuals=(.*)/)[1])
 const visualPaths=JSON.parse(fs.readFileSync('dist/index.html','utf8').match(/const visuals=(.*)/)[1])
 for(const i of Object.keys(files)){
@@ -324,4 +324,49 @@ console.log('PM/UX identity and separate game vs app/web measurement sources ver
  const rolling=vm.runInNewContext('moreGames()',ctx);
  assert(!rolling.includes('<h3>'));assert.equal((rolling.match(/class="more-game-card"/g)||[]).length,14);
  console.log('Refined layouts: closed PoC/GAN disclosures, four fitting examples, capture after app preview, thumbnail-only marquee OK');
+}
+
+{
+ const responsibilities=ctx.planningCase()
+ assert.equal((responsibilities.match(/<li>/g)||[]).length,4)
+ for(const term of ['PMF','실사용자','POC를 직접 제작해 개발팀에 전달','개발 작업 요청과 일정 관리','지원사업 관리','정보 구조']){
+  assert(responsibilities.includes(term),term)
+  assert(aboutHtml.includes(term),term)
+ }
+ assert(Object.hasOwn(files,4),'Keep the original KINNEX artwork in Visual Archive')
+ const rendered=ctx.sportsCase()
+ assert(!rendered.includes('kinnex-4.png'))
+ const graphs=ctx.swingSignals()
+ assert(rendered.indexOf(graphs)>rendered.indexOf('YOLO · IMPACT'))
+ assert(rendered.indexOf(graphs)<rendered.indexOf('REVIEW & NEXT STEPS'))
+ assert.equal((graphs.match(/<figcaption>/g)||[]).length,5)
+ assert.deepEqual([...graphs.matchAll(/src="assets\/kinnex-(\d+)\.png"/g)].map(m=>+m[1]),[69,70,71,72,73])
+ assert(graphs.includes('손목 속도')&&!graphs.includes('헤드 속도'))
+ vm.runInNewContext('reduced.matches=true',ctx)
+ const hero=ctx.sportsHero()
+ assert(rendered.includes(hero)&&rendered.indexOf(hero)<rendered.indexOf('PRODUCT STRATEGY'))
+ assert(hero.includes('내 스윙을 읽는<br> AI 테니스 코치.'))
+ assert.deepEqual([...hero.matchAll(/src="assets\/kinnex-(\d+)\.png"/g)].map(m=>+m[1]),[3,0,7])
+ let animations=0
+ const phones=[...hero.matchAll(/data-slot="([^"]+)" data-screen="([^"]+)"/g)].map(([,slot,screen])=>({
+  dataset:{slot,screen},firstElementChild:{animate(){animations++}},setAttribute(k,v){this[k]=v}
+ }))
+ main.querySelector=s=>s==='.hero-fan'?{children:phones}:undefined
+ ctx.setupHero()
+ function checkFan(slots){
+  assert.deepEqual(phones.map(p=>p.dataset.slot),slots)
+  assert.deepEqual(phones.map(p=>p['aria-pressed']),slots.map(s=>String(s==='center')))
+ }
+ checkFan(['left','center','right'])
+ phones[1].onclick()
+ phones[2].onclick()
+ checkFan(['left','right','center'])
+ phones[0].onclick()
+ checkFan(['center','right','left'])
+ assert.equal(animations,0)
+ vm.runInNewContext('reduced.matches=false',ctx)
+ phones[0].onclick()
+ assert.equal(animations,2)
+ checkFan(['center','right','left'])
+ console.log('KINNEX hero: screen order, selection, replay and reduced motion OK')
 }
