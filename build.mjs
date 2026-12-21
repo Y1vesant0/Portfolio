@@ -19,9 +19,11 @@ for(const f of fs.readdirSync('assets')){
  embedded[i]='data:image/'+mime[ext]+';base64,'+bytes.toString('base64')
 }
 if(names.filter(Boolean).length!==Object.keys(paths).length)throw Error('Missing: '+names.filter((n,i)=>n&&!paths[i]))
+// Slot 32 was the old Pace Lab composite. Also retire it from incremental builds.
+if(names[32]===null)fs.rmSync('dist/assets/kinnex-32.png',{force:true})
 function render(images){return html.replace('/*VISUALS*/{}',()=>JSON.stringify(images))}
 fs.writeFileSync('dist/index.html',render(paths))
-fs.writeFileSync('portfolio-v19.html',render(embedded))
+fs.writeFileSync('portfolio-v20.html',render(embedded))
 console.log('Assets included:',names.filter(Boolean).length)
 
 // Keep recordings external in both outputs; do not inflate the image-embedded HTML.

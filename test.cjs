@@ -72,7 +72,7 @@ assert(main.innerHTML.includes('VIRTUAL TRY-ON'))
 
 let all=main.innerHTML
 for(let i=0;i<8;i++)all+=vm.runInNewContext('display12('+i+')',ctx)
-const embedded=fs.readFileSync('portfolio-v19.html','utf8')
+const embedded=fs.readFileSync('portfolio-v20.html','utf8')
 const files=JSON.parse(embedded.match(/const visuals=(.*)/)[1])
 const visualPaths=JSON.parse(fs.readFileSync('dist/index.html','utf8').match(/const visuals=(.*)/)[1])
 for(const i of Object.keys(files)){
@@ -178,9 +178,21 @@ assert(vm.runInNewContext('paceCase()',ctx).includes('kinnex-31.png'))
 console.log('Pace Lab uses supplied logo')
 
 const designedPace=vm.runInNewContext('paceCase()',ctx)
-for(const i of [31,32,33,34,35])assert(designedPace.includes('kinnex-'+i+'.png'))
+for(const i of [31,33,34,35,74,75,76,77,78])assert(designedPace.includes('kinnex-'+i+'.png'))
 assert(designedPace.includes('BRAND EXPERIENCE')&&designedPace.includes('instagram.com/pacelabofficial/'))
 console.log('Pace Lab editorial: supplied logo, UI capture and all 3 running visuals included')
+const paceHero=designedPace.split('<section class="pace-context">')[0]
+assert.equal((paceHero.match(/class="hero-phone"/g)||[]).length,3)
+assert.deepEqual([...paceHero.matchAll(/data-slot="([^"]+)" data-screen="([^"]+)"/g)].map(m=>m.slice(1)),[
+ ['left','러닝 기록'],['center','홈'],['right','훈련 분석']
+])
+assert.deepEqual([...paceHero.matchAll(/src="assets\/kinnex-(\d+)\.png"/g)].map(m=>+m[1]),[31,76,74,77])
+assert(!Object.hasOwn(files,32)&&!designedPace.includes('kinnex-32.png'))
+assert(vm.runInNewContext('archiveCase()',ctx).includes('kinnex-78.png'))
+assert(designedPace.includes('페이스와 심박 비교')&&designedPace.includes('러닝 기록 가져오기'))
+assert(!paceHero.includes('kinnex-35.png')&&designedPace.split('BRAND EXPERIENCE')[1].includes('kinnex-35.png'))
+assert.equal((designedPace.match(/href="https:\/\/y1vesant0.github.io\/Pacelab\/" target="_blank" rel="noopener"/g)||[]).length,2)
+console.log('Pace Lab: five original captures, home centred, updated archive and service links OK')
 
 const metaHtml=vm.runInNewContext('metaverseCase()',ctx)
 for(const label of ['NMIXX Adventure World','K-POP Rhythm Game','고양이 천국','업업업','15%','20%','99만','3만'])assert(metaHtml.includes(label))

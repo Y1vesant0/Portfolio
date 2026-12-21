@@ -245,7 +245,9 @@ header a,footer a,.card .study{min-height:44px;display:inline-flex;align-items:c
 .kx .hero-role{margin-top:5.3cqw;font:500 clamp(12px,1.49cqw,20px)/1.65 Jost,var(--ui-font);letter-spacing:.025em;color:#bdc2ba}
 .kx .hero-fan{position:absolute;left:65.8%;top:calc(50% - 1.1cqw);transform:rotate(5deg)}
 /* Shared 393 × 852 screen and a 15-unit rim. Slots only move and rotate. */
-.kx .hero-phone[data-slot]{
+.hero-fan .hero-phone::before{content:none}
+.hero-fan .hero-phone:focus-visible{outline:3px solid var(--pace-blue,var(--lime));outline-offset:5px}
+.hero-fan .hero-phone[data-slot]{
  --x:0px;--y:0px;--angle:0deg;
  position:absolute;left:0;top:0;z-index:3;
  width:var(--phone-width);height:auto;min-height:0;aspect-ratio:423/882;
@@ -254,39 +256,39 @@ header a,footer a,.card .study{min-height:44px;display:inline-flex;align-items:c
  transform:translate(calc(-50% + var(--x)),calc(-50% + var(--y))) rotate(var(--angle));
  transition:transform .72s cubic-bezier(.2,.8,.18,1),z-index .46s linear;
 }
-.kx .hero-phone[data-slot=left]{--x:calc(-1 * var(--gap));--y:var(--drop);--angle:-11deg;z-index:2}
-.kx .hero-phone[data-slot=right]{--x:var(--gap);--y:var(--drop);--angle:11deg;z-index:1}
-.kx .hero-body{
+.hero-fan .hero-phone[data-slot=left]{--x:calc(-1 * var(--gap));--y:var(--drop);--angle:calc(-1 * var(--splay,11deg));z-index:2}
+.hero-fan .hero-phone[data-slot=right]{--x:var(--gap);--y:var(--drop);--angle:var(--splay,11deg);z-index:1}
+.hero-fan .hero-body{
  position:absolute;inset:0;border-radius:inherit;isolation:isolate;
  background:
   linear-gradient(164deg,#0000 2%,#fff7 4%,#0000 6%,#0000 26%,#fff2 27%,#0000 33%),
   linear-gradient(90deg,#262723,#81827d .45%,#f7f7ef 1.1%,#777972 1.6%,#161716 2.2%,#63645d 5%,#d5d7cc 10%,#787974 14%,#282926 21%,#aaaba5 46%,#53544f 67%,#f0f0ec 86%,#838581 91%,#20211e 96%,#727370 98%,#e7e7e2 99%,#494943 99.55%,#111);
  box-shadow:0 0 0 .105cqw #181a16,inset 0 .14cqw .12cqw #ffffffad,inset 0 -.1cqw .15cqw #151711,
-  0 .18cqw .1cqw #343534,0 .32cqw .08cqw #181a17,0 1.5cqw 2.8cqw -.6cqw #0009,0 3.4cqw 6cqw -1.4cqw #0009;
+  0 .18cqw .1cqw #343534,0 .32cqw .08cqw #181a17,0 1.5cqw 2.8cqw -.6cqw var(--halo,#0009),0 3.4cqw 6cqw -1.4cqw var(--halo,#0009);
 }
-.kx .hero-body::before{
+.hero-fan .hero-body::before{
  content:"";position:absolute;inset:.72% 1.5%;border-radius:14.95% / 7.1%;background:#030403;
  box-shadow:0 -.07cqw .04cqw #151613,inset 0 0 0 .08cqw #101110,inset 0 .11cqw .28cqw #393939;
 }
-.kx .hero-body::after,.kx .hero-keys{
+.hero-fan .hero-body::after,.hero-fan .hero-keys{
  content:"";position:absolute;top:29%;right:-.68%;width:1%;height:11.2%;z-index:-1;
  border-radius:1cqw;background:linear-gradient(#353733,#b7b9b3 4%,#5c5c59 10%,#2b2d29 90%,#7b7d77 97%,#151613);
 }
-.kx .hero-keys{top:25%;left:-.72%;height:8.1%;box-shadow:0 calc(var(--phone-width)*.212) #464843}
-.kx .hero-glass{
+.hero-fan .hero-keys{top:25%;left:-.72%;height:8.1%;box-shadow:0 calc(var(--phone-width)*.212) #464843}
+.hero-fan .hero-glass{
  position:absolute;inset:calc(var(--phone-width) * 15 / 423);overflow:hidden;
  border-radius:13.5% / 6.18%;background:#040504;box-shadow:0 0 0 .075cqw #181917;
 }
-.kx .hero-glass img{width:100%;height:100%;object-fit:cover;object-position:center top;pointer-events:none}
-.kx .hero-glass::before{
+.hero-fan .hero-glass img{display:block;width:100%;height:100%;object-fit:cover;object-position:center top;pointer-events:none}
+.hero-fan .hero-glass::before{
  content:"";position:absolute;left:35%;width:30%;height:4.1%;top:1%;border-radius:999px;
  box-shadow:0 0 .25cqw #262626;background:radial-gradient(circle at 86% 50%,#162846,#000716 4%,#0d0f13 5%,#000 6%);
 }
-.kx .hero-glass::after{
+.hero-fan .hero-glass::after{
  content:"";position:absolute;inset:0;background:linear-gradient(119deg,#ffffff0d,transparent 22%,transparent 70%,#c8c8c80c);
 }
 @media(hover:hover) and (pointer:fine){
- .kx .hero-phone:hover .hero-glass::after{background:linear-gradient(119deg,#ffffff22,transparent 38%)}
+ .hero-fan .hero-phone:hover .hero-glass::after{background:linear-gradient(119deg,#ffffff22,transparent 38%)}
 }
 @media(max-width:640px){
  .kx .case-opening{background:linear-gradient(transparent 80%,#050605),radial-gradient(ellipse 105% 83% at 85% 78%,#343d10,transparent 90%),#080a08}
@@ -480,11 +482,10 @@ html:has(.pt-modal[open]){overflow:hidden}
 @media(max-width:740px){.about-page .about-portrait{width:min(64%,220px);margin:24px 0 28px}}
 
 /* Pace Lab: light running editorial with occasional blue accents */
-.pace-page{--pace-blue:#0057ff;--pace-line:#00000024;width:100%;max-width:none;padding:0;background:#fff;color:#111;font-family:var(--ui-font)}
+.pace-page{--pace-bar:clamp(76px,10svh,96px);--pace-blue:#0057ff;--pace-line:#00000024;width:100%;max-width:none;padding:0;background:#fff;color:#111;font-family:var(--ui-font)}
 .pace-page header,.pace-page footer{display:flex;align-items:center;justify-content:space-between;gap:20px;width:90%;max-width:1280px;padding:24px 0;margin:auto;border:0;background:#fff;color:#111;font-size:13px}
-.pace-opening{background:var(--pace-blue);color:#fff}
-.pace-page header{border-bottom:1px solid var(--pace-line)}
-.pace-page .pace-opening a:focus-visible{outline-color:#fff}
+.pace-page header{height:var(--pace-bar);padding:0;border-bottom:1px solid var(--pace-line)}
+.pace-page header a:last-child{color:var(--pace-blue);font-weight:600}
 .pace-page header>span{font-size:11px;letter-spacing:.12em}
 .pace-page header a,.pace-page footer a{display:inline-flex;align-items:center;min-height:44px}
 .pace-page section{max-width:1280px;margin:auto;padding:112px 5%;word-break:keep-all}
@@ -495,16 +496,42 @@ html:has(.pt-modal[open]){overflow:hidden}
 .pace-page h2{font-size:clamp(30px,3.5vw,48px);line-height:1.35;margin:22px 0 32px}
 .pace-page h3{font-size:22px;line-height:1.45;margin:14px 0 16px}
 .pace-page p{font-size:17px;line-height:1.9;color:#444;max-width:38em;text-wrap:pretty;overflow-wrap:anywhere}
-.pace-page .pace-hero{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);align-items:center;gap:6%;max-width:1400px;padding:56px 5% 80px}
-.pace-page .pace-hero-copy{padding:16px 0 32px}
-.pace-logo{width:min(100%,230px);margin:0 0 64px}
-.pace-logo img{display:block;width:100%;height:auto;filter:brightness(0) invert(1)}
-.pace-page .pace-hero small{font-size:11px;letter-spacing:.1em}
-.pace-page .pace-hero h1{font:600 clamp(64px,7.7vw,112px)/.94 Jost,var(--ui-font);font-style:italic;letter-spacing:-.06em;margin:24px 0 32px;text-wrap:initial}
-.pace-page .pace-hero :is(h1,small,p,.pace-launch){color:inherit}
-.pace-page .pace-hero .pace-launch{border-bottom-color:currentColor}
-.pace-page .pace-hero p{font-size:18px;line-height:1.75}
-.pace-hero-visual img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:center}
+/* Pace Lab · light, centred variation of the shared phone fan. */
+.pace-opening{
+ overflow:clip;
+ background:radial-gradient(ellipse 85% 85% at 50% 100%,#dce6fa 0%,#f3f7fe 56%,#fff 100%);
+}
+.pace-page .pace-hero{
+ container-type:inline-size;padding:0;
+ max-width:clamp(880px,calc((100svh - var(--pace-bar)) / .73),1440px);
+}
+.pace-stage{
+ position:relative;isolation:isolate;height:73cqw;
+ --phone-width:21.4cqw;--gap:79.91%;--drop:2.89%;--splay:12deg;--halo:#16274630;
+}
+.pace-page .pace-hero-copy{position:absolute;inset:4.2cqw 0 auto;text-align:center}
+.pace-logo{display:block;width:26cqw;height:auto;margin:auto;filter:invert(1) hue-rotate(180deg) saturate(180%) brightness(.8)}
+.pace-page .pace-hero h1{
+ font:540 2.36cqw/1.35 var(--ui-font);letter-spacing:-.045em;margin:1.55cqw 0 0;color:#161922;
+}
+.pace-hero .hero-fan{position:absolute;left:50%;top:42.6cqw}
+/* The Pace Lab captures are taller than the KINNEX screens. Keep their original proportions. */
+.pace-hero .hero-phone[data-slot]{aspect-ratio:457/1042}
+.pace-hero .hero-glass img{object-fit:contain;object-position:center}
+@media(max-width:900px){
+ .pace-stage{height:91cqw;--phone-width:26cqw}
+ .pace-page .pace-hero-copy{top:6cqw}
+ .pace-logo{width:34cqw}
+ .pace-page .pace-hero h1{font-size:3cqw;margin-top:2.3cqw}
+ .pace-hero .hero-fan{top:53.5cqw}
+}
+@media(max-width:640px){
+ .pace-stage{height:123cqw;--phone-width:31.8cqw;--gap:71%;--drop:2.66%}
+ .pace-page .pace-hero-copy{top:11.5cqw}
+ .pace-logo{width:54cqw}
+ .pace-page .pace-hero h1{font-size:4.6cqw;margin-top:3.6cqw}
+ .pace-hero .hero-fan{top:77.8cqw}
+}
 .pace-launch{display:inline-flex;justify-content:space-between;align-items:center;gap:40px;min-height:48px;padding:12px 0;background:none;color:#111;border:0;border-bottom:1px solid #111;border-radius:0;font-size:15px;margin-top:20px}
 .pace-launch span{font-size:22px}
 .pace-page .pace-context{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:80px;border-top:1px solid var(--pace-line)}
@@ -517,32 +544,28 @@ html:has(.pt-modal[open]){overflow:hidden}
 .pace-page .pace-decisions article{border-top:1px solid var(--pace-line);padding-top:24px}
 .pace-page .pace-product-layout .pace-decisions article>span{display:block;font:500 12px/1.5 Jost,var(--ui-font);letter-spacing:.1em;color:#666}
 .pace-page .pace-product-layout p{font-size:16px;line-height:1.9;color:#444}
-.pace-page .pace-screen-visual{width:100%;max-width:480px;padding:18px 18px 0;background:#fff;justify-self:center;box-shadow:0 20px 50px #0000000a}
-.pace-screen-visual img{display:block;width:100%;height:auto}
-.pace-screen-visual figcaption{font-size:11px;line-height:1.8;letter-spacing:.08em;color:#555;text-align:center;padding:20px 0;margin:0}
+.pace-screens{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(12px,1.6vw,24px);align-items:start}
+.pace-screens img{display:block;width:100%;height:auto;aspect-ratio:426/1012;object-fit:contain;background:#090909;border-radius:7% / 3%;box-shadow:0 14px 30px #14284c12}
+.pace-screens figcaption{font-size:14px;line-height:1.6;color:#515760;text-align:center;padding-top:18px}
 .pace-page .pace-brand{max-width:1400px;padding:112px 5%}
 .pace-brand-heading{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:80px;align-items:end;margin-bottom:48px}
 .pace-brand-heading h2{margin-bottom:0}.pace-brand-heading p{margin-bottom:0;font-size:16px}
-.pace-brand-grid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:32px;align-items:start}
-.pace-brand-grid figure:last-child{margin-top:100px}
+.pace-brand-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2vw,32px);align-items:start}
+.pace-brand-grid figure:nth-child(2){margin-top:12%}
 .pace-brand-grid img{display:block;width:100%;height:auto}
 .pace-social{display:inline-flex;align-items:center;min-height:44px;margin-top:32px;font-size:13px;color:var(--pace-blue);text-decoration:underline;text-underline-offset:6px}
 .pace-page footer{border-top:1px solid var(--pace-line)}
 .pace-page a:focus-visible{outline:2px solid var(--pace-blue);outline-offset:6px}
-@media(max-width:900px){.pace-page .pace-context,.pace-product-layout,.pace-brand-heading{gap:40px}.pace-logo{margin-bottom:40px}.pace-page .pace-hero h1{font-size:clamp(58px,8vw,80px)}}
+@media(max-width:900px){.pace-page .pace-context,.pace-product-layout,.pace-brand-heading{gap:40px}}
 @media(max-width:740px){
  .pace-page header,.pace-page footer{width:auto;margin:0 20px;padding:12px 0;gap:12px;flex-wrap:wrap;font-size:12px}
  .pace-page section,.pace-page .pace-design,.pace-page .pace-brand{padding:64px 20px}
- .pace-page .pace-hero{grid-template-columns:1fr;padding:36px 20px 48px;gap:36px}
- .pace-page .pace-hero-copy{padding:0}
- .pace-logo{max-width:190px;margin-bottom:36px}
- .pace-page .pace-hero h1{font-size:clamp(64px,18vw,100px)}
- .pace-hero-visual img{aspect-ratio:1;object-position:center}
+ .pace-page{--pace-bar:69px}
  .pace-page .pace-context,.pace-product-layout,.pace-brand-heading{grid-template-columns:1fr;gap:32px}
  .pace-product-layout{margin-top:36px}
  .pace-brand-grid{grid-template-columns:1fr;gap:24px}
- .pace-brand-grid figure:last-child{width:86%;margin:0 0 0 auto}
- .pace-page .pace-screen-visual{max-width:480px;padding:12px 12px 0}
+ .pace-brand-grid figure:nth-child(2){width:86%;margin:0 0 0 auto}
+ .pace-screens{width:100%;max-width:490px;justify-self:center}
  .pace-page h3{font-size:21px}
 }
 
@@ -692,7 +715,7 @@ html:has(.pt-modal[open]){overflow:hidden}
 .metric-sources summary:focus-visible{outline:2px solid #6534ca;outline-offset:4px}
 @media(max-width:740px){
  .meta-page .roblox-live-visual figcaption,.meta-page .roblox-platform-visuals figcaption{font-size:12px;line-height:1.7;letter-spacing:.02em}
- .pace-page .pace-screen-visual figcaption{font-size:12px;letter-spacing:.04em;overflow-wrap:anywhere}
+ .pace-screens figcaption{font-size:13px;padding-top:12px}
  .meta-page .meta-hero-art figcaption{font-size:11px;line-height:1.7}
  .meta-page .meta-stage-composition figcaption,.meta-page .meta-play-gallery figcaption{font-size:12px;line-height:1.7}
  .meta-page .more-game-card small{font-size:12px;line-height:1.6}
@@ -1024,7 +1047,7 @@ if(document.fonts){
  document.fonts.addEventListener('loadingdone',fitPosters)
 }
 const visuals=/*VISUALS*/{}
-const shotList=["SmartCoach_Home","download","마이페이지","홈화면","mainvis",null,"analysis_impact_tab2","analysis_posture_tab1","analysis_posture_tab3","analysis_strategy_tab2","analysis_strategy_tab3","VTON_select_cloth","VTON_fin","키넥스활용목업1",null,"20251020","20251025","20251026","codex-clipboard-cb5feaca-5365-4c5f-a65d-736a30c75080","codex-clipboard-5cd6c2b1-e2ae-432e-b110-1b9cf7fc05bb","codex-clipboard-4f7e47b7-5ed7-44d5-b5fd-b4386f41f5e1","codex-clipboard-a6255ecb-e431-4341-bb34-5bc2db0ff60b","20251018","20251021","20251022","20251023","20251024","seg raket",null,"codex-clipboard-b823fdeb-04b9-4a20-9718-897ad84ba4d9","profile-cutout","pacelab-logo","ChatGPT 이미지 2026년 12월 16일 오후 01_46_36","달려라, 나의 페이스","도시 속 러닝_ 진지한 운동 순간","진취적인 도전, 빠르게 달리기","nmixx-stage",null,null,null,"nmixx-game-ui","zepeto-platform-hero","zepeto-platform-group","nmixx-key-interaction","nmixx-npc-dialogue","nmixx-game-selfie",null,"upupup-logo","roblox-platform-device",null,"dff238c3-ab82-49b1-8f49-93fb9874f761","0a6576d0-3723-4b8a-a28a-f3445a2ada2f","a","b","c","d","e","f","g","codex-clipboard-1e61e2f4-4652-4623-92ed-b93829ed3fcc","codex-clipboard-930b114a-d8a4-4fa9-ba6d-2438fa733661","post","Group 1597882484","cardstyle","옷 포스터","aitennis","ttsn","codex-clipboard-b79644ad-3dd6-4a57-a34b-01e4dec3274d","codex-clipboard-b90143e3-9012-413c-a993-d8b7ee02a8c7","Group 1597881162","Group 1597882487","Group 1597882486","Group 1597882485","Group 1597881163"]
+const shotList=["SmartCoach_Home","download","마이페이지","홈화면","mainvis",null,"analysis_impact_tab2","analysis_posture_tab1","analysis_posture_tab3","analysis_strategy_tab2","analysis_strategy_tab3","VTON_select_cloth","VTON_fin","키넥스활용목업1",null,"20251020","20251025","20251026","codex-clipboard-cb5feaca-5365-4c5f-a65d-736a30c75080","codex-clipboard-5cd6c2b1-e2ae-432e-b110-1b9cf7fc05bb","codex-clipboard-4f7e47b7-5ed7-44d5-b5fd-b4386f41f5e1","codex-clipboard-a6255ecb-e431-4341-bb34-5bc2db0ff60b","20251018","20251021","20251022","20251023","20251024","seg raket",null,"codex-clipboard-b823fdeb-04b9-4a20-9718-897ad84ba4d9","profile-cutout","pacelab-logo",null,"달려라, 나의 페이스","도시 속 러닝_ 진지한 운동 순간","진취적인 도전, 빠르게 달리기","nmixx-stage",null,null,null,"nmixx-game-ui","zepeto-platform-hero","zepeto-platform-group","nmixx-key-interaction","nmixx-npc-dialogue","nmixx-game-selfie",null,"upupup-logo","roblox-platform-device",null,"dff238c3-ab82-49b1-8f49-93fb9874f761","0a6576d0-3723-4b8a-a28a-f3445a2ada2f","a","b","c","d","e","f","g","codex-clipboard-1e61e2f4-4652-4623-92ed-b93829ed3fcc","codex-clipboard-930b114a-d8a4-4fa9-ba6d-2438fa733661","post","Group 1597882484","cardstyle","옷 포스터","aitennis","ttsn","codex-clipboard-b79644ad-3dd6-4a57-a34b-01e4dec3274d","codex-clipboard-b90143e3-9012-413c-a993-d8b7ee02a8c7","Group 1597881162","Group 1597882487","Group 1597882486","Group 1597882485","Group 1597881163","스크린샷 2026-12-21 102324","스크린샷 2026-12-21 102328","스크린샷 2026-12-21 102335","스크린샷 2026-12-21 102339","스크린샷 2026-12-21 102358"]
 const photo=(i,alt)=>visuals[i]?'<img loading="lazy" decoding="async" alt="'+alt+'" src="'+visuals[i]+'">':''
 const chart12=`<svg viewBox="0 0 300 103" aria-label="성장 추세 예시" role="img"><path fill="#cfff0010" d="M10 25L80 48 150 62 220 52 289 32V92H10Z"/><path class="line12" pathLength="1" d="M10 25L80 48 150 62 220 52 289 32" fill="none" stroke="#cfff00" stroke-width="2"/>${[76,58,46,55,72].map((v,i)=>'<circle cx="'+(10+69.8*i)+'" cy="'+[25,48,62,52,32][i]+'" r="4" fill="#111" stroke="#cdff00"/><text x="'+(10+69.8*i)+'" y="'+[15,38,52,42,22][i]+'" text-anchor="middle" fill="white" font-size="12">'+v+'</text>').join('')}</svg>`
 const court12=`<svg viewBox="0 0 320 170" aria-label="베이스라인 중심의 체류 분포 예시" role="img"><defs><radialGradient id="hot12"><stop stop-color="#dcff00"/><stop offset=".5" stop-color="#6fb914"/><stop offset="1" stop-color="#009e86" stop-opacity="0"/></radialGradient></defs><rect x="3" y="7" width="314" height="155" fill="#283123"/><ellipse cx="54" cy="92" rx="65" ry="74" fill="url(#hot12)"/><path d="M10 14H310V156H10ZM10 32H310M10 138H310M160 6V164M78 32V138M242 32V138M78 85H242" stroke="#fff" fill="none"/></svg>`
@@ -1202,14 +1225,16 @@ function analysisPocCase(){return `<section class="analysis-poc" aria-labelledby
 
 function fittingCase(){return `<section class="fitting-case" aria-label="VIRTUAL TRY-ON"><div class="pair"><article><small>04　/　SMART STYLE & FITTING</small><h2>운동 데이터 기반 추천과<br>가상 피팅 경험의 연결.</h2><p class="case-decision">추가 촬영 없이 분석 영상의 3~5초 주요 장면에서 의상을 비교하도록 POC를 정의했습니다. Runway AI Aleph 2.0을 활용해 특정 부위의 의상과 아이템을 교체하고, 원래 동작과 주변 장면을 유지하는 영상 편집 흐름을 구성했습니다. 실시간 교체 경험은 응답 속도와 프레임 간 일관성을 검증할 목표로 설정했습니다.</p></article><div class="fitting18"><article>${photo(11,'노란 티셔츠와 반바지, 양말, 운동화 선택 화면')}<small>01　의상 선택</small></article><article>${photo(12,'테니스 서브 영상에서 노란 티셔츠 착용 결과 확인')}<small>02　피팅 결과</small></article></div></div><div class="fitting-pipeline"><small>VTON / INPUT TO COMPOSITING</small><h3>자세 데이터와 제품 정보를<br>하나의 합성 입력으로 연결했습니다.</h3><ol class="fitting-flow"><li><small>01 / BODY MAPPING</small><h4>YOLO 스켈레톤 기반 매핑</h4><figure class="fitting-example">${photo(21,'관절 좌표와 스켈레톤을 추출한 체형 매핑 입력 예시')}<figcaption>관절 좌표 추출 예시</figcaption></figure><p>관절 좌표로 신체 부위의 위치·비율을 파악해 의상 정렬 기준을 만듭니다.</p></li><li><small>02 / PRODUCT DATA</small><h4>백엔드 제품 정보 구조화</h4><figure class="fitting-example">${photo(11,'상품 썸네일과 선택 의상 입력 예시')}<figcaption>제품 썸네일 입력 예시</figcaption></figure><p>제품 썸네일과 기초 정보를 구조화해 선택 상품의 합성 입력으로 연결합니다.</p></li><li><small>03 / VIRTUAL TRY-ON</small><h4>의상·아이템 선택 합성</h4><figure class="fitting-example">${photo(12,'선택한 의상의 가상 피팅 합성 결과 예시')}<figcaption>선택 의상 합성 결과</figcaption></figure><p>체형·제품 데이터를 결합해 동작을 유지하며 의상과 아이템을 교체합니다.</p></li><li><small>04 / QUALITY FEEDBACK</small><h4>결과 축적과 품질 평가</h4><figure class="fitting-example"><div class="fitting-compare">${photo(11,'의상 선택 입력')}${photo(12,'피팅 결과 비교')}</div><figcaption>입력·결과 비교 예시</figcaption></figure><p>결과의 정렬·의상 디테일·프레임 일관성을 검수해 개선 데이터를 축적합니다.</p></li></ol></div><details class="tech-disclosure fitting-learning"><summary>GAN · 반복 학습 흐름 보기</summary><div class="tech-disclosure-body"><p>GAN은 합성 이미지를 만드는 생성자와 실제·생성 이미지를 구분하는 판별자가 경쟁적으로 학습하는 구조입니다. 이를 활용한 품질 개선 방향으로, 체형 매핑과 제품 데이터를 바탕으로 만든 결과를 검수하고 학습 데이터를 선별해 반복 재학습하는 사이클을 설계했습니다.</p><div class="fitting-cycle" aria-label="합성 결과의 반복 학습 사이클"><span>합성 결과 축적</span><i aria-hidden="true">→</i><span>검수·데이터 선별</span><i aria-hidden="true">→</i><span>재학습</span><i aria-hidden="true">→</i><span>품질 평가·개선</span><i aria-hidden="true">↺</i></div><p class="fitting-status">Aleph 기반 영상 편집과 GAN 기반 학습 연구는 구분했습니다. 생성 횟수 자체가 품질 향상을 보장하지 않으므로, 재학습 전후 결과를 평가해 개선 여부를 확인하는 구조입니다.</p></div></details><div class="fitting-reference-grid"><details class="tech-disclosure"><summary>VTON 구조 참고 보기</summary><figure>${photo(67,'인물·의류 입력과 TryonNet, GarmentNet, IP-Adapter를 연결한 VTON 구조 참고 도식')}<figcaption><strong>VTON 구조 참고</strong><br>인물의 자세 표현과 의류 이미지의 특징을 결합하는 확산 모델 기반 접근. Aleph 내부 구조를 나타내는 도식과는 구분했습니다.<br><a href="https://idm-vton.github.io/" target="_blank" rel="noopener">IDM-VTON 연구 참고 ↗</a></figcaption></figure></details><details class="tech-disclosure"><summary>GAN 구조 참고 보기</summary><figure>${photo(68,'생성자와 판별자의 경쟁적 학습을 설명하는 GAN 개념 참고 도식')}<figcaption><strong>GAN 학습 개념 참고</strong><br>생성자와 판별자의 반복 학습 원리를 설명하는 개념 도식. 프로젝트의 실제 모델 구성도와는 구분했습니다.<br><a href="https://www.tensorflow.org/tutorials/generative/dcgan" target="_blank" rel="noopener">GAN 학습 원리 참고 ↗</a></figcaption></figure></details></div><p class="fitting-status"><a href="https://help.runwayml.com/hc/en-us/articles/52150503729171-Aleph-2-0-Prompting-Guide" target="_blank" rel="noopener">Aleph 2.0의 의상·액세서리 교체 기능 참고 ↗</a></p></section>`}
 
-function sportsHero(){
- const phone=(slot,id,label)=>`
+function heroPhone(slot,id,label){
+ return `
   <button type="button" class="hero-phone" data-slot="${slot}" data-screen="${label}"
     aria-pressed="${slot==='center'}" aria-label="${label} 화면">
    <span class="hero-body"><span class="hero-keys"></span><span class="hero-glass">
     <img src="${visuals[id]}" alt="" draggable="false" decoding="async" fetchpriority="${slot==='center'?'high':'auto'}">
    </span></span>
   </button>`
+}
+function sportsHero(){
  return `<section class="case-hero" aria-labelledby="case-hero-title">
   <div class="hero-stage">
    <article class="hero-copy">
@@ -1222,7 +1247,7 @@ function sportsHero(){
     <div class="hero-role" lang="en">Product Management<br>UX/UI Design</div>
    </article>
    <div class="hero-fan" role="group" aria-label="키넥스 앱 화면 선택">
-    ${phone('left',3,'홈')}${phone('center',0,'스마트 코칭')}${phone('right',7,'자세 분석')}
+    ${heroPhone('left',3,'홈')}${heroPhone('center',0,'스마트 코칭')}${heroPhone('right',7,'자세 분석')}
    </div>
   </div>
  </section>`
@@ -1383,10 +1408,29 @@ function metaverseCase(){return `<header><a href="#home">← Index</a><span>Meta
 ${metaverseMetricSources()}${moreGames()}<footer><a href="#home">← Index</a><a href="#pace-lab">Personal Project →</a></footer>`}
 
 function paceCase(){return `<header><a href="#home">← Index</a><span>PERSONAL PROJECT</span><a href="${paceURL}" target="_blank" rel="noopener">서비스 실행 ↗</a></header>
-<div class="pace-opening"><section class="pace-hero"><article class="pace-hero-copy"><div class="pace-logo"><img src="${visuals[31]}" alt="Pace Lab" width="743" height="176" fetchpriority="high"></div><small>RUNNING DATA / PRODUCT DESIGN</small><h1>FIND YOUR<br>PACE<span>.</span></h1><p>나의 러닝을 이해하고,<br>다음 달리기의 기준을 찾는 경험.</p><a class="pace-launch" href="${paceURL}" target="_blank" rel="noopener">Pace Lab 실행하기 <span>↗</span></a></article><figure class="pace-hero-visual"><img src="${visuals[35]}" alt="RUN 타이포그래피와 달리는 러너를 조합한 Pace Lab 브랜드 비주얼" width="1254" height="1254" fetchpriority="high" decoding="async"></figure></section></div>
-<section class="pace-context"><div class="pace-section-heading"><small>01 / THE STARTING POINT</small><h2>같은 페이스인데,<br>왜 체감 강도는 다를까?</h2></div><article><p>마라톤을 취미로 즐기면서 운동 기록의 수치가 실제 컨디션과 어떤 관계가 있는지 이해하기 어려웠습니다. 기록을 나열하는 대신, 페이스와 심박을 함께 살펴보고 비슷한 속도로 달린 날의 차이를 비교할 수 있는 러닝 데이터 분석 웹앱을 기획했습니다.</p><div class="pace-role"><small>MY CONTRIBUTION</small><p>개인 프로젝트 · 문제 정의 / UX·UI 디자인 / 개발 / GitHub Pages 배포</p></div></article></section>
-<section class="pace-design"><small>02 / DESIGN DECISIONS</small><h2>기록에서 비교로.<br>비교에서 이해로.</h2><div class="pace-product-layout"><div class="pace-decisions"><article><span>01</span><h3>페이스와 심박을 함께 읽는 구조</h3><p>속도와 신체 반응을 함께 확인하도록 두 지표를 한 그래프에 배치했습니다. 비슷한 페이스의 기록에서 심박 차이를 살펴보는 것이 핵심 비교 방식입니다.</p></article><article><span>02</span><h3>훈련 목적에 따른 기록 탐색</h3><p>러닝 유형별로 기록을 구분해 조깅과 장거리 훈련을 따로 살펴보도록 설계했습니다. 목적이 다른 훈련이 한 목록에 섞이는 부담을 줄이고자 했습니다.</p></article><article><span>03</span><h3>기기별 데이터의 진입점 통합</h3><p>Apple 건강 데이터 ZIP과 Garmin FIT 파일을 불러오는 흐름을 구현했습니다. 서로 다른 기기의 운동 기록도 같은 화면에서 확인하도록 구성했습니다.</p></article></div><figure class="pace-screen-visual">${photo(32,'Pace Lab 러닝 요약, 페이스·심박 비교와 분석 인사이트 화면')}<figcaption>RUN SUMMARY / RUN ANALYSIS / RUN INSIGHT</figcaption></figure></div></section>
-<section class="pace-brand"><div class="pace-brand-heading"><div><small>03 / BRAND EXPERIENCE</small><h2>기록을 보는 서비스에서,<br>계속 달리고 싶은 브랜드로.</h2></div><p>‘Find Your Pace’를 중심 메시지로, 러닝 비주얼과 큰 타이포그래피를 결합했습니다. 밝은 여백과 러닝 화보로 브랜드의 리듬을 만들고, 분석 화면은 독립된 패널로 배치했습니다. 블루는 핵심 정보와 작은 강조 지점에만 사용했습니다.</p></div><div class="pace-brand-grid"><figure>${photo(34,'도시의 러너와 대형 RUN 타이포그래피를 조합한 Pace Lab 브랜드 이미지')}</figure><figure>${photo(33,'Find Your Pace 메시지와 러너의 휴식 장면을 조합한 Pace Lab 브랜드 이미지')}</figure></div><a class="pace-social" href="https://www.instagram.com/pacelabofficial/" target="_blank" rel="noopener">Pace Lab Instagram ↗</a></section>
+<div class="pace-opening">
+ <section class="pace-hero" aria-labelledby="pace-hero-title">
+  <div class="pace-stage">
+   <article class="pace-hero-copy">
+    <img class="pace-logo" src="${visuals[31]}" alt="Pace Lab" width="743" height="176" fetchpriority="high">
+    <h1 id="pace-hero-title">페이스와 심박으로 읽는 나의 러닝.</h1>
+   </article>
+   <div class="hero-fan" role="group" aria-label="페이스랩 앱 화면 선택">
+    ${heroPhone('left',76,'러닝 기록')}
+    ${heroPhone('center',74,'홈')}
+    ${heroPhone('right',77,'훈련 분석')}
+   </div>
+  </div>
+ </section>
+</div>
+<section class="pace-context"><div class="pace-section-heading"><small>01 / THE STARTING POINT</small><h2>같은 페이스인데,<br>왜 체감 강도는 다를까?</h2></div><article><p>마라톤을 취미로 즐기면서 운동 기록의 수치가 실제 컨디션과 어떤 관계가 있는지 이해하기 어려웠습니다. 기록을 나열하는 대신, 페이스와 심박을 함께 살펴보고 비슷한 속도로 달린 날의 차이를 비교할 수 있는 러닝 데이터 분석 웹앱을 기획했습니다.</p><div class="pace-role"><small>MY CONTRIBUTION</small><p>개인 프로젝트 · 문제 정의 / UX·UI 디자인 / 개발 / GitHub Pages 배포</p></div><a class="pace-launch" href="${paceURL}" target="_blank" rel="noopener">Pace Lab 실행하기 <span>↗</span></a></article></section>
+<section class="pace-design"><small>02 / DESIGN DECISIONS</small><h2>기록에서 비교로.<br>비교에서 이해로.</h2><div class="pace-product-layout"><div class="pace-decisions"><article><span>01</span><h3>페이스와 심박을 함께 읽는 구조</h3><p>속도와 신체 반응을 함께 확인하도록 두 지표를 한 그래프에 배치했습니다. 비슷한 페이스의 기록에서 심박 차이를 살펴보는 것이 핵심 비교 방식입니다.</p></article><article><span>02</span><h3>훈련 목적에 따른 기록 탐색</h3><p>러닝 유형별로 기록을 구분해 조깅과 장거리 훈련을 따로 살펴보도록 설계했습니다. 목적이 다른 훈련이 한 목록에 섞이는 부담을 줄이고자 했습니다.</p></article><article><span>03</span><h3>기기별 데이터의 진입점 통합</h3><p>Apple 건강의 ZIP 파일과 Garmin의 FIT 파일, 러닝 앱 스크린샷을 한곳에서 불러와 기기별 기록을 같은 기준으로 비교할 수 있도록 설계했습니다.</p></article></div>
+ <div class="pace-screens">
+  <figure>${photo(78,'페이스 구간별 심박 분포와 훈련 구성 비율을 보여주는 페이스랩 분석 화면')}<figcaption>페이스와 심박 비교</figcaption></figure>
+  <figure>${photo(75,'수동 입력, Apple 건강, Garmin Connect, 스크린샷과 Excel 가져오기 선택 화면')}<figcaption>러닝 기록 가져오기</figcaption></figure>
+ </div>
+</div></section>
+<section class="pace-brand"><div class="pace-brand-heading"><div><small>03 / BRAND EXPERIENCE</small><h2>기록을 보는 서비스에서,<br>계속 달리고 싶은 브랜드로.</h2></div><p>‘Find Your Pace’를 중심 메시지로, 러닝 비주얼과 큰 타이포그래피를 결합했습니다. 밝은 여백과 러닝 화보로 브랜드의 리듬을 만들고, 분석 화면은 독립된 패널로 배치했습니다. 블루는 핵심 정보와 작은 강조 지점에만 사용했습니다.</p></div><div class="pace-brand-grid"><figure>${photo(34,'도시의 러너와 대형 RUN 타이포그래피를 조합한 Pace Lab 브랜드 이미지')}</figure><figure>${photo(33,'Find Your Pace 메시지와 러너의 휴식 장면을 조합한 Pace Lab 브랜드 이미지')}</figure><figure>${photo(35,'달리는 러너의 움직임과 RUN 타이포그래피를 조합한 Pace Lab 브랜드 비주얼')}</figure></div><a class="pace-social" href="https://www.instagram.com/pacelabofficial/" target="_blank" rel="noopener">Pace Lab Instagram ↗</a></section>
 <footer><a href="#home">← Index</a><a href="#archive">Visual Archive →</a></footer>`}
 
 
@@ -1402,7 +1446,7 @@ const archiveWorks=[
  {image:34,title:'Pace Lab / City Run',category:'Brand',role:'브랜드 비주얼 · 그래픽 디자인',description:'도시 속 러닝 장면과 RUN 타이포그래피를 결합한 브랜드 콘텐츠입니다.'},
  {image:4,title:'KINNEX / AI Coaching',category:'Product',role:'제품 비주얼 · UX/UI 디자인',description:'홈과 분석, 스마트 코칭 화면을 조합해 서비스의 핵심 경험을 보여주는 제품 비주얼입니다.'},
  {image:35,title:'Pace Lab / In Motion',category:'Brand',role:'브랜드 비주얼 · 그래픽 디자인',description:'달리는 러너의 움직임과 타이포그래피로 브랜드의 활동성을 표현했습니다.'},
- {image:32,title:'Pace Lab / Run Insight',category:'Product',role:'UX/UI 디자인 · 데이터 시각화',description:'러닝 요약과 페이스·심박 비교, 분석 인사이트를 연결한 제품 화면입니다.'}
+ {image:78,title:'Pace Lab / Run Insight',category:'Product',role:'UX/UI 디자인 · 데이터 시각화',description:'페이스 구간별 심박 분포를 비교하고 러닝 유형별 훈련 비중을 살펴보는 분석 화면입니다.'}
 ];
 function archiveCase(){return '<header><a href="#home">← Index</a><span>SELECTED VISUAL WORKS</span></header><section class="va-intro"><article><h1>Visual Archive<span aria-hidden="true">.</span></h1></article><p>브랜드 비주얼과 제품 화면을 모았습니다.<br>이미지를 선택하면 크게 볼 수 있습니다.</p></section><section aria-label="비주얼 작업 갤러리"><div class="va-tools"><div class="va-filters" role="group" aria-label="작업 분야">'+['All','Brand','Product'].map((name,i)=>'<button type="button" data-va-filter="'+name+'" aria-pressed="'+(i===0)+'">'+name+'</button>').join('')+'</div><span class="va-total" aria-live="polite">'+archiveWorks.length+' works</span></div><div class="va-grid">'+archiveWorks.map((work,i)=>'<article class="va-item" data-va-category="'+work.category+'"><button type="button" class="va-open" data-va-index="'+i+'" aria-label="'+work.title+' 확대 보기" aria-haspopup="dialog"><span class="va-mat"><img src="'+visuals[work.image]+'" alt="'+work.title+'" loading="lazy" decoding="async"></span></button><div class="va-meta"><h2>'+work.title+'</h2><small>'+work.category+'</small></div></article>').join('')+'</div></section><dialog class="va-modal" aria-labelledby="va-modal-title"><div class="va-modal-bar"><h2 id="va-modal-title"></h2><button type="button" class="va-close" aria-label="확대 보기 닫기">닫기 ×</button></div><div class="va-modal-image"><img alt=""></div><div class="va-modal-copy"><small></small><p></p></div></dialog><footer><a href="#home">← Index</a><a href="#about">About →</a></footer>'}
 function setupArchive(){
@@ -1470,7 +1514,7 @@ m.className=i===1?'kx':i===5?'about-page':i===3?'pace-page':i===2?'meta-page':i=
 if(i===1){m.innerHTML=sportsCase();setupHero();setup12();setupProductDeck();setupDemo();showDetail();return}
 if(i===4){m.innerHTML=archiveCase();setupArchive();showDetail();return}
 if(i===5){m.innerHTML=aboutCase();showDetail();return}
-if(i===3){m.innerHTML=paceCase();showDetail();return}
+if(i===3){m.innerHTML=paceCase();setupHero();showDetail();return}
 if(i===2){m.innerHTML=metaverseCase();setupMoreGames();showDetail();return}
 const p=projects[i-1],next=i===projects.length?1:i+1
 const url=i===3?p.items.find(item=>item[3])[3]:''
