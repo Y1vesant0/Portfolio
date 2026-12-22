@@ -1,5 +1,30 @@
 <!doctype html>
 <html lang="ko"><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<script type="text/javascript">
+if(location.hostname==='y1vesant0.github.io' && location.pathname.startsWith('/Portfolio/')){
+ window.dataLayer=window.dataLayer||[]
+ window.dataLayer.push({'gtm.start':Date.now(),event:'gtm.js'})
+ const tag=document.createElement('script')
+ tag.async=true
+ tag.src='https://www.googletagmanager.com/gtm.js?id=GTM-K4PN8DTK'
+ document.head.appendChild(tag)
+ const measurementId='G-JNZXLCDHPS'
+ window.gtag=function(){window.dataLayer.push(arguments)}
+ window.gtag('js',new Date())
+ window.gtag('config',measurementId,{send_page_view:false})
+ const analytics=document.createElement('script')
+ analytics.async=true
+ analytics.src='https://www.googletagmanager.com/gtag/js?id='+measurementId
+ document.head.appendChild(analytics)
+ window.trackPortfolioView=function(project){
+  const base=location.origin+location.pathname.replace(/index[.]html$/,'')
+  const view={project,page_title:document.title,
+   page_location:base+(project==='home'?'':project)+location.search}
+  window.dataLayer.push({event:'portfolio_view',...view})
+  window.gtag('event','page_view',{...view,send_to:measurementId})
+ }
+}
+</script>
 <title>Sangjun Lee — PM &amp; UX/UI Designer</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1495,6 +1520,7 @@ function aboutCase(){
  return '<header><a href="#home">← Index</a><span>About</span></header><section class="about-intro"><small>PM · UX/UI DESIGNER</small><div class="about-portrait">'+photo(30,'이상준 프로필 사진')+'</div><div class="about-display-name" aria-hidden="true">Sangjun<br>Lee.</div><h1>이상준</h1><p class="about-lead">제품의 방향을 정의하고,<br>사용자의 경험으로 구체화합니다.</p><p>웹·모바일·게임·커머스에서 사용자 경험을 설계해 왔습니다. 현재는 스포츠테크 영역에서 PM과 UX/UI 디자이너를 겸하며, 움직임 데이터를 이해 가능한 분석과 다음 행동으로 연결하는 제품을 기획하고 있습니다.</p></section><section class="about-career" aria-labelledby="career-title"><h2 id="career-title"><span class="about-section-no">01 / EXPERIENCE</span>경력</h2><div class="career-list">'+careers.map((c,i)=>'<details class="career-entry"'+(i===0?' open':'')+'><summary><span class="career-title"><strong>'+c.company+'</strong><span>'+c.role+'</span></span><time>'+c.date+'</time><span class="career-toggle" aria-hidden="true"></span></summary><div class="career-body"><p class="career-overview">'+c.summary+'</p>'+c.body.map(([title,desc])=>'<article><h3>'+title+'</h3><p>'+desc+'</p></article>').join('')+'</div></details>').join('')+'<details class="career-entry career-previous"><summary><span class="career-title"><strong>이전 경력</strong><span>웹·브랜드·커머스 디자인</span></span><time>2015.08 - 2021.01</time><span class="career-toggle" aria-hidden="true"></span></summary><div class="career-body">'+previous.map(([company,date,desc])=>'<article class="career-brief"><div><h3>'+company+'</h3><time>'+date+'</time></div><p>'+desc+'</p></article>').join('')+'</div></details></div></section><section class="about-skills" aria-labelledby="skills-title"><h2 id="skills-title"><span class="about-section-no">02 / CAPABILITIES</span>보유 스킬</h2><dl><div><dt>제품 기획·협업</dt><dd>PMF 기획, 실사용자 미팅, POC 제작, 개발 작업 요청과 일정 관리, 지원사업 관리. Notion과 GitHub를 활용한 문서화와 협업.</dd></div><div><dt>UX/UI·시각 디자인</dt><dd>Figma 기반 정보 구조·화면·프로토타입 설계. Photoshop·Illustrator를 활용한 웹·브랜드·패키지 디자인.</dd></div><div><dt>인터페이스 구현</dt><dd>HTML/CSS·JavaScript 기반 웹 작업, Unity·Roblox Studio 내 UI 적용과 Lua 애니메이션 제작.</dd></div><div><dt>AI·데이터 활용</dt><dd>Python·PyTorch 기반 기능 검토와 Roboflow 데이터 작업. 앱·웹 성과는 Google Analytics(GA), 게임 지표는 인게임 마케팅 퍼포먼스 그래프로 분석.</dd></div></dl></section><section class="about-background"><h2><span class="about-section-no">03 / BACKGROUND</span>학력·외국어</h2><div><article><h3>서울호서전문학교</h3><p>시각디자인부 · 2015년 중퇴</p></article><article><h3>영어</h3><p>일상 회화 가능</p></article></div></section><footer><a href="#home">← Index</a><a href="#ai">AI Products →</a></footer>'
 }
 
+let lastTrackedPage
 function route(){
  m.querySelectorAll?.('video').forEach(video=>video.pause?.())
  cleanupProductDeck()
@@ -1508,6 +1534,11 @@ if(i<1)m.innerHTML=''
 m.hidden=i<1;g.hidden=n.hidden=!m.hidden
 window.scrollTo(0,0)
 document.title=(i>0?names[i]+' — ':'')+'Sangjun Lee — PM · UX/UI Designer'
+const page=i>0?ids[i]:'home'
+if(window.trackPortfolioView && page!==lastTrackedPage){
+ lastTrackedPage=page
+ window.trackPortfolioView(page)
+}
 if(i<1){go(current,true);reveal(g.children[current],0,18);reveal(n,70,-6);return}
 current=i
 m.className=i===1?'kx':i===5?'about-page':i===3?'pace-page':i===2?'meta-page':i===4?'va-page':''
