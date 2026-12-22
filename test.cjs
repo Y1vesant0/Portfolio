@@ -72,7 +72,7 @@ assert(main.innerHTML.includes('VIRTUAL TRY-ON'))
 
 let all=main.innerHTML
 for(let i=0;i<8;i++)all+=vm.runInNewContext('display12('+i+')',ctx)
-const embedded=fs.readFileSync('portfolio-v20.html','utf8')
+const embedded=fs.readFileSync('portfolio-v21.html','utf8')
 const files=JSON.parse(embedded.match(/const visuals=(.*)/)[1])
 const visualPaths=JSON.parse(fs.readFileSync('dist/index.html','utf8').match(/const visuals=(.*)/)[1])
 for(const i of Object.keys(files)){
@@ -193,13 +193,26 @@ assert(designedPace.includes('페이스와 심박 비교')&&designedPace.include
 assert(!paceHero.includes('kinnex-35.png')&&designedPace.split('BRAND EXPERIENCE')[1].includes('kinnex-35.png'))
 assert.equal((designedPace.match(/href="https:\/\/y1vesant0.github.io\/Pacelab\/" target="_blank" rel="noopener"/g)||[]).length,2)
 console.log('Pace Lab: five original captures, home centred, updated archive and service links OK')
+{
+ const log=designedPace.split('<section class="pace-log"')[1].split('</section>')[0]
+ const steps=['THE STARTING POINT','바이브 코딩','DESIGN DECISIONS','페이스 계산과 저장','MY RUNNING LOG','BRAND EXPERIENCE']
+ const pos=steps.map(step=>designedPace.indexOf(step))
+ assert(pos.every((n,i)=>n>=0&&(!i||n>pos[i-1])))
+ assert(designedPace.includes('혼자 기획')&&log.includes('직접 입력'))
+ const runs=[...log.matchAll(/<th scope="row">(\d+월 \d+일)<\/th><td>(\d+)′(\d+)″ .*?<td>(\d+) /g)]
+   .map(([,date,min,sec,hr])=>[date,+min*60 + +sec,+hr])
+ assert.deepEqual(runs,[['11월 30일',322,176],['12월 15일',353,177]])
+ assert(log.includes((runs[1][1]-runs[0][1])+'초 빠르게')&&log.includes((runs[1][2]-runs[0][2])+'bpm 낮았습니다'))
+ assert(log.includes('<details><summary>러닝 기록 원본 보기</summary>')&&log.includes('kinnex-76.png'))
+ console.log('Pace Lab: solo development, both 3 km runs, pace and heart-rate differences and original screenshot OK')
+}
 
 const metaHtml=vm.runInNewContext('metaverseCase()',ctx)
-for(const label of ['NMIXX Adventure World','K-POP Rhythm Game','고양이 천국','업업업','15%','20%','99만','3만'])assert(metaHtml.includes(label))
+for(const label of ['NMIXX Adventure World','K-POP Rhythm Game','고양이천국','업업업','15%','20%','99.8만','69.7만'])assert(metaHtml.includes(label))
 assert(metaHtml.includes('Unity')&&metaHtml.includes('Roblox Studio')&&metaHtml.includes('Lua'))
 console.log('Metaverse case: role, implementation, 4 projects and UI library outcomes present')
 
-for(const label of ['PLATFORM UX STRATEGY','ZEPETO · NMIXX','ROBLOX · YOUTUBE','123,000회','35,212회','포토카드','CAT HOLIC'])assert(vm.runInNewContext('metaverseCase()',ctx).includes(label))
+for(const label of ['PLATFORM UX STRATEGY','ZEPETO · NMIXX','ROBLOX · YOUTUBE','12.2만 회','35,212회','포토카드','CAT HOLIC'])assert(vm.runInNewContext('metaverseCase()',ctx).includes(label))
 console.log('Metaverse source-based narrative: NMIXX design process, Roblox contribution and dated outcomes')
 
 const visualMeta=vm.runInNewContext('metaverseCase()',ctx)
@@ -341,7 +354,7 @@ console.log('PM/UX identity and separate game vs app/web measurement sources ver
 {
  const responsibilities=ctx.planningCase()
  assert.equal((responsibilities.match(/<li>/g)||[]).length,4)
- for(const term of ['PMF','실사용자','POC를 직접 제작해 개발팀에 전달','개발 작업 요청과 일정 관리','지원사업 관리','정보 구조']){
+ for(const term of ['PMF','실사용자','개발팀과 함께 동작 분석 PoC를 제작','개발 작업 요청과 일정 관리','지원사업 관리','정보 구조']){
   assert(responsibilities.includes(term),term)
   assert(aboutHtml.includes(term),term)
  }
@@ -382,3 +395,17 @@ console.log('PM/UX identity and separate game vs app/web measurement sources ver
  checkFan(['center','right','left'])
  console.log('KINNEX hero: screen order, selection, replay and reduced motion OK')
 }
+
+for(const term of ['렌터카·카셰어링','구매전환율 200% 증가','당일 시청자 수 1위','판매율이 800% 증가']) assert(aboutHtml.includes(term),term)
+
+for(const term of ['99.8만','69.7만','12.2만','2024.09']) assert(metaHtml.includes(term)&&aboutHtml.includes(term),term)
+for(const term of ['약 10명','30~50명','Smart Venue','RAG','7년 이상']) assert(aboutHtml.includes(term),term)
+assert(!/82,800회|3만 명|2024.08/.test(metaHtml))
+
+assert(aboutHtml.includes('경복고등학교'))
+for(const term of ['바이브 코딩','기초 코딩','Python·PyTorch']) assert(aboutHtml.includes(term)&&all.includes(term),term)
+
+for(const item of ['사진측량(Photogrammetry) 세미나','생성형 AI 아트 개요','유튜브 숏폼 컨퍼런스']) assert.equal(aboutHtml.split(item).length,2)
+
+assert.equal((aboutHtml.match(/class="career-result"/g)||[]).length,3)
+for(const metric of ['KSPO 지원사업 2건','99.8만 플레이','구매전환율 200%']) assert(aboutHtml.split('</summary>').some(part=>part.split('<summary>').pop().includes(metric)&&part.includes('<summary>')),metric)

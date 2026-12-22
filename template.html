@@ -469,6 +469,7 @@ html:has(.pt-modal[open]){overflow:hidden}
 .about-page .about-section-no{display:block;font:500 10px/1.6 var(--ui-font);letter-spacing:.12em;color:#61685a;margin-bottom:10px}
 .about-page .career-entry{border-color:#cdd1c6}
 .about-page .career-entry summary{grid-template-columns:minmax(0,1fr) 24px;gap:8px 16px;padding:22px 0}
+.about-page .career-result{grid-column:1;grid-row:3;font-size:15px;line-height:1.55;font-weight:600;color:#344c32;word-break:keep-all;overflow-wrap:anywhere}
 .about-page .career-title strong{font-size:20px;color:#141713;letter-spacing:-.035em}
 .about-page .career-title>span{font-size:13px;color:#565e4e}
 .about-page .career-entry summary>time{grid-column:1;grid-row:2;font-size:12px}
@@ -562,7 +563,33 @@ html:has(.pt-modal[open]){overflow:hidden}
 .pace-page .pace-context{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:80px;border-top:1px solid var(--pace-line)}
 .pace-context h2{margin-bottom:0}.pace-context p{margin-top:0}
 .pace-role{margin-top:36px;padding-top:24px;border-top:1px solid var(--pace-line)}
-.pace-page .pace-role p{font-size:14px;line-height:1.8;margin:12px 0 0}
+.pace-page .pace-role h3{margin:0 0 12px}
+.pace-page .pace-role p{font-size:16px;line-height:1.85;margin:0}
+.pace-page .pace-log{
+ display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);
+ align-items:start;gap:clamp(32px,6vw,80px);border-bottom:1px solid var(--pace-line);
+}
+.pace-log p{margin:0}
+.pace-log .run-records{min-width:0}
+.run-records table{border-collapse:collapse;width:100%;text-align:right;font-variant-numeric:tabular-nums}
+.run-records caption{text-align:left;font:500 14px/1.45 Jost,var(--ui-font);letter-spacing:.08em;padding-bottom:14px;border-bottom:1px solid #242628}
+.run-records th,.run-records td{padding:18px 0;border-bottom:1px solid var(--pace-line);white-space:nowrap}
+.run-records th:first-child{text-align:left}
+.run-records th{font-size:15px;font-weight:500}
+.run-records thead th{color:#62676f;font-size:13px;padding-block:12px}
+.run-records td{font:500 clamp(21px,2vw,28px)/1.3 Jost,var(--ui-font);letter-spacing:-.02em}
+.run-records td span{font:400 14px/1 var(--ui-font);letter-spacing:0;color:#616975}
+.run-records tfoot :is(th,td,span){color:var(--pace-blue);font-weight:600}
+.run-records tfoot td{font:600 17px/1.5 var(--ui-font)}
+.run-records summary{cursor:pointer;width:fit-content;min-height:44px;padding-block:14px;font-size:14px}
+.run-records summary:focus-visible{outline:2px solid var(--pace-blue);outline-offset:4px}
+.run-records img{display:block;width:min(100%,340px);height:auto;border-radius:16px;margin:12px auto 0}
+@media(max-width:740px){
+ .pace-page .pace-log{grid-template-columns:1fr;gap:32px}
+ .run-records th{font-size:14px}
+ .run-records td span{font-size:12px}
+ .run-records tfoot td{font-size:15px}
+}
 .pace-page .pace-design{max-width:none;padding:100px max(5%,calc((100% - 1152px)/2));background:#f5f5f5;color:#111}
 .pace-product-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:80px;align-items:center;margin-top:56px}
 .pace-page .pace-product-layout .pace-decisions{display:grid;grid-template-columns:1fr;gap:36px;margin:0}
@@ -919,9 +946,9 @@ html:has(.va-modal[open]){overflow:hidden}
 <script>
 const projects=/*DATA*/
 projects.push({title:'About',caption:'이상준 · PM & UX/UI Designer',items:[
-['신사유람단','2025.05 — 현재 · Product Design & PM','스포츠 분석과 패션 추천 서비스의 제품 기획과 UX/UI 디자인을 맡고 있습니다. 키넥스에서는 실사용자와 필요한 기능을 논의하며 제품·시장 적합성(PMF)을 검토합니다. 직접 만든 POC를 개발팀에 전달하고 개발 작업 요청과 일정 조율, 지원사업 관리까지 담당합니다.'],
-['벌스워크','2021.10 — 2024.08 · UX/UI Designer','제페토와 로블록스에서 게임 인터페이스를 설계하고 구현했습니다.'],
-['애드니즈컴퍼니','2021.02 — 2021.10 · Mobile UX/UI & PM','카셰어링 앱의 UX 기획과 개발 일정 관리, 출시 후 온보딩을 맡았습니다.'],
+['신사유람단','2025.05 — 현재 · Product Design & PM','스포츠 분석과 패션 추천 서비스의 제품 기획과 UX/UI 디자인을 맡고 있습니다. 키넥스에서는 실사용자와 필요한 기능을 논의하며 제품·시장 적합성(PMF)을 검토합니다. 개발팀과 함께 PoC를 검증하고 개발 작업 요청과 일정 조율, 지원사업 관리까지 담당합니다.'],
+['벌스워크','2021.10 — 2024.09 · UX/UI Designer','제페토와 로블록스에서 게임 인터페이스를 설계하고 구현했습니다.'],
+['애드니즈컴퍼니','2021.02 — 2021.10 · Mobile UX/UI & PM','렌터카·카셰어링 앱의 PM을 맡고, 신규 고객 대상 이벤트 페이지와 네이버 쇼핑라이브를 기획했습니다.'],
 ['웹과 그래픽 디자인','2015 — 2021 · Web & Graphic Design','여행, 스포츠, 커피 브랜드의 웹사이트와 패키지를 제작했습니다.','https://github.com/y1vesant0']]})
 const names=['Sangjun Lee',...projects.map(p=>p.title)],ids=['intro','ai','metaverse','pace-lab','archive','about']
 const colors=['#fffc00','#cdff00','#8b64ff','#0057ff','#ff86c2','#a6ed49']
@@ -1153,13 +1180,13 @@ function planningCase(){
   </div>
   <ol class="case-process" aria-label="제품 기획과 프로젝트 관리 업무">
    <li><h3>PMF 기획과 실사용자 미팅</h3>
-    <p>제품·시장 적합성(PMF)을 검토하기 위해 실사용자와 만나 훈련 중 겪는 불편과 필요한 기능을 논의했습니다. 이 의견을 바탕으로 먼저 검증할 기능을 정했습니다.</p></li>
+    <p>제품·시장 적합성(PMF)을 검토하기 위해 실사용자와 만나 훈련 중 겪는 불편과 필요한 기능을 논의했습니다. AI 피드백이 어색하다는 의견을 반영해 대화형 코칭 화면을 설계했습니다. 지난 코칭 기록을 다시 보며 다음 연습에서 교정할 동작을 확인할 수 있습니다.</p></li>
    <li><h3>POC 제작과 개발팀 전달</h3>
-    <p>인하우스 코드로 핵심 기능을 테스트한 뒤 POC를 직접 제작해 개발팀에 전달했습니다. 기존 모델을 활용할 부분과 추가 학습이 필요한 부분을 함께 검토했습니다.</p></li>
+    <p>인하우스 코드로 핵심 기능을 테스트했습니다. 개발팀과 함께 동작 분석 PoC를 제작하고 테니스 프로의 영상으로 분석 결과를 검증했습니다. 초보자와 프로의 80점이 같은 의미일까요? 약 10명이 참여한 실증에서 숙련도별 평가 기준이 필요하다는 점을 확인했습니다. 훈련 영상을 보완하고 개발팀과 함께 평가 기준을 나눴습니다.</p></li>
    <li><h3>개발 작업 요청과 일정 관리</h3>
     <p>개발팀과 구현 범위를 정하고 기능별로 작업을 요청했습니다. 핵심 기능 구현과 화면 개선은 일정을 나눠 관리하고, 진행 상황에 맞춰 우선순위를 조율했습니다.</p></li>
    <li><h3>지원사업 관리</h3>
-    <p>KSPO 스포츠테크 지원사업의 주요 일정과 진행 상황을 관리했습니다. 사업 일정에 맞춰 필요한 작업을 확인하고 제품 개발 계획에 반영했습니다.</p></li>
+    <p>KSPO 스포츠산업 정부지원사업 2건의 분기보고서와 IR 자료를 작성하고 대만 ASPN Sports Tech Accelerator의 Smart Venue 트랙 참가를 관리했습니다.</p></li>
   </ol>
  </section>`
 }
@@ -1246,7 +1273,7 @@ function setupProductDeck(){
 
 
 
-function analysisPocCase(){return `<section class="analysis-poc" aria-labelledby="poc-title"><div class="poc-layout"><article><small>IN-HOUSE POC / 분석 기능 사전 검증</small><h2 id="poc-title">화면 설계에 앞서,<br>영상에서 데이터를 뽑아 확인했습니다.</h2><p>Python 기반의 작은 인하우스 PoC를 제작해 테니스 영상에서 관절·손목·공·라켓 정보를 추출하고, 화면에 시각화한 결과를 프레임별 데이터와 함께 확인했습니다. 기능의 구현 가능성을 먼저 검토하고, 개발팀과 제품에 적용할 분석 항목과 POC 범위를 구체화했습니다.</p><div class="poc-metrics" aria-label="제공된 테스트 영상과 추출 로그"><div><strong>7.9초</strong><span>테스트 영상 길이</span></div><div><strong>60 fps</strong><span>원본 프레임레이트</span></div><div><strong>474</strong><span>프레임별 자세 로그</span></div><div><strong>4건</strong><span>임팩트 후보 기록</span></div></div><div class="poc-checks"><details class="tech-disclosure"><summary>01 / 자세·객체 검출 연결</summary><p>YOLOv8n과 YOLOv8n-pose를 활용해 사람·공·라켓 검출과 COCO 17개 관절 추정을 연결했습니다. 주 분석 대상을 선택해 스켈레톤과 객체 위치를 영상 위에 표시했습니다.</p></details><details class="tech-disclosure"><summary>02 / 궤적 보정과 동작 지표 추출</summary><p>좌·우 손목 선택, 신뢰도 기준, 좌표 튐과 짧은 누락 구간 보정을 검토했습니다. 어깨·골반·몸통 기울기, 팔꿈치·무릎 각도, 손목 이동량 등을 프레임별 지표로 정리했습니다.</p></details><details class="tech-disclosure"><summary>03 / 시각화와 로그를 함께 검토</summary><p>분석 영상을 엑셀의 pose·impacts 시트와 대조할 수 있도록 구성했습니다. 관절·궤적 표시와 수치 저장까지의 흐름을 확인하고, 검출 누락과 임팩트 후보 오탐을 후속 개선 항목으로 정리했습니다.</p></details></div></article><figure><video controls playsinline preload="none" src="assets/videos/analysis-poc.mp4" poster="assets/videos/analysis-poc.jpg" aria-label="인하우스 포핸드 분석 PoC 결과 영상"></video><figcaption>포핸드 분석 PoC 결과 · 관절·라켓 영역·공 궤적 표시<br>제공된 분석 결과 영상 / 7.9초</figcaption></figure></div><details class="poc-data"><summary>프레임별 추출 데이터 예시 보기</summary><div class="poc-table-wrap" role="region" aria-label="자세 로그 발췌" tabindex="0"><table><caption>pose 시트의 시작·중간·마지막 프레임 발췌</caption><thead><tr><th scope="col">Frame</th><th scope="col">시간(s)</th><th scope="col">오른팔꿈치(°)</th><th scope="col">손목 이동(px/frame)</th><th scope="col">공 이동 EMA(px/frame)</th></tr></thead><tbody><tr><td>1</td><td>0.02</td><td>40.51</td><td>—</td><td>0.00</td></tr><tr><td>238</td><td>3.97</td><td>147.04</td><td>15.97</td><td>10.18</td></tr><tr><td>474</td><td>7.90</td><td>13.55</td><td>7.75</td><td>7.42</td></tr></tbody></table></div><p class="poc-source">근거: wh_포핸드1.xlsx의 pose 시트 474행·18개 필드, impacts 시트 4행. 수치는 소수점 둘째 자리로 표시했습니다. 코드 검토: tennis_track_swing_LRchoice.py, tennis_track_ball_origin.py, tennis_track_data_origin.py.</p></details><p class="poc-limit">이 PoC는 데이터 추출·시각화의 구현 가능성을 확인한 단계입니다. 픽셀 기반 이동량은 실제 거리·속도와 구분하며, 임팩트 후보 4건은 정확도나 확정 타점 수를 의미하지 않습니다.</p></section>`}
+function analysisPocCase(){return `<section class="analysis-poc" aria-labelledby="poc-title"><div class="poc-layout"><article><small>IN-HOUSE POC / 분석 기능 사전 검증</small><h2 id="poc-title">화면 설계에 앞서,<br>영상에서 데이터를 뽑아 확인했습니다.</h2><p>개발팀과 함께 Python·PyTorch 기반 PoC를 제작했습니다. 저는 AI 코딩 도구를 활용한 바이브 코딩과 기초 코딩으로 기능을 테스트했습니다. 테니스 영상에서 관절·손목·공·라켓 정보를 추출하고, 화면에 시각화한 결과를 프레임별 데이터와 함께 확인했습니다. 기능의 구현 가능성을 먼저 검토하고, 개발팀과 제품에 적용할 분석 항목과 POC 범위를 구체화했습니다.</p><div class="poc-metrics" aria-label="제공된 테스트 영상과 추출 로그"><div><strong>7.9초</strong><span>테스트 영상 길이</span></div><div><strong>60 fps</strong><span>원본 프레임레이트</span></div><div><strong>474</strong><span>프레임별 자세 로그</span></div><div><strong>4건</strong><span>임팩트 후보 기록</span></div></div><div class="poc-checks"><details class="tech-disclosure"><summary>01 / 자세·객체 검출 연결</summary><p>YOLOv8n과 YOLOv8n-pose를 활용해 사람·공·라켓 검출과 COCO 17개 관절 추정을 연결했습니다. 주 분석 대상을 선택해 스켈레톤과 객체 위치를 영상 위에 표시했습니다.</p></details><details class="tech-disclosure"><summary>02 / 궤적 보정과 동작 지표 추출</summary><p>좌·우 손목 선택, 신뢰도 기준, 좌표 튐과 짧은 누락 구간 보정을 검토했습니다. 어깨·골반·몸통 기울기, 팔꿈치·무릎 각도, 손목 이동량 등을 프레임별 지표로 정리했습니다.</p></details><details class="tech-disclosure"><summary>03 / 시각화와 로그를 함께 검토</summary><p>분석 영상을 엑셀의 pose·impacts 시트와 대조할 수 있도록 구성했습니다. 관절·궤적 표시와 수치 저장까지의 흐름을 확인하고, 검출 누락과 임팩트 후보 오탐을 후속 개선 항목으로 정리했습니다.</p></details></div></article><figure><video controls playsinline preload="none" src="assets/videos/analysis-poc.mp4" poster="assets/videos/analysis-poc.jpg" aria-label="인하우스 포핸드 분석 PoC 결과 영상"></video><figcaption>포핸드 분석 PoC 결과 · 관절·라켓 영역·공 궤적 표시<br>제공된 분석 결과 영상 / 7.9초</figcaption></figure></div><details class="poc-data"><summary>프레임별 추출 데이터 예시 보기</summary><div class="poc-table-wrap" role="region" aria-label="자세 로그 발췌" tabindex="0"><table><caption>pose 시트의 시작·중간·마지막 프레임 발췌</caption><thead><tr><th scope="col">Frame</th><th scope="col">시간(s)</th><th scope="col">오른팔꿈치(°)</th><th scope="col">손목 이동(px/frame)</th><th scope="col">공 이동 EMA(px/frame)</th></tr></thead><tbody><tr><td>1</td><td>0.02</td><td>40.51</td><td>—</td><td>0.00</td></tr><tr><td>238</td><td>3.97</td><td>147.04</td><td>15.97</td><td>10.18</td></tr><tr><td>474</td><td>7.90</td><td>13.55</td><td>7.75</td><td>7.42</td></tr></tbody></table></div><p class="poc-source">근거: wh_포핸드1.xlsx의 pose 시트 474행·18개 필드, impacts 시트 4행. 수치는 소수점 둘째 자리로 표시했습니다. 코드 검토: tennis_track_swing_LRchoice.py, tennis_track_ball_origin.py, tennis_track_data_origin.py.</p></details><p class="poc-limit">이 PoC는 데이터 추출·시각화의 구현 가능성을 확인한 단계입니다. 픽셀 기반 이동량은 실제 거리·속도와 구분하며, 임팩트 후보 4건은 정확도나 확정 타점 수를 의미하지 않습니다.</p></section>`}
 
 function fittingCase(){return `<section class="fitting-case" aria-label="VIRTUAL TRY-ON"><div class="pair"><article><small>04　/　SMART STYLE & FITTING</small><h2>운동 데이터 기반 추천과<br>가상 피팅 경험의 연결.</h2><p class="case-decision">추가 촬영 없이 분석 영상의 3~5초 주요 장면에서 의상을 비교하도록 POC를 정의했습니다. Runway AI Aleph 2.0을 활용해 특정 부위의 의상과 아이템을 교체하고, 원래 동작과 주변 장면을 유지하는 영상 편집 흐름을 구성했습니다. 실시간 교체 경험은 응답 속도와 프레임 간 일관성을 검증할 목표로 설정했습니다.</p></article><div class="fitting18"><article>${photo(11,'노란 티셔츠와 반바지, 양말, 운동화 선택 화면')}<small>01　의상 선택</small></article><article>${photo(12,'테니스 서브 영상에서 노란 티셔츠 착용 결과 확인')}<small>02　피팅 결과</small></article></div></div><div class="fitting-pipeline"><small>VTON / INPUT TO COMPOSITING</small><h3>자세 데이터와 제품 정보를<br>하나의 합성 입력으로 연결했습니다.</h3><ol class="fitting-flow"><li><small>01 / BODY MAPPING</small><h4>YOLO 스켈레톤 기반 매핑</h4><figure class="fitting-example">${photo(21,'관절 좌표와 스켈레톤을 추출한 체형 매핑 입력 예시')}<figcaption>관절 좌표 추출 예시</figcaption></figure><p>관절 좌표로 신체 부위의 위치·비율을 파악해 의상 정렬 기준을 만듭니다.</p></li><li><small>02 / PRODUCT DATA</small><h4>백엔드 제품 정보 구조화</h4><figure class="fitting-example">${photo(11,'상품 썸네일과 선택 의상 입력 예시')}<figcaption>제품 썸네일 입력 예시</figcaption></figure><p>제품 썸네일과 기초 정보를 구조화해 선택 상품의 합성 입력으로 연결합니다.</p></li><li><small>03 / VIRTUAL TRY-ON</small><h4>의상·아이템 선택 합성</h4><figure class="fitting-example">${photo(12,'선택한 의상의 가상 피팅 합성 결과 예시')}<figcaption>선택 의상 합성 결과</figcaption></figure><p>체형·제품 데이터를 결합해 동작을 유지하며 의상과 아이템을 교체합니다.</p></li><li><small>04 / QUALITY FEEDBACK</small><h4>결과 축적과 품질 평가</h4><figure class="fitting-example"><div class="fitting-compare">${photo(11,'의상 선택 입력')}${photo(12,'피팅 결과 비교')}</div><figcaption>입력·결과 비교 예시</figcaption></figure><p>결과의 정렬·의상 디테일·프레임 일관성을 검수해 개선 데이터를 축적합니다.</p></li></ol></div><details class="tech-disclosure fitting-learning"><summary>GAN · 반복 학습 흐름 보기</summary><div class="tech-disclosure-body"><p>GAN은 합성 이미지를 만드는 생성자와 실제·생성 이미지를 구분하는 판별자가 경쟁적으로 학습하는 구조입니다. 이를 활용한 품질 개선 방향으로, 체형 매핑과 제품 데이터를 바탕으로 만든 결과를 검수하고 학습 데이터를 선별해 반복 재학습하는 사이클을 설계했습니다.</p><div class="fitting-cycle" aria-label="합성 결과의 반복 학습 사이클"><span>합성 결과 축적</span><i aria-hidden="true">→</i><span>검수·데이터 선별</span><i aria-hidden="true">→</i><span>재학습</span><i aria-hidden="true">→</i><span>품질 평가·개선</span><i aria-hidden="true">↺</i></div><p class="fitting-status">Aleph 기반 영상 편집과 GAN 기반 학습 연구는 구분했습니다. 생성 횟수 자체가 품질 향상을 보장하지 않으므로, 재학습 전후 결과를 평가해 개선 여부를 확인하는 구조입니다.</p></div></details><div class="fitting-reference-grid"><details class="tech-disclosure"><summary>VTON 구조 참고 보기</summary><figure>${photo(67,'인물·의류 입력과 TryonNet, GarmentNet, IP-Adapter를 연결한 VTON 구조 참고 도식')}<figcaption><strong>VTON 구조 참고</strong><br>인물의 자세 표현과 의류 이미지의 특징을 결합하는 확산 모델 기반 접근. Aleph 내부 구조를 나타내는 도식과는 구분했습니다.<br><a href="https://idm-vton.github.io/" target="_blank" rel="noopener">IDM-VTON 연구 참고 ↗</a></figcaption></figure></details><details class="tech-disclosure"><summary>GAN 구조 참고 보기</summary><figure>${photo(68,'생성자와 판별자의 경쟁적 학습을 설명하는 GAN 개념 참고 도식')}<figcaption><strong>GAN 학습 개념 참고</strong><br>생성자와 판별자의 반복 학습 원리를 설명하는 개념 도식. 프로젝트의 실제 모델 구성도와는 구분했습니다.<br><a href="https://www.tensorflow.org/tutorials/generative/dcgan" target="_blank" rel="noopener">GAN 학습 원리 참고 ↗</a></figcaption></figure></details></div><p class="fitting-status"><a href="https://help.runwayml.com/hc/en-us/articles/52150503729171-Aleph-2-0-Prompting-Guide" target="_blank" rel="noopener">Aleph 2.0의 의상·액세서리 교체 기능 참고 ↗</a></p></section>`}
 
@@ -1423,13 +1450,13 @@ function setupMoreGames(){
 }
 
 
-function metaverseMetricSources(){return '<details class="metric-sources"><summary>성과 지표의 출처와 집계 기준</summary><dl><div><dt>재방문율·체류 시간</dt><dd>인게임 마케팅 퍼포먼스 그래프를 기준으로 한 프로젝트 운영 지표입니다. NMIXX 재방문율 15%, StageK 체류 시간 20%의 변화 수치는 경력 기록과 함께 참조했습니다.</dd></div><div><dt>누적 플레이·공유</dt><dd>NMIXX 총 플레이 123,000회·제페토 SNS 공유 35,212회는 기존 포트폴리오 19쪽, 업업업 총 플레이 82,800회는 2쪽의 기록입니다. 고양이 천국 99만 회와 행사 당일 동시 접속자 3만 명은 경력 프로필 기록입니다.</dd></div><div><dt>수치 해석</dt><dd>참여 당시 프로젝트 운영 성과이며, 개인의 기여 범위는 각 사례에 별도로 표기했습니다. 현재 누적 수치와는 집계 시점이 다를 수 있습니다.</dd></div></dl></details>'}
+function metaverseMetricSources(){return '<details class="metric-sources"><summary>성과 지표의 출처와 집계 기준</summary><dl><div><dt>재방문율·체류 시간</dt><dd>인게임 마케팅 퍼포먼스 그래프를 기준으로 한 프로젝트 운영 지표입니다. NMIXX 재방문율 15%, StageK 체류 시간 20%의 변화 수치는 경력 기록과 함께 참조했습니다.</dd></div><div><dt>누적 플레이·공유</dt><dd>고양이천국 99.8만 회, StageK 69.7만 회, NMIXX 12.2만 회는 참여 당시 경력 기록 기준입니다. NMIXX의 제페토 SNS 공유 35,212회는 기존 프로젝트 결과 자료 기준입니다.</dd></div><div><dt>수치 해석</dt><dd>참여 당시 프로젝트 운영 성과이며, 개인의 기여 범위는 각 사례에 별도로 표기했습니다. 현재 누적 수치와는 집계 시점이 다를 수 있습니다.</dd></div></dl></details>'}
 
-function metaverseCase(){return `<header><a href="#home">← Index</a><span>Metaverse</span></header><section class="meta-hero"><article><small>VERSEWORK / ZEPETO & ROBLOX / 2021.10 - 2024.08</small><h1>쉽게 시작하고,<br>다시 찾는 플레이 경험.</h1><p>제페토와 로블록스 기반 게임에서 UX/UI 기획, 인터페이스 구현, 운영 데이터 기반 개선을 수행했습니다. 플랫폼의 용량·인터페이스 제약을 고려해 조작과 피드백을 명확히 하고, 탐색·수집·소셜 활동을 반복 플레이의 동기로 연결했습니다.</p><div class="meta-role"><span>UX/UI DESIGN · GAME GRAPHICS</span><span>Unity · Roblox Studio · Lua</span></div></article><figure class="meta-hero-art">${photo(41,'다양한 아바타와 ZEPETO 로고를 담은 플랫폼 소개 비주얼')}<figcaption>PLATFORM VISUAL / ZEPETO</figcaption></figure></section>
+function metaverseCase(){return `<header><a href="#home">← Index</a><span>Metaverse</span></header><section class="meta-hero"><article><small>VERSEWORK / ZEPETO & ROBLOX / 2021.10 - 2024.09</small><h1>쉽게 시작하고,<br>다시 찾는 플레이 경험.</h1><p>제페토와 로블록스 기반 게임에서 UX/UI 기획, 인터페이스 구현, 운영 데이터 기반 개선을 수행했습니다. 플랫폼의 용량·인터페이스 제약을 고려해 조작과 피드백을 명확히 하고, 탐색·수집·소셜 활동을 반복 플레이의 동기로 연결했습니다.</p><div class="meta-role"><span>UX/UI DESIGN · GAME GRAPHICS</span><span>Unity · Roblox Studio · Lua</span></div></article><figure class="meta-hero-art">${photo(41,'다양한 아바타와 ZEPETO 로고를 담은 플랫폼 소개 비주얼')}<figcaption>PLATFORM VISUAL / ZEPETO</figcaption></figure></section>
 <section class="meta-context"><div class="meta-context-split"><figure class="meta-platform-art">${photo(42,'다양한 패션과 포즈로 소셜 경험을 표현한 제페토 아바타 그룹')}</figure><article><small>01 / PLATFORM UX STRATEGY</small><h2>반복되는 플레이에<br>새로운 참여 이유를 더했습니다.</h2><p>기존 포트폴리오에서는 반복 플레이의 지루함, 스테이지 가이드 부족, 보상의 매력과 콘텐츠 갱신 속도를 주요 문제로 정리했습니다. 단순한 조작과 명확한 피드백을 기본으로, 탐색·수집·공유 활동을 결합하는 UX 전략을 수립했습니다.</p></article></div><div class="meta-principles"><article><h3>명확한 조작과 피드백</h3><p>글로벌 사용자가 진행 상태와 다음 행동을 쉽게 파악하도록 화면의 정보 밀도와 내비게이션을 정리했습니다.</p></article><article><h3>반복 플레이의 동기</h3><p>플레이 보상과 수집 요소, 재도전 난이도에 따른 차등 보상을 통해 다시 참여할 이유를 설계했습니다.</p></article><article><h3>소셜 활동의 연결</h3><p>멤버 탐색, NPC 대화, 셀카와 콘텐츠 공유를 게임 진행에 연결해 플레이 외의 참여 경험을 구성했습니다.</p></article></div></section>
-<section class="meta-nmixx"><figure class="meta-nmixx-keyvisual">${photo(50,'NMIXX Adventure 로고와 멤버 아바타를 담은 프로젝트 대표 비주얼')}</figure><div class="meta-nmixx-intro"><article><small>02 / ZEPETO · NMIXX Adventure World</small><h2>앨범의 세계관을<br>탐색·수집·공유의 경험으로.</h2><p>NMIXX의 DICE 앨범과 뮤직비디오 콘셉트를 제페토 플랫포머 경험으로 재해석했습니다. 팬과 플랫폼 이용자의 공통 특성을 조사하고, 스테이지 진행과 멤버 찾기·포토카드 수집을 연결하는 UX를 기획했습니다.</p></article><figure class="meta-ui-showcase">${photo(40,'조작과 진행 상태, 이동·카메라 아이콘이 표시된 NMIXX Adventure 게임 화면')}<figcaption>IN-GAME UI / 조작과 진행 상태를 연결한 인터페이스</figcaption></figure></div><div class="meta-stage-composition"><figure class="meta-stage-wide">${photo(36,'NMIXX DICE의 초현실적 색감과 공간 구성을 보여주는 콘셉트 참고 이미지')}<figcaption>앨범·뮤직비디오 콘셉트 레퍼런스</figcaption></figure></div><div class="meta-principles"><article><h3>스테이지와 인터페이스</h3><p>뮤직비디오의 초현실적 색감과 분위기를 유지하면서 게임 성능과 플레이 흐름에 맞게 공간 구조를 조정했습니다. 쿼터뷰 화면의 내비게이션과 키 획득·진행 상태가 드러나도록 UI를 설계했습니다.</p></article><article class="meta-reward"><h3>보상과 포토카드</h3><p>스테이지 클리어 보상을 아이템·포토카드 구매로 연결했습니다. 게임에서만 얻는 포토카드의 등급과 가치를 구분하고, 수집을 반복 방문의 동기로 설계했습니다.</p></article><article><h3>대화와 셀카</h3><p>숨은 멤버 찾기, NPC 대화와 게임 셀카를 통해 탐색 중 상호작용이 이어지도록 구성했습니다. 사용자가 장면을 만들고 공유하는 경험까지 고려했습니다.</p></article></div><div class="meta-play-gallery"><figure>${photo(43,'키 획득과 다음 구간 탐색을 안내하는 게임 인터랙션')}<figcaption>KEY / 진행과 탐색</figcaption></figure><figure>${photo(44,'NMIXX 캐릭터와 대화하는 NPC 인터랙션 화면')}<figcaption>TALK & PLAY / NPC 대화</figcaption></figure><figure>${photo(45,'멤버 아바타와 사진을 촬영하는 게임 내 셀카 화면')}<figcaption>GAME SELFIE / 촬영과 공유</figcaption></figure></div><div class="meta-evidence-metrics"><div><strong>123,000회</strong><span>총 플레이 · 포트폴리오 결과 페이지</span></div><div><strong>35,212회</strong><span>제페토 내 SNS 공유</span></div><div><strong>15%</strong><span>재방문율 상승 · 인게임 성과 그래프</span></div></div></section>
-<section class="meta-roblox"><small>03 / ROBLOX · YOUTUBE CREATOR TOWN</small><div class="roblox-project-layout"><article><div class="roblox-project-logo"><img src="${visuals[47]}" alt="업업업" width="321" height="146" loading="lazy" decoding="async"></div><h2>크리에이터와 시청자가<br>함께 참여하는 게임 인터페이스.</h2><p>유튜브 크리에이터 타운의 ‘업업업’에서 UX 기획과 인터페이스 제작·개발을 수행했습니다. 제페토의 브랜드 IP 경험과 함께, 로블록스 기반 시청자 참여형 게임의 UX 구현 경험을 확장했습니다.</p></article><figure class="roblox-event-visual">${photo(48,'태블릿 화면 속 Roblox 로고와 게임들을 보여주는 플랫폼 브랜드 비주얼')}<figcaption>ROBLOX / 플랫폼 브랜드 비주얼</figcaption></figure></div><div class="roblox-platform-visuals roblox-live-visual"><figure>${photo(59,'크리에이터와 함께 진행하는 업업업 실제 라이브 플레이 화면')}<figcaption>LIVE PLAY / 업업업 실제 라이브 화면</figcaption></figure><figure>${photo(60,'유튜브 게임페스타 크리에이터 캐릭터와 LIVE 표시가 담긴 방송 섬네일')}<figcaption>YOUTUBE GAME FESTA / 방송 섬네일</figcaption></figure></div><div class="meta-evidence-metrics"><div><strong>82,800회</strong><span>총 플레이 · 포트폴리오 기재</span></div><div><strong>3만 명</strong><span>행사 당일 동시 접속자 · 경력 프로필 기재</span></div></div></section>
-<section class="meta-projects"><small>04 / OTHER PROJECTS</small><h2>제페토 기반의<br>수집형·리듬게임 프로젝트.</h2><div class="meta-project-grid"><article class="meta-project"><small>ZEPETO</small><figure class="meta-stagek-visual">${photo(57,'고양이 천국 Cat Holic의 크리스마스 마을 대표 섬네일')}</figure><h3>고양이 천국</h3><p class="meta-project-subtitle">CAT HOLIC</p><p class="meta-project-role">기획 · UX 제작 · 운영 및 업데이트 방향 제안</p><p>고양이 수집·육성·환생과 방 꾸미기를 결합한 시뮬레이션 게임입니다. 방문 시간과 기기별 이용 패턴을 분석해 UX 개선 및 운영 방향을 제안했습니다.</p><div class="meta-metric"><strong>99만</strong><span>누적 플레이 · 참여 경력 기록 기준</span></div></article><article class="meta-project"><small>ZEPETO</small><figure class="meta-stagek-visual">${photo(51,'StageK의 K-POP 음원·안무 플레이 소개와 아바타가 담긴 대표 화면')}</figure><h3>StageK</h3><p class="meta-project-subtitle">K-POP Rhythm Game</p><p class="meta-project-role">UX/UI 기획 · 인터페이스 제작 및 개선</p><p>리듬게임의 인터페이스를 기획·제작하고 이용 편의성을 높이기 위한 UI 개선을 수행했습니다.</p><div class="meta-metric"><strong>20%</strong><span>체류 시간 증가 · 인게임 성과 그래프</span></div></article></div><p class="meta-metric-note">재방문·체류 변화는 인게임 마케팅 퍼포먼스 그래프, 플레이·공유 수치는 참여 당시 포트폴리오와 경력 기록을 기준으로 표기했습니다.</p></section>
+<section class="meta-nmixx"><figure class="meta-nmixx-keyvisual">${photo(50,'NMIXX Adventure 로고와 멤버 아바타를 담은 프로젝트 대표 비주얼')}</figure><div class="meta-nmixx-intro"><article><small>02 / ZEPETO · NMIXX Adventure World</small><h2>앨범의 세계관을<br>탐색·수집·공유의 경험으로.</h2><p>NMIXX의 DICE 앨범과 뮤직비디오 콘셉트를 제페토 플랫포머 경험으로 재해석했습니다. 팬과 플랫폼 이용자의 공통 특성을 조사하고, 스테이지 진행과 멤버 찾기·포토카드 수집을 연결하는 UX를 기획했습니다.</p></article><figure class="meta-ui-showcase">${photo(40,'조작과 진행 상태, 이동·카메라 아이콘이 표시된 NMIXX Adventure 게임 화면')}<figcaption>IN-GAME UI / 조작과 진행 상태를 연결한 인터페이스</figcaption></figure></div><div class="meta-stage-composition"><figure class="meta-stage-wide">${photo(36,'NMIXX DICE의 초현실적 색감과 공간 구성을 보여주는 콘셉트 참고 이미지')}<figcaption>앨범·뮤직비디오 콘셉트 레퍼런스</figcaption></figure></div><div class="meta-principles"><article><h3>스테이지와 인터페이스</h3><p>뮤직비디오의 초현실적 색감과 분위기를 유지하면서 게임 성능과 플레이 흐름에 맞게 공간 구조를 조정했습니다. 쿼터뷰 화면의 내비게이션과 키 획득·진행 상태가 드러나도록 UI를 설계했습니다.</p></article><article class="meta-reward"><h3>보상과 포토카드</h3><p>스테이지 클리어 보상을 아이템·포토카드 구매로 연결했습니다. 게임에서만 얻는 포토카드의 등급과 가치를 구분하고, 수집을 반복 방문의 동기로 설계했습니다.</p></article><article><h3>대화와 셀카</h3><p>숨은 멤버 찾기, NPC 대화와 게임 셀카를 통해 탐색 중 상호작용이 이어지도록 구성했습니다. 사용자가 장면을 만들고 공유하는 경험까지 고려했습니다.</p></article></div><div class="meta-play-gallery"><figure>${photo(43,'키 획득과 다음 구간 탐색을 안내하는 게임 인터랙션')}<figcaption>KEY / 진행과 탐색</figcaption></figure><figure>${photo(44,'NMIXX 캐릭터와 대화하는 NPC 인터랙션 화면')}<figcaption>TALK & PLAY / NPC 대화</figcaption></figure><figure>${photo(45,'멤버 아바타와 사진을 촬영하는 게임 내 셀카 화면')}<figcaption>GAME SELFIE / 촬영과 공유</figcaption></figure></div><div class="meta-evidence-metrics"><div><strong>12.2만 회</strong><span>누적 플레이</span></div><div><strong>35,212회</strong><span>제페토 내 SNS 공유</span></div><div><strong>15%</strong><span>재방문율 상승 · 인게임 성과 그래프</span></div></div></section>
+<section class="meta-roblox"><small>03 / ROBLOX · YOUTUBE CREATOR TOWN</small><div class="roblox-project-layout"><article><div class="roblox-project-logo"><img src="${visuals[47]}" alt="업업업" width="321" height="146" loading="lazy" decoding="async"></div><h2>크리에이터와 시청자가<br>함께 참여하는 게임 인터페이스.</h2><p>유튜브 크리에이터 타운의 ‘업업업’에서 시청자가 게임에 참여하는 흐름과 화면을 설계했습니다. Roblox Studio에서 GUI를 적용하고 최적화했으며, Lua로 화면 전환 애니메이션을 구현했습니다.</p></article><figure class="roblox-event-visual">${photo(48,'태블릿 화면 속 Roblox 로고와 게임들을 보여주는 플랫폼 브랜드 비주얼')}<figcaption>ROBLOX / 플랫폼 브랜드 비주얼</figcaption></figure></div><div class="roblox-platform-visuals roblox-live-visual"><figure>${photo(59,'크리에이터와 함께 진행하는 업업업 실제 라이브 플레이 화면')}<figcaption>LIVE PLAY / 업업업 실제 라이브 화면</figcaption></figure><figure>${photo(60,'유튜브 게임페스타 크리에이터 캐릭터와 LIVE 표시가 담긴 방송 섬네일')}<figcaption>YOUTUBE GAME FESTA / 방송 섬네일</figcaption></figure></div></section>
+<section class="meta-projects"><small>04 / OTHER PROJECTS</small><h2>제페토 기반의<br>수집형·리듬게임 프로젝트.</h2><div class="meta-project-grid"><article class="meta-project"><small>ZEPETO</small><figure class="meta-stagek-visual">${photo(57,'고양이천국 Cat Holic의 크리스마스 마을 대표 섬네일')}</figure><h3>고양이천국</h3><p class="meta-project-subtitle">CAT HOLIC</p><p class="meta-project-role">PL · 게임 시스템 및 수익모델 기획 · UX/UI</p><p>고양이를 수집하고 키우며 자신의 방을 꾸밀 수 있도록 마이룸 시스템을 기획했습니다. 방문 시간과 기기별 이용 패턴을 분석해 UX 개선 및 운영 방향을 제안했습니다.</p><div class="meta-metric"><strong>99.8만</strong><span>누적 플레이 · 참여 경력 기록 기준</span></div></article><article class="meta-project"><small>ZEPETO</small><figure class="meta-stagek-visual">${photo(51,'StageK의 K-POP 음원·안무 플레이 소개와 아바타가 담긴 대표 화면')}</figure><h3>StageK</h3><p class="meta-project-subtitle">K-POP Rhythm Game</p><p class="meta-project-role">UX/UI 기획 · 인터페이스 제작 및 개선</p><p>리듬게임의 비주얼과 인터페이스를 기획하고 Unity에서 2D GUI를 최적화했습니다. 체류 시간은 20% 증가했습니다.</p><div class="meta-metric"><strong>69.7만</strong><span>누적 플레이 · 참여 경력 기록 기준</span></div></article></div><p class="meta-metric-note">재방문·체류 변화는 인게임 마케팅 퍼포먼스 그래프, 플레이·공유 수치는 참여 당시 포트폴리오와 경력 기록을 기준으로 표기했습니다.</p></section>
 ${metaverseMetricSources()}${moreGames()}<footer><a href="#home">← Index</a><a href="#pace-lab">Personal Project →</a></footer>`}
 
 function paceCase(){return `<header><a href="#home">← Index</a><span>PERSONAL PROJECT</span><a href="${paceURL}" target="_blank" rel="noopener">서비스 실행 ↗</a></header>
@@ -1448,14 +1475,63 @@ function paceCase(){return `<header><a href="#home">← Index</a><span>PERSONAL 
   </div>
  </section>
 </div>
-<section class="pace-context"><div class="pace-section-heading"><small>01 / THE STARTING POINT</small><h2>같은 페이스인데,<br>왜 체감 강도는 다를까?</h2></div><article><p>마라톤을 취미로 즐기면서 운동 기록의 수치가 실제 컨디션과 어떤 관계가 있는지 이해하기 어려웠습니다. 기록을 나열하는 대신, 페이스와 심박을 함께 살펴보고 비슷한 속도로 달린 날의 차이를 비교할 수 있는 러닝 데이터 분석 웹앱을 기획했습니다.</p><div class="pace-role"><small>MY CONTRIBUTION</small><p>개인 프로젝트 · 문제 정의 / UX·UI 디자인 / 개발 / GitHub Pages 배포</p></div><a class="pace-launch" href="${paceURL}" target="_blank" rel="noopener">Pace Lab 실행하기 <span>↗</span></a></article></section>
-<section class="pace-design"><small>02 / DESIGN DECISIONS</small><h2>기록에서 비교로.<br>비교에서 이해로.</h2><div class="pace-product-layout"><div class="pace-decisions"><article><span>01</span><h3>페이스와 심박을 함께 읽는 구조</h3><p>속도와 신체 반응을 함께 확인하도록 두 지표를 한 그래프에 배치했습니다. 비슷한 페이스의 기록에서 심박 차이를 살펴보는 것이 핵심 비교 방식입니다.</p></article><article><span>02</span><h3>훈련 목적에 따른 기록 탐색</h3><p>러닝 유형별로 기록을 구분해 조깅과 장거리 훈련을 따로 살펴보도록 설계했습니다. 목적이 다른 훈련이 한 목록에 섞이는 부담을 줄이고자 했습니다.</p></article><article><span>03</span><h3>기기별 데이터의 진입점 통합</h3><p>Apple 건강의 ZIP 파일과 Garmin의 FIT 파일, 러닝 앱 스크린샷을 한곳에서 불러와 기기별 기록을 같은 기준으로 비교할 수 있도록 설계했습니다.</p></article></div>
- <div class="pace-screens">
-  <figure>${photo(78,'페이스 구간별 심박 분포와 훈련 구성 비율을 보여주는 페이스랩 분석 화면')}<figcaption>페이스와 심박 비교</figcaption></figure>
-  <figure>${photo(75,'수동 입력, Apple 건강, Garmin Connect, 스크린샷과 Excel 가져오기 선택 화면')}<figcaption>러닝 기록 가져오기</figcaption></figure>
+<section class="pace-context">
+ <div class="pace-section-heading">
+  <small>01 / THE STARTING POINT</small>
+  <h2>같은 페이스인데,<br>왜 체감 강도는 다를까?</h2>
  </div>
-</div></section>
-<section class="pace-brand"><div class="pace-brand-heading"><div><small>03 / BRAND EXPERIENCE</small><h2>기록을 보는 서비스에서,<br>계속 달리고 싶은 브랜드로.</h2></div><p>‘Find Your Pace’를 중심 메시지로, 러닝 비주얼과 큰 타이포그래피를 결합했습니다. 밝은 여백과 러닝 화보로 브랜드의 리듬을 만들고, 분석 화면은 독립된 패널로 배치했습니다. 블루는 핵심 정보와 작은 강조 지점에만 사용했습니다.</p></div><div class="pace-brand-grid"><figure>${photo(34,'도시의 러너와 대형 RUN 타이포그래피를 조합한 Pace Lab 브랜드 이미지')}</figure><figure>${photo(33,'Find Your Pace 메시지와 러너의 휴식 장면을 조합한 Pace Lab 브랜드 이미지')}</figure><figure>${photo(35,'달리는 러너의 움직임과 RUN 타이포그래피를 조합한 Pace Lab 브랜드 비주얼')}</figure></div><a class="pace-social" href="https://www.instagram.com/pacelabofficial/" target="_blank" rel="noopener">Pace Lab Instagram ↗</a></section>
+ <article>
+  <p>마라톤을 즐기다 보니 같은 속도로 달려도 유난히 힘든 날이 있었습니다. 그날의 페이스와 심박을 함께 살펴보고 싶어 러닝 기록을 비교하는 웹앱을 혼자 기획했습니다.</p>
+  <div class="pace-role">
+   <h3>기획부터 배포까지 맡은 1인 프로젝트</h3>
+   <p>비교할 지표를 고르고 기록을 입력하는 화면부터 분석 화면까지 직접 설계했습니다. AI에 기능별 입력값과 원하는 결과를 설명하고, 생성된 코드를 실행해 보며 다듬는 바이브 코딩 방식으로 개발했습니다. 웹앱은 GitHub Pages에 배포했습니다.</p>
+  </div>
+  <a class="pace-launch" href="${paceURL}" target="_blank" rel="noopener">Pace Lab 실행하기 <span>↗</span></a>
+ </article>
+</section>
+<section class="pace-design">
+ <small>02 / DESIGN DECISIONS & DEVELOPMENT</small>
+ <h2>기록 입력부터<br>페이스와 심박 비교까지.</h2>
+ <div class="pace-product-layout">
+  <div class="pace-decisions">
+   <article><span>01</span><h3>러닝 기록 입력</h3>
+    <p>거리와 시간, 평균 심박을 직접 입력하거나 Apple 건강의 ZIP 파일, Garmin의 FIT 파일, 러닝 앱 스크린샷에서 기록을 불러올 수 있게 했습니다.</p>
+   </article>
+   <article><span>02</span><h3>페이스 계산과 저장</h3>
+    <p>달린 시간(초)을 거리(km)로 나눠 1km당 페이스를 계산하고 분과 초로 표시했습니다. 기록은 브라우저에 저장해 다음에 앱을 열어도 다시 볼 수 있게 했습니다.</p>
+   </article>
+   <article><span>03</span><h3>페이스와 심박 비교</h3>
+    <p>러닝 한 번을 그래프의 점 하나로 표시했습니다. 가로축에 페이스, 세로축에 평균 심박을 놓아 비슷한 속도로 달린 날의 심박 차이를 비교하고, 훈련 유형별로 기록을 살펴볼 수 있게 했습니다.</p>
+   </article>
+  </div>
+  <div class="pace-screens">
+   <figure>${photo(75,'수동 입력, Apple 건강, Garmin Connect, 스크린샷과 Excel 가져오기 선택 화면')}<figcaption>러닝 기록 가져오기</figcaption></figure>
+   <figure>${photo(78,'페이스 구간별 심박 분포와 훈련 구성 비율을 보여주는 페이스랩 분석 화면')}<figcaption>페이스와 심박 비교</figcaption></figure>
+  </div>
+ </div>
+</section>
+<section class="pace-log" aria-labelledby="pace-log-title">
+ <article>
+  <small>03 / MY RUNNING LOG</small>
+  <h2 id="pace-log-title">내 기록으로 비교한<br>두 번의 3km 러닝.</h2>
+  <p>러닝을 마친 뒤 제 기록을 페이스랩에 직접 입력해 사용했습니다. 11월 30일에는 12월 15일보다 1km당 31초 빠르게 달렸지만, 평균 심박은 오히려 1bpm 낮았습니다.</p>
+ </article>
+ <div class="run-records">
+  <table>
+   <caption>EASY RUN　/　3.0 km</caption>
+   <thead><tr><th scope="col">날짜</th><th scope="col">페이스</th><th scope="col">평균 심박</th></tr></thead>
+   <tbody>
+    <tr><th scope="row">11월 30일</th><td>5′22″ <span>/km</span></td><td>176 <span>bpm</span></td></tr>
+    <tr><th scope="row">12월 15일</th><td>5′53″ <span>/km</span></td><td>177 <span>bpm</span></td></tr>
+   </tbody>
+   <tfoot><tr><th scope="row">차이</th><td>31초 <span>/km</span></td><td>1 <span>bpm</span></td></tr></tfoot>
+  </table>
+  <details><summary>러닝 기록 원본 보기</summary>
+   ${photo(76,'페이스랩 러닝 기록 목록. 첫 번째와 세 번째 항목이 비교한 두 번의 3km 러닝입니다.')}
+  </details>
+ </div>
+</section>
+<section class="pace-brand"><div class="pace-brand-heading"><div><small>04 / BRAND EXPERIENCE</small><h2>기록을 보는 서비스에서,<br>계속 달리고 싶은 브랜드로.</h2></div><p>‘Find Your Pace’를 중심 메시지로, 러닝 비주얼과 큰 타이포그래피를 결합했습니다. 밝은 여백과 러닝 화보로 브랜드의 리듬을 만들고, 분석 화면은 독립된 패널로 배치했습니다. 블루는 핵심 정보와 작은 강조 지점에만 사용했습니다.</p></div><div class="pace-brand-grid"><figure>${photo(34,'도시의 러너와 대형 RUN 타이포그래피를 조합한 Pace Lab 브랜드 이미지')}</figure><figure>${photo(33,'Find Your Pace 메시지와 러너의 휴식 장면을 조합한 Pace Lab 브랜드 이미지')}</figure><figure>${photo(35,'달리는 러너의 움직임과 RUN 타이포그래피를 조합한 Pace Lab 브랜드 비주얼')}</figure></div><a class="pace-social" href="https://www.instagram.com/pacelabofficial/" target="_blank" rel="noopener">Pace Lab Instagram ↗</a></section>
 <footer><a href="#home">← Index</a><a href="#archive">Visual Archive →</a></footer>`}
 
 
@@ -1501,13 +1577,22 @@ function setupArchive(){
 
 function aboutCase(){
  const careers=[
- {company:'신사유람단',date:'2025.05 - 현재',role:'PM · UX/UI Design',summary:'AI 스포츠 코칭 서비스 기획과 개발 일정 관리, UX/UI 설계',body:[
-  ['PMF 기획과 기능 정의','실사용자와 훈련 과정에서 필요한 기능을 논의하고 제품·시장 적합성(PMF)을 검토했습니다. 진단·교정·반복 훈련·변화 추적으로 이어지는 코칭 구조를 설계했습니다.'],
-  ['POC 제작과 개발 일정 관리','핵심 기능을 검증할 POC를 직접 제작해 개발팀에 전달했습니다. 구현 범위와 우선순위를 정하고 기능별 작업 요청부터 진행 상황 점검, 일정 조율까지 맡았습니다.'],
-  ['기술 검토와 경험 설계','Roboflow 기반 데이터 라벨링·모델 학습·배포 프로세스를 운영하고, 현장 실증 계획과 성과지표·데이터 수집 구조를 정리했습니다. 서비스 정보 구조와 주요 화면의 UX/UI 설계를 함께 수행했습니다.'],
-  ['지원사업 관리와 사업화','2025 KSPO 스포츠테크 프로젝트 수행기관 선정과 ASPN Sports Tech Accelerator 3기 부트캠프 선발 과정에서 제품 전략 수립, 정부지원사업 관리, IR과 대외 협력을 담당했습니다. 패션 커머스 서비스의 사용성 분석과 UX/UI 개편 시안도 제작했습니다.']]},
- {company:'벌스워크',date:'2021.10 - 2024.08',role:'UX/UI Designer',summary:'제페토·로블록스 UX/UI 기획, 구현 및 데이터 기반 개선',body:[['UX/UI 기획과 구현','Unity와 Roblox Studio에서 게임 인터페이스를 기획·제작하고 직접 적용했습니다. UI 라이브러리, Lua 애니메이션과 URP 기반 2D 셰이더를 제작했습니다.'],['사용자 행동 분석','인게임 마케팅 퍼포먼스 그래프에서 국가·기기별 이용 패턴과 방문·체류 지표를 분석해 인터페이스 개선 및 운영·업데이트 방향을 제안했습니다.'],['주요 프로젝트 성과','고양이 천국 누적 99만 회 플레이, NMIXX Adventure World 재방문율 15% 상승, K-POP 리듬게임 체류 시간 20% 증가. 반복 UI의 라이브러리화로 프로젝트별 개발 기간을 1~2일 단축했습니다.']]},
- {company:'애드니즈컴퍼니',date:'2021.02 - 2021.10',role:'UX/UI Design · 프로젝트 관리',summary:'카셰어링 애플리케이션 UX 기획과 출시 후 운영 지원',body:[['모바일 UX 기획','렌트·카셰어링 애플리케이션의 시장 분석과 사용자 경험을 기획했습니다.'],['개발 협업과 출시 관리','개발 일정과 프로젝트 진행을 조율하고, 출시 이후 서비스 안정화와 앱 온보딩을 관리했습니다.'],['커머스 디자인','카페24 기반 쇼핑몰 운영·유지보수와 제품 상세페이지·패키지 디자인, 라이브 커머스 콘텐츠 기획·촬영을 수행했습니다.']]}
+ {company:'신사유람단',date:'2025.05 - 현재',role:'PM · 프로덕트 디자인',impact:'KINNEX · KSPO 지원사업 2건 선정 · 약 10명 참여 실증',summary:'신사유람단과 하마랩의 약 30~50명 규모 공동 프로젝트에서 서비스 정보 구조와 UX/UI를 설계하고, 개발 작업 요청과 일정 관리를 맡았습니다.',body:[
+  ['코칭 경험 | 피드백을 다음 훈련으로','실사용자와 제품·시장 적합성(PMF)을 검토하는 과정에서 AI 피드백이 어색하다는 의견을 들었습니다. 메신저 형태로 화면을 바꾸고 이전 대화와 교정 과제를 훈련 기록에서 다시 볼 수 있도록 설계했습니다.'],
+  ['평가 기준 | 초보자와 프로의 80점','개발팀과 함께 동작 분석 PoC를 제작하고, 테니스 전문가와 관계자 약 10명을 대상으로 검증했습니다. 같은 점수라도 숙련도에 따라 의미가 달라 영상 데이터셋을 보완하고 평가 기준을 나눴습니다.'],
+  ['기술 검증 | 개발팀과 공동 작업','YOLO 동작 분석과 RAG 기반 AI 코칭을 검증했습니다. Roboflow에서 COCO 형식의 데이터를 정리하고 동작 분류 모델 파인튜닝에 참여했습니다.'],
+  ['사업화 | 플레이 스타일에 맞는 장비 탐색','네트 전진과 랠리 성향에 따른 장비 추천을 기획했습니다. 개발팀과 가상 피팅(VTON)을 연동해 사용자가 자신의 운동 영상에서 의상을 확인할 수 있도록 했습니다.'],
+  ['지원사업 관리 | KSPO · 대만 ASPN','정부지원사업 분기보고서와 투자 유치용 IR 자료를 작성하고, ASPN Sports Tech Accelerator의 Smart Venue 트랙 참가와 대외 협력을 담당했습니다.'],
+  ['이옷 · 서비스 운영','사용자 흐름과 관리자 기능을 개선하고 개발팀과 업데이트 범위를 정했습니다. 운영 중 발견한 오류와 사용성 문제를 정리하고 수정 과정을 관리했습니다.'],
+  ['론앤디마리 · 브랜드와 커머스','Cafe24 모듈과 HTML 구조를 수정해 반응형 자사몰과 상품 탐색 화면을 개편했습니다. 온·오프라인 비주얼과 홍보 인쇄물을 디자인하고 생성형 AI로 이미지 보정과 모델 컷 제작 과정을 구축했습니다.']]},
+ {company:'벌스워크',date:'2021.10 - 2024.09',role:'UX/UI 디자인 · 고양이천국 PL',impact:'고양이천국 99.8만 플레이 · 반복 UI 개발 기간 1~2일 단축',summary:'제페토와 로블록스에서 게임 화면을 설계하고 구현했습니다. 국가와 기기별 이용 패턴, 방문·체류 지표를 분석해 업데이트 방향을 제안했습니다.',body:[['공통 UI | 프로젝트별 개발 기간 1~2일 단축','여러 게임에서 반복해서 제작하던 UI를 라이브러리로 정리해 다음 프로젝트에서 재사용했습니다.'],['고양이천국 · 누적 99.8만 플레이','PL로서 게임 콘셉트와 수익모델, 마이룸 시스템을 기획했습니다. Unity에서 GUI를 최적화하고 3D 캐릭터 애니메이션과 Maya 렌더링 환경을 제작했습니다.'],
+  ['StageK · 누적 69.7만 플레이','비주얼 콘셉트와 인터페이스를 기획하고 Unity에서 2D GUI를 구현했습니다.'],
+  ['NMIXX 어드벤처 · 누적 12.2만 플레이','플랫포머 맵의 오브젝트 배치와 2D·3D 애니메이션, 썸네일 렌더링을 담당했습니다.'],
+  ['로블록스 크리에이터 타운','참여 흐름과 인터랙션을 설계하고 Lua로 화면 전환을 구현했습니다.']]},
+ {company:'애드니즈컴퍼니',date:'2021.02 - 2021.10',role:'PM · UX/UI · 브랜드 디자인',impact:'이벤트 페이지 구매전환율 200% 증가 · 쇼핑라이브 당일 시청자 수 1위',summary:'렌터카·카셰어링 앱 기획과 커머스 캠페인 디자인',body:[
+  ['렌터카·카셰어링 앱 | PM · UX/UI','PM으로서 시장을 분석하고 서비스 방향을 정했습니다. 앱의 이용 흐름과 브랜드 경험(BX)을 설계하고 개발 일정을 조율했습니다. 출시 후에는 신규 사용자 온보딩과 서비스 안정화를 담당했습니다.'],
+  ['제품 패키지와 프로모션 | 구매전환율 200% 증가','제품 패키지를 디자인하고 촬영 장소 섭외부터 제품 촬영과 후보정까지 맡았습니다. 이용 데이터를 분석해 신규 고객층을 정하고, 이들을 대상으로 이벤트 페이지를 기획·제작했습니다.'],
+  ['네이버 쇼핑라이브 | 당일 시청자 수 1위','김태균과 함께한 캠프파이어 콘셉트의 라이브 방송을 기획하고 진행했습니다. 해당 방송에서 판매율이 800% 증가했습니다.']]}
  ]
  const previous=[
  ['케이패밀리 코퍼레이션','2020.10 - 2021.01','캠핑 브랜드 BI·CI, 웹사이트 및 커머스 디자인'],
@@ -1517,7 +1602,7 @@ function aboutCase(){
  ['래피드corp.','2018.07 - 2018.09','여행 상품 상세페이지 및 마케팅 콘텐츠 제작'],
  ['RMP스포츠 / 바자VAZA','2015.08 - 2016.10','스포츠 쇼핑몰 웹디자인 및 온·오프라인 마케팅 콘텐츠']
  ]
- return '<header><a href="#home">← Index</a><span>About</span></header><section class="about-intro"><small>PM · UX/UI DESIGNER</small><div class="about-portrait">'+photo(30,'이상준 프로필 사진')+'</div><div class="about-display-name" aria-hidden="true">Sangjun<br>Lee.</div><h1>이상준</h1><p class="about-lead">제품의 방향을 정의하고,<br>사용자의 경험으로 구체화합니다.</p><p>웹·모바일·게임·커머스에서 사용자 경험을 설계해 왔습니다. 현재는 스포츠테크 영역에서 PM과 UX/UI 디자이너를 겸하며, 움직임 데이터를 이해 가능한 분석과 다음 행동으로 연결하는 제품을 기획하고 있습니다.</p></section><section class="about-career" aria-labelledby="career-title"><h2 id="career-title"><span class="about-section-no">01 / EXPERIENCE</span>경력</h2><div class="career-list">'+careers.map((c,i)=>'<details class="career-entry"'+(i===0?' open':'')+'><summary><span class="career-title"><strong>'+c.company+'</strong><span>'+c.role+'</span></span><time>'+c.date+'</time><span class="career-toggle" aria-hidden="true"></span></summary><div class="career-body"><p class="career-overview">'+c.summary+'</p>'+c.body.map(([title,desc])=>'<article><h3>'+title+'</h3><p>'+desc+'</p></article>').join('')+'</div></details>').join('')+'<details class="career-entry career-previous"><summary><span class="career-title"><strong>이전 경력</strong><span>웹·브랜드·커머스 디자인</span></span><time>2015.08 - 2021.01</time><span class="career-toggle" aria-hidden="true"></span></summary><div class="career-body">'+previous.map(([company,date,desc])=>'<article class="career-brief"><div><h3>'+company+'</h3><time>'+date+'</time></div><p>'+desc+'</p></article>').join('')+'</div></details></div></section><section class="about-skills" aria-labelledby="skills-title"><h2 id="skills-title"><span class="about-section-no">02 / CAPABILITIES</span>보유 스킬</h2><dl><div><dt>제품 기획·협업</dt><dd>PMF 기획, 실사용자 미팅, POC 제작, 개발 작업 요청과 일정 관리, 지원사업 관리. Notion과 GitHub를 활용한 문서화와 협업.</dd></div><div><dt>UX/UI·시각 디자인</dt><dd>Figma 기반 정보 구조·화면·프로토타입 설계. Photoshop·Illustrator를 활용한 웹·브랜드·패키지 디자인.</dd></div><div><dt>인터페이스 구현</dt><dd>HTML/CSS·JavaScript 기반 웹 작업, Unity·Roblox Studio 내 UI 적용과 Lua 애니메이션 제작.</dd></div><div><dt>AI·데이터 활용</dt><dd>Python·PyTorch 기반 기능 검토와 Roboflow 데이터 작업. 앱·웹 성과는 Google Analytics(GA), 게임 지표는 인게임 마케팅 퍼포먼스 그래프로 분석.</dd></div></dl></section><section class="about-background"><h2><span class="about-section-no">03 / BACKGROUND</span>학력·외국어</h2><div><article><h3>서울호서전문학교</h3><p>시각디자인부 · 2015년 중퇴</p></article><article><h3>영어</h3><p>일상 회화 가능</p></article></div></section><footer><a href="#home">← Index</a><a href="#ai">AI Products →</a></footer>'
+ return '<header><a href="#home">← Index</a><span>About</span></header><section class="about-intro"><small>PM · UX/UI DESIGNER</small><div class="about-portrait">'+photo(30,'이상준 프로필 사진')+'</div><div class="about-display-name" aria-hidden="true">Sangjun<br>Lee.</div><h1>이상준</h1><p class="about-lead">복잡한 기술을 사용자의<br>행동으로 연결합니다.</p><p>7년 이상 디자인 실무를 경험한 프로덕트 디자이너 이상준입니다. 제페토 고양이천국의 기획과 디자인을 이끌었고, 현재는 KINNEX에서 테니스 동작 분석 결과를 다음 훈련에 활용할 수 있도록 AI 코칭 경험을 설계합니다.</p></section><section class="about-career" aria-labelledby="career-title"><h2 id="career-title"><span class="about-section-no">01 / EXPERIENCE</span>경력</h2><div class="career-list">'+careers.map((c,i)=>'<details class="career-entry"'+(i===0?' open':'')+'><summary><span class="career-title"><strong>'+c.company+'</strong><span>'+c.role+'</span></span><time>'+c.date+'</time><span class="career-result">'+c.impact+'</span><span class="career-toggle" aria-hidden="true"></span></summary><div class="career-body"><p class="career-overview">'+c.summary+'</p>'+c.body.map(([title,desc])=>'<article><h3>'+title+'</h3><p>'+desc+'</p></article>').join('')+'</div></details>').join('')+'<details class="career-entry career-previous"><summary><span class="career-title"><strong>이전 경력</strong><span>웹·브랜드·커머스 디자인</span></span><time>2015.08 - 2021.01</time><span class="career-toggle" aria-hidden="true"></span></summary><div class="career-body">'+previous.map(([company,date,desc])=>'<article class="career-brief"><div><h3>'+company+'</h3><time>'+date+'</time></div><p>'+desc+'</p></article>').join('')+'</div></details></div></section><section class="about-skills" aria-labelledby="skills-title"><h2 id="skills-title"><span class="about-section-no">02 / CAPABILITIES</span>보유 스킬</h2><dl><div><dt>제품 기획·협업</dt><dd>PMF 기획, 실사용자 미팅, POC 제작, 개발 작업 요청과 일정 관리, 지원사업 관리. Notion과 GitHub를 활용한 문서화와 협업.</dd></div><div><dt>UX/UI·시각 디자인</dt><dd>Figma 기반 정보 구조·화면·프로토타입 설계. Photoshop·Illustrator를 활용한 웹·브랜드·패키지 디자인.</dd></div><div><dt>인터페이스 구현</dt><dd>HTML/CSS·JavaScript 기반 웹 작업, Unity·Roblox Studio 내 UI 적용과 Lua 애니메이션 제작.</dd></div><div><dt>AI·데이터 활용</dt><dd>바이브 코딩과 기초 코딩을 활용한 Python·PyTorch 기반 PoC 참여 및 Roboflow 데이터 작업. 앱·웹 성과는 Google Analytics(GA), 게임 지표는 인게임 마케팅 퍼포먼스 그래프로 분석.</dd></div></dl></section><section class="about-background"><h2><span class="about-section-no">03 / BACKGROUND</span>학력·외국어</h2><div><article><h3>서울호서전문학교</h3><p>시각디자인부 · 2015년 중퇴</p></article><article><h3>경복고등학교</h3><p>이과 · 2015년 졸업</p></article><article><h3>영어</h3><p>일상 회화 가능</p></article></div><h2 style="margin-top:36px"><span class="about-section-no">04 / LEARNING</span>교육·세미나</h2><div><article><h3>사진측량(Photogrammetry) 세미나</h3><p>2024 · 사진 기반 3D 모델링과 사용자 여정 분석을 통한 UX 개선 사례</p></article><article><h3>생성형 AI 아트 개요</h3><p>2024.06 · Midjourney 프롬프트와 스타일 조정으로 브랜드 아트워크 제작 실습</p></article><article><h3>유튜브 숏폼 컨퍼런스</h3><p>2023.10 · 첫 3초의 몰입을 높이는 구성과 시청 데이터 분석 사례</p></article></div></section><footer><a href="#home">← Index</a><a href="#ai">AI Products →</a></footer>'
 }
 
 let lastTrackedPage
